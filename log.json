@@ -1,0 +1,16 @@
+{
+  "2025-08-08T11:03:59.276554": {
+    "model_name": "best.pt",
+    "predict": null
+  },
+  "2025-08-12T16:11:23.824704": {
+    "model_name": "best.pt",
+    "predict": null
+  },
+  "2025-08-12T16:13:45.537907": {
+    "model_name": "best.pt",
+    "predict": {
+      "black_cutlet": 1
+    }
+  }
+}

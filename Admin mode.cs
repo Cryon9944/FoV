@@ -36,9 +36,8 @@ namespace CVI
             // Инициализация путей
             ConfigFilePath = Path.Combine(Application.StartupPath, CONFIG_FILE_NAME);
             WeightsFilePath = Path.Combine(Application.StartupPath, WEIGHTS_FILE_NAME);
-            ModelsDirectoryPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, MODELS_DIRECTORY);
-            LogFilePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, LOG_FILE_NAME);
-            ShowErrorMessage(AppDomain.CurrentDomain.BaseDirectory + "  |||||     " + Application.StartupPath);
+            ModelsDirectoryPath = Path.Combine(Application.StartupPath, MODELS_DIRECTORY);
+            LogFilePath = Path.Combine(Application.StartupPath, LOG_FILE_NAME);
             InitializeComponents();
             InitializeTimer();
         }
@@ -215,5 +214,7 @@ namespace CVI
                               MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
+
+        
     }
 }

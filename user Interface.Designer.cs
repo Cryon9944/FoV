@@ -48,7 +48,6 @@
             this.winvid.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.winvid.TabIndex = 0;
             this.winvid.TabStop = false;
-            this.winvid.Click += new System.EventHandler(this.winvid_Click);
             // 
             // adminButton
             // 
@@ -105,7 +104,6 @@
             this.textboxFromPyt.Size = new System.Drawing.Size(1708, 490);
             this.textboxFromPyt.TabIndex = 6;
             this.textboxFromPyt.Text = "Нажмите кнопку разметки для составления чека!";
-            this.textboxFromPyt.TextChanged += new System.EventHandler(this.textboxFromPyt_TextChanged);
             // 
             // label1
             // 
@@ -116,7 +114,6 @@
             this.label1.Size = new System.Drawing.Size(486, 40);
             this.label1.TabIndex = 7;
             this.label1.Text = "Размеченная фотография";
-            this.label1.Click += new System.EventHandler(this.label1_Click);
             // 
             // label2
             // 

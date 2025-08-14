@@ -29,8 +29,6 @@
         private void InitializeComponent()
         {
             this.comboBoxModels = new System.Windows.Forms.ComboBox();
-            this.info = new System.Windows.Forms.Label();
-            this.current_model = new System.Windows.Forms.Label();
             this.fullmodelPath = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
@@ -55,40 +53,18 @@
             this.comboBoxModels.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(49)))), ((int)(((byte)(49)))));
             this.comboBoxModels.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.comboBoxModels.FormattingEnabled = true;
-            this.comboBoxModels.Location = new System.Drawing.Point(385, 202);
+            this.comboBoxModels.Location = new System.Drawing.Point(345, 175);
             this.comboBoxModels.Name = "comboBoxModels";
             this.comboBoxModels.Size = new System.Drawing.Size(121, 39);
             this.comboBoxModels.TabIndex = 0;
             this.comboBoxModels.SelectedIndexChanged += new System.EventHandler(this.comboBoxModels_SelectedIndexChanged);
-            // 
-            // info
-            // 
-            this.info.AutoSize = true;
-            this.info.Font = new System.Drawing.Font("Microsoft Sans Serif", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.info.ForeColor = System.Drawing.Color.White;
-            this.info.Location = new System.Drawing.Point(25, 96);
-            this.info.Name = "info";
-            this.info.Size = new System.Drawing.Size(97, 39);
-            this.info.TabIndex = 1;
-            this.info.Text = "Имя:";
-            // 
-            // current_model
-            // 
-            this.current_model.AutoSize = true;
-            this.current_model.Font = new System.Drawing.Font("Microsoft Sans Serif", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.current_model.ForeColor = System.Drawing.Color.White;
-            this.current_model.Location = new System.Drawing.Point(132, 102);
-            this.current_model.Name = "current_model";
-            this.current_model.Size = new System.Drawing.Size(165, 31);
-            this.current_model.TabIndex = 2;
-            this.current_model.Text = "имя модели";
             // 
             // fullmodelPath
             // 
             this.fullmodelPath.AutoSize = true;
             this.fullmodelPath.Font = new System.Drawing.Font("Microsoft Sans Serif", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.fullmodelPath.ForeColor = System.Drawing.Color.White;
-            this.fullmodelPath.Location = new System.Drawing.Point(258, 144);
+            this.fullmodelPath.Location = new System.Drawing.Point(287, 106);
             this.fullmodelPath.Name = "fullmodelPath";
             this.fullmodelPath.Size = new System.Drawing.Size(50, 31);
             this.fullmodelPath.TabIndex = 3;
@@ -100,7 +76,7 @@
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.label1.ForeColor = System.Drawing.Color.White;
-            this.label1.Location = new System.Drawing.Point(25, 138);
+            this.label1.Location = new System.Drawing.Point(24, 101);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(228, 39);
             this.label1.TabIndex = 4;
@@ -121,7 +97,7 @@
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.label3.ForeColor = System.Drawing.Color.White;
-            this.label3.Location = new System.Drawing.Point(24, 200);
+            this.label3.Location = new System.Drawing.Point(34, 87);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(327, 39);
             this.label3.TabIndex = 6;
@@ -292,8 +268,6 @@
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.fullmodelPath);
-            this.Controls.Add(this.current_model);
-            this.Controls.Add(this.info);
             this.Controls.Add(this.comboBoxModels);
             this.Name = "AdminPanelForm";
             this.Text = " ";
@@ -305,8 +279,6 @@
         #endregion
 
         private System.Windows.Forms.ComboBox comboBoxModels;
-        private System.Windows.Forms.Label info;
-        private System.Windows.Forms.Label current_model;
         private System.Windows.Forms.Label fullmodelPath;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label2;

@@ -6,10 +6,10 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
-using System.Linq;
-using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+
 namespace CVI
 {
     public partial class MainForm : Form
@@ -19,12 +19,28 @@ namespace CVI
         private readonly object _syncLock = new object();
         private AdminPanelForm _adminForm;
         private bool _isProcessing = false;
+        private PythonProcessor _pythonProcessor;
         string scriptPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Cotleta vision.py");
+        private readonly CancellationTokenSource _processingCts = new CancellationTokenSource();
 
         public MainForm()
         {
             InitializeComponent();
             InitializeCamera();
+            InitializePythonProcessor();
+        }
+
+        private void InitializePythonProcessor()
+        {
+            try
+            {
+                _pythonProcessor = new PythonProcessor(scriptPath);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Failed to initialize Python processor: {ex.Message}", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void InitializeCamera()
@@ -41,7 +57,6 @@ namespace CVI
                 Close();
             }
         }
-
 
         private void ProcessFrame(object sender, EventArgs e)
         {
@@ -62,44 +77,57 @@ namespace CVI
 
         private async void ProcessFrameWithPython()
         {
-            if (_isProcessing) return;
+            if (_isProcessing || _pythonProcessor == null) return;
 
             _isProcessing = true;
-            markup.Enabled = false; // Блокируем кнопку на время обработки
+            markup.Enabled = false;
 
             try
             {
-                // Создаем копию текущего кадра для обработки
                 Mat frameToProcess;
                 lock (_syncLock)
                 {
                     frameToProcess = _currentFrame.Clone();
                 }
 
-                // Запускаем обработку в отдельном потоке
-                var result = await Task.Run(() => ProcessImageWithPython(frameToProcess));
+                var result = await _pythonProcessor.ProcessImageAsync(frameToProcess, _processingCts.Token);
 
-                // Обновляем UI с результатами
-                markupPicture.BeginInvoke(new Action(() =>
+                if (IsDisposed || markupPicture.IsDisposed || textboxFromPyt.IsDisposed)
+                    return;
+
+                this.Invoke((MethodInvoker)delegate
                 {
-                    if (result.ProcessedImage != null)
+                    if (markupPicture.Image != null)
                     {
-                        markupPicture.Image?.Dispose();
-                        markupPicture.Image = result.ProcessedImage;
+                        var oldImage = markupPicture.Image;
+                        markupPicture.Image = null;
+                        oldImage.Dispose();
                     }
 
-
+                    markupPicture.Image = result.ProcessedImage;
                     textboxFromPyt.Text = result.DetectedObjects.Replace(")", ")\r\n");
-                }));
+                });
+            }
+            catch (OperationCanceledException)
+            {
+                Debug.WriteLine("Processing was canceled");
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Ошибка обработки: {ex.Message}");
+                Debug.WriteLine($"Processing error: {ex}");
+                MessageBox.Show(ex.Message, "Ошибка обработки",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             finally
             {
-                _isProcessing = false;
-                markup.BeginInvoke(new Action(() => markup.Enabled = true));
+                if (!IsDisposed)
+                {
+                    this.Invoke((MethodInvoker)delegate
+                    {
+                        markup.Enabled = true;
+                        _isProcessing = false;
+                    });
+                }
             }
         }
 
@@ -114,169 +142,9 @@ namespace CVI
             winvid.Image = bitmap;
         }
 
-
-        private (Bitmap ProcessedImage, string DetectedObjects) ProcessImageWithPython(Mat frame)
-        {
-            Process process = null;
-            StringBuilder errorOutput = new StringBuilder();
-            string rawOutput = string.Empty;
-
-            try
-            {
-                // 1. Подготовка процесса Python
-                var psi = new ProcessStartInfo
-                {
-                    FileName = "python.exe",
-                    Arguments = $"\"{scriptPath}\"",
-                    UseShellExecute = false,
-                    RedirectStandardInput = true,
-                    RedirectStandardOutput = true,
-                    RedirectStandardError = true,
-                    CreateNoWindow = true,
-                    StandardOutputEncoding = Encoding.UTF8,
-                    StandardErrorEncoding = Encoding.UTF8
-                };
-
-                process = new Process { StartInfo = psi };
-
-                // 2. Настройка обработчиков ошибок
-                process.ErrorDataReceived += (sender, e) =>
-                {
-                    if (!string.IsNullOrEmpty(e.Data))
-                    {
-                        errorOutput.AppendLine(e.Data);
-                        Debug.WriteLine($"Python STDERR: {e.Data}");
-                    }
-                };
-
-                // 3. Запуск процесса
-                process.Start();
-                process.BeginErrorReadLine();
-
-                // 4. Отправка изображения
-                try
-                {
-                    byte[] imageBytes = frame.ToImage<Bgr, byte>().ToJpegData();
-                    using (var stream = process.StandardInput.BaseStream)
-                    {
-                        stream.Write(imageBytes, 0, imageBytes.Length);
-                        stream.Close(); // Явное закрытие важно для Python
-                    }
-                }
-                catch (Exception ex)
-                {
-                    throw new Exception($"Ошибка отправки изображения в Python: {ex.Message}");
-                }
-
-                // 5. Чтение вывода с таймаутом
-                var outputTask = Task.Run(() => process.StandardOutput.ReadToEnd());
-                if (!outputTask.Wait(TimeSpan.FromSeconds(10)))
-                {
-                    throw new Exception("Таймаут чтения вывода Python");
-                }
-
-                rawOutput = outputTask.Result.Trim();
-                Debug.WriteLine($"Python RAW Output: {rawOutput}");
-
-                // 6. Ожидание завершения
-                if (!process.WaitForExit(5000))
-                {
-                    throw new Exception("Таймаут ожидания завершения Python");
-                }
-
-                // 7. Проверка кода возврата
-                if (process.ExitCode != 0)
-                {
-                    throw new Exception($"Python завершился с кодом {process.ExitCode}. Ошибки: {errorOutput}");
-                }
-
-                // 8. Проверка пустого вывода
-                if (string.IsNullOrWhiteSpace(rawOutput))
-                {
-                    throw new Exception("Python не вернул данных");
-                }
-
-                // 9. Парсинг JSON
-                PythonResult result;
-                try
-                {
-                    result = JsonConvert.DeserializeObject<PythonResult>(rawOutput);
-                }
-                catch (JsonException ex)
-                {
-                    throw new Exception($"Ошибка парсинга JSON: {ex.Message}. Полученные данные: {rawOutput}");
-                }
-
-                // 10. Обработка ошибок из Python
-                if (result?.Error != null)
-                {
-                    throw new Exception($"Python сообщил об ошибке: {result.Error}");
-                }
-
-                // 11. Декодирование изображения
-                Bitmap processedImage = null;
-                if (!string.IsNullOrEmpty(result?.Image))
-                {
-                    try
-                    {
-                        byte[] imageBytesResult = Convert.FromBase64String(result.Image);
-                        using (var ms = new MemoryStream(imageBytesResult))
-                        {
-                            processedImage = new Bitmap(ms);
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        throw new Exception($"Ошибка декодирования Base64: {ex.Message}");
-                    }
-                }
-
-                // 12. Форматирование результатов
-                var objectsText = result?.Objects != null && result.Objects.Count > 0
-                    ? string.Join("\n", result.Objects.Select(x => $"{x.Class} ({(x.Confidence * 100):F1}%)"))
-                    : "Объекты не обнаружены";
-
-                return (processedImage, objectsText);
-            }
-            catch (Exception ex)
-            {
-                // Логирование полной информации об ошибке
-                Debug.WriteLine($"Полная ошибка обработки: {ex}\n" +
-                               $"Python STDERR: {errorOutput}\n" +
-                               $"Python STDOUT: {rawOutput}");
-
-                return (null, $"Ошибка обработки: {ex.Message}\nДоп. информация: {errorOutput}");
-            }
-            finally
-            {
-                // Гарантированное завершение процесса
-                try
-                {
-                    if (process != null && !process.HasExited)
-                    {
-                        process.Kill();
-                        process.WaitForExit(1000);
-                    }
-                    process?.Dispose();
-                }
-                catch { }
-            }
-        }
-
-        private class PythonResult
-        {
-            [JsonProperty("error")]
-            public string Error { get; set; }
-
-            [JsonProperty("objects")]
-            public List<DetectedObject> Objects { get; set; }
-
-            [JsonProperty("image")]
-            public string Image { get; set; }
-        }
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
-
+            _processingCts.Cancel();
             Application.Idle -= ProcessFrame;
 
             if (_capture != null)
@@ -286,23 +154,23 @@ namespace CVI
                 _capture.Dispose();
             }
 
+            _pythonProcessor?.Dispose();
             _currentFrame?.Dispose();
             winvid.Image?.Dispose();
+            markupPicture.Image?.Dispose();
 
             base.OnFormClosing(e);
         }
 
         private void adminButton_Click(object sender, EventArgs e)
         {
-            // Если форма ещё не создана или была закрыта
             if (_adminForm == null || _adminForm.IsDisposed)
             {
                 _adminForm = new AdminPanelForm();
-                _adminForm.Show(this); // Привязываем к главному окну
+                _adminForm.Show(this);
             }
             else
             {
-                // Если форма уже существует, просто активируем её
                 _adminForm.BringToFront();
                 _adminForm.Focus();
             }
@@ -318,32 +186,44 @@ namespace CVI
 
             ProcessFrameWithPython();
         }
+    }
 
-        public class DetectedObject
+    
+
+    public class PythonResult
+    {
+        [JsonProperty("error")]
+        public string Error { get; set; }
+
+        [JsonProperty("objects")]
+        public List<DetectedObject> Objects { get; set; }
+
+        [JsonProperty("image")]
+        public string Image { get; set; }
+    }
+
+    public class DetectedObject
+    {
+        [JsonProperty("class")]
+        public string Class { get; set; }
+
+        [JsonProperty("confidence")]
+        public float Confidence { get; set; }
+
+        [JsonProperty("bbox")]
+        public List<float> Bbox { get; set; }
+    }
+    public static class TaskExtensions
+    {
+        public static async Task<T> WithCancellation<T>(this Task<T> task, CancellationToken cancellationToken)
         {
-            public string Class { get; set; }
-            public float Confidence { get; set; }
-            public List<float> Bbox { get; set; }
-        }
-
-        private void textboxFromPyt_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void winvid_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void textFromPyt_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label1_Click(object sender, EventArgs e)
-        {
-
+            var tcs = new TaskCompletionSource<bool>();
+            using (cancellationToken.Register(s => ((TaskCompletionSource<bool>)s).TrySetResult(true), tcs))
+            {
+                if (task != await Task.WhenAny(task, tcs.Task))
+                    throw new OperationCanceledException(cancellationToken);
+            }
+            return await task;
         }
     }
 }

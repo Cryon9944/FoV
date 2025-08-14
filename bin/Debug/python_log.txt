@@ -1,0 +1,169 @@
+[INFO] 19:59:08.339 - Process started successfully
+[DEBUG] 19:59:10.292 - Sent image data (81020 bytes)
+[ERROR] 19:59:30.306 - Processing error: System.TimeoutException: Python processing timeout
+   в PythonProcessor.<ProcessImageAsync>d__7.MoveNext() в C:\Users\user\Source\Repos\CVWF\PythonProcessor.cs:строка 119
+[INFO] 19:59:30.343 - Restarting Python process
+[WARN] 19:59:30.370 - Process exited unexpectedly
+[INFO] 19:59:32.041 - Process started successfully
+[INFO] 19:59:33.672 - Process started successfully
+[DEBUG] 19:59:35.840 - Sent image data (67689 bytes)
+[ERROR] 19:59:45.890 - Processing error: System.TimeoutException: Python processing timeout
+   в PythonProcessor.<ProcessImageAsync>d__7.MoveNext() в C:\Users\user\Source\Repos\CVWF\PythonProcessor.cs:строка 119
+[INFO] 19:59:45.890 - Restarting Python process
+[WARN] 19:59:45.919 - Process exited unexpectedly
+[INFO] 19:59:47.647 - Process started successfully
+[INFO] 19:59:49.263 - Process started successfully
+[INFO] 19:59:50.953 - Disposing Python processor
+[20:16:55.243] Starting Python process...
+[20:16:57.035] Python process ready
+[20:16:59.542] Sent image (66243 bytes)
+[ERROR] 20:17:29.131 - TimeoutException: No response after 30 seconds
+[20:17:29.131] Restarting Python process...
+[WARNING] 20:17:29.163 - Process exited unexpectedly
+[20:17:29.163] Starting Python process...
+[20:17:30.925] Python process ready
+[20:17:30.925] Starting Python process...
+[20:17:32.568] Python process ready
+[20:17:38.839] Disposing Python processor
+[20:24:39.190] Starting Python process...
+[20:24:40.967] Python process ready
+[20:24:43.478] Sent 68287 bytes
+[20:24:45.640] Received response
+[20:24:47.472] Sent 67594 bytes
+[20:24:47.494] Received response
+[20:24:48.796] Sent 68464 bytes
+[20:24:48.818] Received response
+[20:24:49.339] Sent 68774 bytes
+[20:24:49.361] Received response
+[20:24:49.866] Sent 69005 bytes
+[20:24:49.888] Received response
+[20:24:50.486] Sent 69034 bytes
+[20:24:50.588] Received response
+[20:24:50.734] Sent 69053 bytes
+[20:24:50.810] Received response
+[20:24:51.070] Sent 67664 bytes
+[20:24:51.146] Received response
+[20:24:57.388] Sent 74704 bytes
+[20:24:57.596] Received response
+[20:24:59.447] Sent 67055 bytes
+[20:24:59.597] Received response
+[20:25:04.749] Sent 81172 bytes
+[20:25:04.980] Received response
+[20:25:06.378] Sent 82827 bytes
+[20:25:06.404] Received response
+[20:25:06.984] Sent 84326 bytes
+[20:25:07.036] Received response
+[20:25:07.787] Sent 82916 bytes
+[20:25:07.902] Received response
+[20:25:08.157] Sent 84389 bytes
+[20:25:08.240] Received response
+[20:25:08.344] Sent 83421 bytes
+[20:25:08.445] Received response
+[20:25:08.650] Sent 85167 bytes
+[20:25:08.734] Received response
+[20:25:08.859] Sent 85531 bytes
+[20:25:08.944] Received response
+[20:25:58.048] Sent 62806 bytes
+[20:25:58.241] Received response
+[20:25:59.053] Sent 64813 bytes
+[20:25:59.251] Received response
+[20:26:00.746] Sent 70557 bytes
+[20:26:00.829] Received response
+[20:26:04.977] Disposing
+[20:26:09.429] Starting Python process...
+[20:26:11.287] Python process ready
+[20:26:15.496] Sent 78012 bytes
+[20:26:17.571] Received response
+[20:26:18.239] Sent 71254 bytes
+[20:26:18.261] Received response
+[20:26:23.460] Sent 77199 bytes
+[20:26:23.762] Received response
+[20:26:25.987] Sent 78429 bytes
+[20:26:26.077] Received response
+[20:26:27.860] Sent 75706 bytes
+[20:26:28.099] Received response
+[20:26:40.726] Disposing
+[20:27:04.243] Starting Python process...
+[20:27:06.016] Python process ready
+[20:29:43.842] Disposing
+[20:31:31.633] Starting Python process...
+[20:31:33.566] Python process ready
+[20:31:42.160] Sent 75665 bytes
+[20:31:44.464] Received response
+[20:31:47.703] Sent 73027 bytes
+[20:31:47.739] Received response
+[20:31:48.236] Sent 71579 bytes
+[20:31:48.260] Received response
+[20:31:48.665] Sent 69849 bytes
+[20:31:48.690] Received response
+[20:31:48.936] Sent 76643 bytes
+[20:31:48.962] Received response
+[20:31:49.098] Sent 73237 bytes
+[20:31:49.125] Received response
+[20:31:49.311] Sent 72166 bytes
+[20:31:49.335] Received response
+[20:31:49.493] Sent 73561 bytes
+[20:31:49.663] Received response
+[20:31:49.802] Sent 68648 bytes
+[20:31:49.827] Received response
+[20:31:50.011] Sent 70564 bytes
+[20:31:50.034] Received response
+[20:31:50.262] Sent 72618 bytes
+[20:31:50.290] Received response
+[20:31:50.628] Sent 73388 bytes
+[20:31:50.656] Received response
+[20:31:50.970] Sent 69085 bytes
+[20:31:50.994] Received response
+[20:31:51.273] Sent 68844 bytes
+[20:31:51.297] Received response
+[20:31:52.587] Sent 61432 bytes
+[20:31:52.622] Received response
+[20:31:53.095] Sent 56369 bytes
+[20:31:53.196] Received response
+[20:31:53.582] Sent 45815 bytes
+[20:31:53.693] Received response
+[20:31:54.173] Sent 53708 bytes
+[20:31:54.370] Received response
+[20:31:55.516] Sent 54303 bytes
+[20:31:55.567] Received response
+[20:31:56.173] Sent 57491 bytes
+[20:31:56.240] Received response
+[20:31:57.517] Sent 60936 bytes
+[20:31:57.856] Received response
+[20:31:58.042] Sent 62784 bytes
+[20:31:58.095] Received response
+[20:31:58.915] Sent 59729 bytes
+[20:31:58.975] Received response
+[20:31:59.511] Sent 62527 bytes
+[20:31:59.567] Received response
+[20:32:00.440] Sent 59088 bytes
+[20:32:00.525] Received response
+[20:32:32.278] Disposing
+[20:43:33.613] Starting Python process...
+[20:43:35.614] Python process ready
+[20:44:02.766] Sent 60893 bytes
+[20:44:05.118] Received response
+[20:44:09.125] Sent 60832 bytes
+[20:44:09.152] Received response
+[20:44:10.472] Sent 60947 bytes
+[20:44:10.713] Received response
+[20:44:11.798] Sent 60954 bytes
+[20:44:11.826] Received response
+[20:44:13.535] Sent 60873 bytes
+[20:44:13.803] Received response
+[20:44:14.871] Sent 61056 bytes
+[20:44:14.987] Received response
+[20:44:15.140] Sent 60736 bytes
+[20:44:15.168] Received response
+[20:44:15.403] Sent 60933 bytes
+[20:44:15.431] Received response
+[20:44:15.669] Sent 60998 bytes
+[20:44:15.701] Received response
+[20:44:15.944] Sent 60905 bytes
+[20:44:16.208] Received response
+[20:44:30.524] Disposing
+[20:44:43.795] Starting Python process...
+[20:44:45.714] Python process ready
+[20:44:55.026] Sent 62698 bytes
+[20:44:57.270] Received response
+[20:45:55.717] Disposing

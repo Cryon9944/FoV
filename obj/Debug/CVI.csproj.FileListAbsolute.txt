@@ -149,7 +149,6 @@ C:\Users\user\Desktop\CVI\obj\Debug\CVI.csproj.Up2Date
 C:\Users\user\Desktop\CVI\obj\Debug\CVI.exe
 C:\Users\user\Desktop\CVI\obj\Debug\CVI.pdb
 C:\Users\user\Source\Repos\CVWF\bin\Debug\config.json
-C:\Users\user\Source\Repos\CVWF\bin\Debug\Cotleta vision.py
 C:\Users\user\Source\Repos\CVWF\bin\Debug\CVI.exe.config
 C:\Users\user\Source\Repos\CVWF\bin\Debug\CVI.exe
 C:\Users\user\Source\Repos\CVWF\bin\Debug\CVI.pdb
@@ -198,3 +197,6 @@ C:\Users\user\Source\Repos\CVWF\obj\Debug\CVI.csproj.CoreCompileInputs.cache
 C:\Users\user\Source\Repos\CVWF\obj\Debug\CVI.csproj.Up2Date
 C:\Users\user\Source\Repos\CVWF\obj\Debug\CVI.exe
 C:\Users\user\Source\Repos\CVWF\obj\Debug\CVI.pdb
+C:\Users\user\Source\Repos\CVWF\bin\Debug\Cotleta vision.py
+C:\Users\user\Source\Repos\CVWF\bin\Debug\log.json
+C:\Users\user\Source\Repos\CVWF\bin\Debug\weights.csv
