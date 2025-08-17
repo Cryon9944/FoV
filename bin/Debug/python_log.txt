@@ -167,3 +167,85 @@
 [20:44:55.026] Sent 62698 bytes
 [20:44:57.270] Received response
 [20:45:55.717] Disposing
+[22:39:00.143] Starting Python process...
+[22:39:04.299] Python process ready
+[22:39:15.641] Disposing
+[22:39:50.460] Starting Python process...
+[22:39:52.236] Python process ready
+[22:40:00.822] Sent 64953 bytes
+[22:40:05.189] Received response
+[ERROR] 22:40:05.223 - Exception: name 'config' is not defined
+[22:40:05.224] Restarting process...
+[WARNING] 22:40:05.296 - Process exited
+[22:40:05.296] Starting Python process...
+[22:40:07.250] Python process ready
+[22:40:07.250] Starting Python process...
+[22:40:08.913] Python process ready
+[22:43:48.242] Starting Python process...
+[22:43:50.106] Python process ready
+[22:43:51.673] Sent 65059 bytes
+[22:43:53.918] Received response
+[ERROR] 22:43:53.947 - JsonReaderException: Unexpected character encountered while parsing value: О. Path '', line 0, position 0.
+[22:43:53.948] Restarting process...
+[WARNING] 22:43:54.039 - Process exited
+[22:43:54.039] Starting Python process...
+[22:43:55.861] Python process ready
+[22:43:55.861] Starting Python process...
+[22:43:57.582] Python process ready
+[08:44:42.238] Starting Python process...
+[08:44:45.635] Python process ready
+[08:44:49.603] Sent 65632 bytes
+[08:44:53.023] Received response
+[08:44:54.699] Sent 63865 bytes
+[08:44:54.726] Received response
+[08:44:55.099] Sent 63829 bytes
+[08:44:55.125] Received response
+[08:44:55.837] Sent 64906 bytes
+[08:44:55.864] Received response
+[08:44:56.034] Sent 65077 bytes
+[08:44:56.086] Received response
+[08:44:56.242] Sent 65101 bytes
+[08:44:56.267] Received response
+[08:44:56.384] Sent 65597 bytes
+[08:44:56.418] Received response
+[08:44:56.578] Sent 65411 bytes
+[08:44:56.628] Received response
+[08:44:56.770] Sent 65650 bytes
+[08:44:56.823] Received response
+[08:44:56.979] Sent 65306 bytes
+[08:44:56.998] Received response
+[08:44:57.237] Sent 63984 bytes
+[08:44:57.364] Received response
+[08:44:57.641] Sent 63404 bytes
+[08:44:57.772] Received response
+[08:44:57.856] Sent 63437 bytes
+[08:44:57.959] Received response
+[08:44:58.104] Sent 65255 bytes
+[08:44:58.186] Received response
+[08:44:58.582] Sent 64302 bytes
+[08:44:58.693] Received response
+[08:44:59.386] Sent 64128 bytes
+[08:44:59.563] Received response
+[08:45:06.323] Disposing
+[09:36:05.197] Starting Python process...
+[09:36:07.224] Python process ready
+[09:36:08.767] Sent 72122 bytes
+[09:36:11.171] Received response
+[09:40:34.164] Sent 86622 bytes
+[09:40:34.487] Received response
+[09:40:38.397] Sent 83396 bytes
+[09:40:38.676] Received response
+[09:40:45.946] Disposing
+[10:44:19.947] Starting Python process...
+[10:44:23.582] Python process ready
+[10:45:04.130] Sent 72543 bytes
+[10:45:07.841] Received response
+[10:45:09.824] Sent 73861 bytes
+[10:45:09.873] Received response
+[10:45:15.714] Sent 78932 bytes
+[10:45:15.906] Received response
+[10:45:36.597] Sent 76179 bytes
+[10:45:37.146] Received response
+[10:45:41.681] Sent 72762 bytes
+[10:45:41.905] Received response
+[10:45:48.100] Disposing

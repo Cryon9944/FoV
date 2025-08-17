@@ -12,5 +12,60 @@
     "predict": {
       "black_cutlet": 1
     }
+  },
+  "2025-08-16T09:36:11.121099": {
+    "model_name": "best.pt",
+    "predict": null
+  },
+  "2025-08-16T09:40:34.481152": {
+    "model_name": "best.pt",
+    "predict": {
+      "borsch": 1,
+      "red_compote": 1,
+      "korean_carrot": 1
+    }
+  },
+  "2025-08-16T09:40:38.664221": {
+    "model_name": "best.pt",
+    "predict": {
+      "red_compote": 1,
+      "borsch": 3
+    }
+  },
+  "2025-08-17T10:45:07.815484": {
+    "model_name": "best.pt",
+    "predict": {
+      "circle_bun": 2,
+      "black_cutlet": 1
+    }
+  },
+  "2025-08-17T10:45:09.849585": {
+    "model_name": "best.pt",
+    "predict": {
+      "circle_bun": 3
+    }
+  },
+  "2025-08-17T10:45:15.891454": {
+    "model_name": "best.pt",
+    "predict": {
+      "french-style_pork": 1,
+      "black_cutlet": 1
+    }
+  },
+  "2025-08-17T10:45:37.100331": {
+    "model_name": "yoloLAST.pt",
+    "predict": {
+      "black_cutlet": 1,
+      "borsch": 1,
+      "rassolnik": 1
+    }
+  },
+  "2025-08-17T10:45:41.884848": {
+    "model_name": "yoloLAST.pt",
+    "predict": {
+      "borsch": 1,
+      "black_cutlet": 1,
+      "yellow_compote": 1
+    }
   }
 }
