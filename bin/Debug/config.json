@@ -1,3 +1,11 @@
 {
-  "model_name": "yoloLAST.pt"
+  "model_name": "yoloLAST.pt",
+  "model_folder": "models",
+  "log_settings": {
+    "filename": "log.json",
+    "append_empty": false
+  },
+  "weights_filename": "weights.csv",
+  "models_extension": "*.pt",
+  "python_filename": "Cotleta vision.py"
 }

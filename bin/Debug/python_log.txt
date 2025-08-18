@@ -249,3 +249,229 @@
 [10:45:41.681] Sent 72762 bytes
 [10:45:41.905] Received response
 [10:45:48.100] Disposing
+[13:51:48.185] Starting Python process...
+[13:51:50.298] Python process ready
+[13:51:52.622] Sent 71917 bytes
+[13:51:53.329] Received response
+[ERROR] 13:51:53.364 - Exception: [Errno 2] No such file or directory: 'yoloLAST.pt'
+[13:51:53.364] Restarting process...
+[WARNING] 13:51:53.393 - Process exited
+[13:51:53.393] Starting Python process...
+[13:51:55.263] Python process ready
+[13:51:55.263] Starting Python process...
+[13:51:57.064] Python process ready
+[13:51:59.389] Disposing
+[13:52:54.946] Starting Python process...
+[WARNING] 13:52:55.001 - Process exited
+[CRITICAL] 13:52:54.999 - Start failed: System.Exception: Invalid ready signal
+   в PythonProcessor.StartPythonProcess() в C:\Users\user\Source\Repos\CVWF\PythonProcessor.cs:строка 87
+[13:52:55.008] Starting Python process...
+[CRITICAL] 13:52:55.066 - Start failed: System.Exception: Invalid ready signal
+   в PythonProcessor.StartPythonProcess() в C:\Users\user\Source\Repos\CVWF\PythonProcessor.cs:строка 87
+[13:53:11.053] Starting Python process...
+[WARNING] 13:53:11.108 - Process exited
+[CRITICAL] 13:53:11.106 - Start failed: System.Exception: Invalid ready signal
+   в PythonProcessor.StartPythonProcess() в C:\Users\user\Source\Repos\CVWF\PythonProcessor.cs:строка 87
+[13:53:11.114] Starting Python process...
+[CRITICAL] 13:53:11.170 - Start failed: System.Exception: Invalid ready signal
+   в PythonProcessor.StartPythonProcess() в C:\Users\user\Source\Repos\CVWF\PythonProcessor.cs:строка 87
+[WARNING] 13:53:11.304 - Process exited
+[13:55:10.071] Starting Python process...
+[WARNING] 13:55:10.129 - Process exited
+[CRITICAL] 13:55:10.126 - Start failed: System.Exception: Invalid ready signal
+   в PythonProcessor.StartPythonProcess() в C:\Users\user\Source\Repos\CVWF\PythonProcessor.cs:строка 87
+[13:55:10.134] Starting Python process...
+[CRITICAL] 13:55:10.187 - Start failed: System.Exception: Invalid ready signal
+   в PythonProcessor.StartPythonProcess() в C:\Users\user\Source\Repos\CVWF\PythonProcessor.cs:строка 87
+[WARNING] 13:55:10.225 - Process exited
+[13:57:16.138] Starting Python process...
+[13:57:17.997] Python process ready
+[13:57:26.371] Disposing
+[14:19:55.231] Starting Python process...
+[14:19:57.104] Python process ready
+[14:19:58.855] Sent 71099 bytes
+[14:20:01.419] Received response
+[14:20:02.530] Sent 68941 bytes
+[14:20:02.587] Received response
+[14:20:04.661] Sent 67780 bytes
+[14:20:04.683] Received response
+[14:20:06.198] Sent 66457 bytes
+[14:20:06.287] Received response
+[14:20:07.314] Sent 66331 bytes
+[14:20:07.527] Received response
+[14:20:12.176] Sent 69104 bytes
+[14:20:12.428] Received response
+[14:20:13.673] Sent 70986 bytes
+[14:20:13.757] Received response
+[14:20:15.272] Sent 69747 bytes
+[14:20:15.531] Received response
+[14:20:18.875] Sent 68151 bytes
+[14:20:18.988] Received response
+[14:20:20.044] Sent 68011 bytes
+[14:20:20.221] Received response
+[14:20:23.354] Disposing
+[14:48:09.898] Starting Python process...
+[14:48:11.938] Python process ready
+[14:48:13.835] Sent 70534 bytes
+[14:48:15.973] Received response
+[14:48:17.762] Sent 69251 bytes
+[14:48:17.785] Received response
+[14:48:19.451] Sent 70568 bytes
+[14:48:19.474] Received response
+[14:48:21.811] Disposing
+[14:50:06.527] Starting Python process...
+[14:50:08.435] Python process ready
+[14:50:13.059] Sent 71722 bytes
+[14:50:15.222] Received response
+[14:50:22.485] Disposing
+[14:50:35.472] Starting Python process...
+[14:50:37.365] Python process ready
+[14:50:42.835] Disposing
+[14:50:50.153] Starting Python process...
+[14:50:51.943] Python process ready
+[14:50:56.393] Disposing
+[14:51:05.070] Starting Python process...
+[14:51:06.898] Python process ready
+[14:51:12.517] Disposing
+[14:51:28.204] Starting Python process...
+[14:51:30.003] Python process ready
+[14:51:36.328] Disposing
+[19:04:04.479] Starting Python process...
+[19:04:07.796] Python process ready
+[19:04:16.192] Disposing
+[19:06:05.911] Starting Python process...
+[CRITICAL] 19:06:08.029 - Start failed: System.Exception: Invalid ready signal
+   в PythonProcessor.StartPythonProcess() в C:\Users\user\Source\Repos\CVWF\PythonProcessor.cs:строка 87
+[WARNING] 19:06:08.045 - Process exited
+[19:06:08.045] Starting Python process...
+[CRITICAL] 19:06:10.071 - Start failed: System.Exception: Invalid ready signal
+   в PythonProcessor.StartPythonProcess() в C:\Users\user\Source\Repos\CVWF\PythonProcessor.cs:строка 87
+[WARNING] 19:06:10.507 - Process exited
+[19:06:21.664] Starting Python process...
+[19:06:23.474] Python process ready
+[19:06:35.498] Disposing
+[19:06:46.988] Starting Python process...
+[19:06:48.776] Python process ready
+[19:06:49.962] Sent 68083 bytes
+[19:06:53.255] Received response
+[19:06:55.383] Disposing
+[21:44:37.385] Starting Python process...
+[21:44:39.718] Python process ready
+[21:44:52.975] Disposing
+[21:45:28.454] Starting Python process...
+[21:45:30.280] Python process ready
+[21:45:38.206] Disposing
+[21:46:16.490] Starting Python process...
+[21:46:18.273] Python process ready
+[21:46:33.703] Disposing
+[21:48:39.249] Starting Python process...
+[21:48:41.110] Python process ready
+[21:52:55.312] Disposing
+[21:58:19.666] Starting Python process...
+[21:58:21.525] Python process ready
+[21:58:27.716] Sent 64073 bytes
+[21:58:30.206] Received response
+[21:58:38.777] Sent 65605 bytes
+[21:58:39.033] Received response
+[21:58:39.445] Sent 65557 bytes
+[21:58:39.686] Received response
+[21:58:40.099] Sent 65817 bytes
+[21:58:40.229] Received response
+[21:58:40.389] Sent 65761 bytes
+[21:58:40.481] Received response
+[21:58:40.643] Sent 65705 bytes
+[21:58:40.755] Received response
+[21:58:40.948] Sent 65730 bytes
+[21:58:41.026] Received response
+[21:58:41.172] Sent 65794 bytes
+[21:58:41.283] Received response
+[21:58:41.445] Sent 62623 bytes
+[21:58:41.557] Received response
+[21:58:41.844] Sent 63491 bytes
+[21:58:42.091] Received response
+[21:58:42.243] Sent 64494 bytes
+[21:58:42.357] Received response
+[21:58:42.500] Sent 63999 bytes
+[21:58:42.631] Received response
+[21:58:43.036] Sent 63018 bytes
+[21:58:43.159] Received response
+[21:58:43.202] Sent 63690 bytes
+[21:58:43.281] Received response
+[21:58:43.438] Sent 63867 bytes
+[21:58:43.558] Received response
+[21:58:43.611] Sent 64381 bytes
+[21:58:43.682] Received response
+[21:58:43.849] Sent 63543 bytes
+[21:58:43.954] Received response
+[21:58:44.246] Sent 64788 bytes
+[21:58:44.354] Received response
+[21:58:44.649] Sent 64202 bytes
+[21:58:44.904] Received response
+[21:58:45.044] Sent 64129 bytes
+[21:58:45.158] Received response
+[21:58:45.437] Sent 64875 bytes
+[21:58:45.559] Received response
+[21:58:45.714] Sent 64039 bytes
+[21:58:45.827] Received response
+[21:58:46.113] Sent 64745 bytes
+[21:58:46.229] Received response
+[21:58:46.396] Sent 65886 bytes
+[21:58:46.498] Received response
+[21:58:46.645] Sent 66013 bytes
+[21:58:46.757] Received response
+[21:58:46.772] Sent 66352 bytes
+[21:58:46.902] Received response
+[21:58:47.340] Sent 66434 bytes
+[21:58:47.551] Received response
+[21:58:47.751] Sent 66327 bytes
+[21:58:47.827] Received response
+[21:58:47.981] Sent 66308 bytes
+[21:58:48.014] Received response
+[21:58:48.122] Sent 66379 bytes
+[21:58:48.143] Received response
+[21:58:48.370] Sent 66198 bytes
+[21:58:48.404] Received response
+[21:58:48.514] Sent 66562 bytes
+[21:58:48.537] Received response
+[21:58:49.862] Disposing
+[21:59:25.823] Starting Python process...
+[21:59:27.777] Python process ready
+[22:03:10.676] Starting Python process...
+[22:03:12.521] Python process ready
+[22:03:18.740] Disposing
+[22:03:57.232] Starting Python process...
+[22:03:59.035] Python process ready
+[22:04:28.064] Disposing
+[22:10:22.107] Starting Python process...
+[22:10:23.967] Python process ready
+[22:10:49.219] Disposing
+[22:14:22.467] Starting Python process...
+[22:14:24.296] Python process ready
+[22:24:01.556] Starting Python process...
+[22:24:03.355] Python process ready
+[22:25:31.240] Starting Python process...
+[22:25:33.081] Python process ready
+[22:27:35.124] Starting Python process...
+[22:27:36.977] Python process ready
+[08:57:09.696] Starting Python process...
+[08:57:12.297] Python process ready
+[08:59:37.701] Starting Python process...
+[08:59:39.632] Python process ready
+[09:00:12.798] Sent 69100 bytes
+[09:00:16.078] Received response
+[09:00:20.923] Sent 69924 bytes
+[09:00:21.109] Received response
+[09:00:22.684] Sent 70230 bytes
+[09:00:22.707] Received response
+[09:01:06.356] Sent 85038 bytes
+[09:01:06.672] Received response
+[09:06:55.735] Starting Python process...
+[09:06:57.669] Python process ready
+[09:07:05.910] Sent 69635 bytes
+[09:07:08.126] Received response
+[09:07:17.436] Sent 81298 bytes
+[09:07:17.790] Received response
+[09:07:42.532] Sent 77854 bytes
+[09:07:42.993] Received response
+[09:07:43.708] Sent 82557 bytes
+[09:07:43.758] Received response

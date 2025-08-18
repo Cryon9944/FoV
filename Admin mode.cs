@@ -1,4 +1,5 @@
 ﻿using Emgu.CV;
+using Emgu.CV.Ocl;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System;
@@ -12,15 +13,15 @@ namespace CVI
 {
     public partial class AdminPanelForm : Form
     {
+        
         // Константы для имен файлов
-        private const string CONFIG_FILE_NAME = "config.json";
-        private const string WEIGHTS_FILE_NAME = "weights.csv";
-        private const string MODELS_DIRECTORY = "models";
-        private const string MODEL_FILE_EXTENSION = "*.pt";
-        private const string LOG_FILE_NAME = "log.json";
+        private  string WEIGHTS_FILE_NAME;
+        private  string MODELS_DIRECTORY;
+        private  string MODELS_EXTENSION;
+        private  string LOG_FILE_NAME;
+        private  string ModelName;
 
         // Полные пути к файлам
-        private readonly string ConfigFilePath;
         private readonly string WeightsFilePath;
         private readonly string ModelsDirectoryPath;
         private readonly string LogFilePath;
@@ -33,20 +34,29 @@ namespace CVI
         {
             InitializeComponent();
 
+            var config = ConfigData.Instance;
+            WEIGHTS_FILE_NAME = config.WeightsFilename;
+            MODELS_DIRECTORY = config.ModelsDirectory;
+            MODELS_EXTENSION = config.ModelsExtension;
+            LOG_FILE_NAME = config.LogSettings.Filename;
+            ModelName = config.ModelName;
             // Инициализация путей
-            ConfigFilePath = Path.Combine(Application.StartupPath, CONFIG_FILE_NAME);
             WeightsFilePath = Path.Combine(Application.StartupPath, WEIGHTS_FILE_NAME);
             ModelsDirectoryPath = Path.Combine(Application.StartupPath, MODELS_DIRECTORY);
             LogFilePath = Path.Combine(Application.StartupPath, LOG_FILE_NAME);
+            chkAppendEmpty.Checked = config.LogSettings.AppendEmpty;
+
+            lbl_filenameweights.Text = WEIGHTS_FILE_NAME;
+            lbl_logname.Text = LOG_FILE_NAME;
             InitializeComponents();
             InitializeTimer();
+            
         }
 
         private void InitializeComponents()
         {
             LoadModelFilesToComboBox(comboBoxModels);
-            LoadConfig();
-            labelweights.Text = WEIGHTS_FILE_NAME;
+            LoadConfig();            
             UpdateModelLabel();
         }
 
@@ -62,27 +72,8 @@ namespace CVI
 
         private void LoadConfig()
         {
-            try
-            {
-                if (File.Exists(ConfigFilePath))
-                {
-                    var json = File.ReadAllText(ConfigFilePath);
-                    var config = JsonConvert.DeserializeObject<dynamic>(json);
-
-                    comboBoxModels.Text = config?.model_name != null
-                        ? config.model_name.ToString()
-                        : "Выберите модель";
-                }
-                else
-                {
-                    comboBoxModels.Text = "Конфиг не найден";
-                }
-            }
-            catch (Exception ex)
-            {
-                comboBoxModels.Text = "Ошибка загрузки";
-                ShowErrorMessage($"Ошибка при загрузке конфига: {ex.Message}");
-            }
+            comboBoxModels.Text = ModelName;
+            //comboBoxModels.Text = string.IsNullOrWhiteSpace(ModelName)  ? ModelName : "Выберите модель";        // не работает чёт       
         }
 
         private void LoadModelFilesToComboBox(ComboBox comboBox)
@@ -93,7 +84,7 @@ namespace CVI
                 return;
             }
 
-            var modelFiles = Directory.GetFiles(ModelsDirectoryPath, MODEL_FILE_EXTENSION)
+            var modelFiles = Directory.GetFiles(ModelsDirectoryPath, MODELS_EXTENSION)
                                     .Select(Path.GetFileName)
                                     .ToArray();
 
@@ -128,17 +119,9 @@ namespace CVI
         {
             try
             {
-                if (File.Exists(ConfigFilePath))
-                {
-                    var json = File.ReadAllText(ConfigFilePath);
-                    var config = JsonConvert.DeserializeObject<dynamic>(json);
-
-                    if (config?.model_name != null)
-                    {
-                        var modelPath = Path.Combine(ModelsDirectoryPath, config.model_name.ToString());
-                        fullmodelPath.Text = modelPath;
-                    }
-                }
+                       
+                var modelPath = Path.Combine(ModelsDirectoryPath, ModelName);
+                fullmodelPath.Text = modelPath; 
             }
             catch (Exception ex)
             {
@@ -150,12 +133,10 @@ namespace CVI
         {
             try
             {
-                var config = File.Exists(ConfigFilePath)
-                    ? JsonConvert.DeserializeObject<dynamic>(File.ReadAllText(ConfigFilePath))
-                    : new JObject();
+                var config = ConfigData.Instance;
 
-                config.model_name = comboBoxModels.SelectedItem?.ToString();
-                File.WriteAllText(ConfigFilePath, JsonConvert.SerializeObject(config, Formatting.Indented));
+                config.UpdateModelName(comboBoxModels.SelectedItem?.ToString());
+                ModelName = config.ModelName;
             }
             catch (Exception ex)
             {
@@ -173,9 +154,9 @@ namespace CVI
             SaveSelectedModelToConfig();
         }
 
-        
 
-        private void labelweights_Click(object sender, EventArgs e)
+
+    private void labelweights_Click(object sender, EventArgs e)
         {
             if (File.Exists(WeightsFilePath))
             {
@@ -190,6 +171,7 @@ namespace CVI
             }
             else
             {
+
                 MessageBox.Show($"Файл {WEIGHTS_FILE_NAME} не найден!", "Ошибка",
                               MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
@@ -213,8 +195,11 @@ namespace CVI
                 MessageBox.Show($"Файл {LOG_FILE_NAME} не найден!", "Ошибка",
                               MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
-        }
+        } 
 
-        
+    private void chkAppendEmpty_CheckedChanged(object sender, EventArgs e)
+        {
+            ConfigData.Instance.UpdateLogAppendEmpty(chkAppendEmpty.Checked);
+        }
     }
 }

@@ -8,56 +8,52 @@ import base64
 import os
 import time
 
+
+def get_config(field: str = None):
+    model_dir = os.path.dirname(os.path.abspath(__file__))
+    config_path = os.path.join(model_dir, CONFIG_NAME)
+    with open(config_path) as f:
+        config = json.load(f)
+    if field is None:
+        return config
+    return config[field]
+
+CONFIG_NAME = "config.json"
+LOG_FILENAME = get_config('log_settings')["filename"]
+MODEL_FOLDER = get_config("model_folder")
 model_bytes = None
 saved_model = None
 
 def write_to_log(prediction):
-    model_dir = os.path.dirname(os.path.abspath(__file__))
-    config_path = os.path.join(model_dir, "config.json")
-    with open(config_path) as f:
-        config = json.load(f)
-    """Записывает результат обработки в лог-файл"""
+    if prediction is None and not get_config('log_settings')['append_empty']:
+        return 
     log_entry = {
         datetime.now().isoformat(): {
-            "model_name": config['model_name'],
-            "predict": prediction
-        }
-    }
-
-    log_file = 'log.json'
-
+            "model_name": get_config('model_name'),
+            "predict": prediction}}
     try:
-        # Читаем существующие данные, если файл есть
-        if os.path.exists(log_file):
-            with open(log_file, 'r') as f:
+        if os.path.exists(LOG_FILENAME):
+            with open(LOG_FILENAME, 'r') as f:
                 existing_data = json.load(f)
         else:
             existing_data = {}
-
-        # Добавляем новую запись
         existing_data.update(log_entry)
-
-        # Записываем обратно
-        with open(log_file, 'w') as f:
+        with open(LOG_FILENAME, 'w') as f:
             json.dump(existing_data, f, indent=2)
 
     except Exception as e:
         sys.stderr.write(f"DEBUG: Failed to write log: {e}\n")
 
-
 def init_model():
     global model_bytes
     global saved_model
     model_dir = os.path.dirname(os.path.abspath(__file__))
-    config_path = os.path.join(model_dir, "config.json")
-    with open(config_path) as f:
-        config = json.load(f)
-    selected_model = config['model_name']
+    selected_model = get_config('model_name')
     if selected_model != saved_model:
-        model_path = os.path.join(model_dir, "models", selected_model)
+        model_path = os.path.join(model_dir, MODEL_FOLDER, selected_model)
         model_bytes = YOLO(model_path)
         saved_model = selected_model
-        
+
     return model_bytes
 
 
@@ -70,7 +66,6 @@ def process_image(image_bytes):
 
         model = init_model()
 
-        # Обработка с таймаутом
         try:
             results = model(img, verbose=False)
         except Exception as e:
@@ -123,8 +118,7 @@ if __name__ == "__main__":
 
     while True:
         try:
-            # Читаем размер изображения
-            size_line = sys.stdin.readline()
+            size_line = sys.stdin.readline()  # Читаем размер изображения
             if not size_line:
                 break
 
@@ -134,17 +128,10 @@ if __name__ == "__main__":
                 print(json.dumps({"error": "Invalid size header"}), flush=True)
                 continue
 
-            # Читаем данные изображения
-            image_data = read_exact(size)
-
-            # Читаем завершающий newline
-            sys.stdin.readline()
-
-            # Обрабатываем изображение
-            result = process_image(image_data)
-
-            # Отправляем результат
-            print(json.dumps(result), flush=True)
+            image_data = read_exact(size)  # Читаем данные изображения
+            sys.stdin.readline()  # Читаем завершающий newline
+            result = process_image(image_data)  # Обрабатываем изображение
+            print(json.dumps(result), flush=True)  # Отправляем результат
 
         except KeyboardInterrupt:
             break

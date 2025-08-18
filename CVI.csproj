@@ -54,6 +54,7 @@
     <Compile Include="Admin mode.Designer.cs">
       <DependentUpon>Admin mode.cs</DependentUpon>
     </Compile>
+    <Compile Include="ConfigData.cs" />
     <Compile Include="PythonProcessor.cs" />
     <Compile Include="user Interface.cs">
       <SubType>Form</SubType>

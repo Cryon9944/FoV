@@ -20,11 +20,13 @@ namespace CVI
         private AdminPanelForm _adminForm;
         private bool _isProcessing = false;
         private PythonProcessor _pythonProcessor;
-        string scriptPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Cotleta vision.py");
+        string scriptPath;
         private readonly CancellationTokenSource _processingCts = new CancellationTokenSource();
 
         public MainForm()
         {
+            var config = ConfigData.Instance;
+            scriptPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, config.PythonFilename) ;
             InitializeComponent();
             InitializeCamera();
             InitializePythonProcessor();
