@@ -70,6 +70,7 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Content Include="Onlydetection.py" />
     <EmbeddedResource Include="Admin mode.resx">
       <DependentUpon>Admin mode.cs</DependentUpon>
     </EmbeddedResource>

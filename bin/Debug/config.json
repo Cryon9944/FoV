@@ -1,5 +1,5 @@
 {
-  "model_name": "yoloLAST.pt",
+  "model_name": "best.pt",
   "model_folder": "models",
   "log_settings": {
     "filename": "log.json",

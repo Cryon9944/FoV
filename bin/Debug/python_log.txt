@@ -475,3 +475,534 @@
 [09:07:42.993] Received response
 [09:07:43.708] Sent 82557 bytes
 [09:07:43.758] Received response
+[09:14:35.725] Starting Python process...
+[09:14:37.612] Python process ready
+[11:56:18.450] Starting Python process...
+[11:56:20.674] Python process ready
+[11:57:29.423] Sent 64484 bytes
+[11:57:32.498] Received response
+[11:58:28.110] Sent 65022 bytes
+[11:58:28.461] Received response
+[11:58:58.563] Disposing
+[12:10:21.075] Starting Python process...
+[12:10:23.172] Python process ready
+[12:10:24.742] Sent 66845 bytes
+[12:10:27.053] Received response
+[12:10:32.502] Sent 67999 bytes
+[12:10:32.893] Received response
+[12:10:33.094] Sent 69198 bytes
+[12:10:33.118] Received response
+[12:10:33.236] Sent 69163 bytes
+[12:10:33.261] Received response
+[12:10:33.367] Sent 69128 bytes
+[12:10:33.392] Received response
+[12:10:33.528] Sent 69351 bytes
+[12:10:33.553] Received response
+[12:10:33.708] Sent 69841 bytes
+[12:10:33.756] Received response
+[12:10:33.898] Sent 69679 bytes
+[12:10:33.944] Received response
+[12:10:34.070] Sent 69254 bytes
+[12:10:34.093] Received response
+[12:10:34.233] Sent 68618 bytes
+[12:10:34.259] Received response
+[12:10:34.408] Sent 68239 bytes
+[12:10:34.431] Received response
+[12:10:34.602] Sent 67999 bytes
+[12:10:34.651] Received response
+[12:10:34.756] Sent 70110 bytes
+[12:10:34.796] Received response
+[12:10:34.935] Sent 68897 bytes
+[12:10:34.964] Received response
+[12:10:35.126] Sent 68043 bytes
+[12:10:35.197] Received response
+[12:10:35.304] Sent 68385 bytes
+[12:10:35.356] Received response
+[12:10:35.491] Sent 67862 bytes
+[12:10:35.523] Received response
+[12:10:35.671] Sent 67802 bytes
+[12:10:35.725] Received response
+[12:10:35.863] Sent 69165 bytes
+[12:10:35.919] Received response
+[12:10:36.078] Sent 67924 bytes
+[12:10:36.124] Received response
+[12:10:36.265] Sent 67581 bytes
+[12:10:36.317] Received response
+[12:10:36.441] Sent 68549 bytes
+[12:10:36.499] Received response
+[12:10:36.662] Sent 68367 bytes
+[12:10:36.718] Received response
+[12:10:36.841] Sent 69446 bytes
+[12:10:36.894] Received response
+[12:10:37.066] Sent 69037 bytes
+[12:10:37.116] Received response
+[12:10:45.963] Sent 70396 bytes
+[12:10:46.220] Received response
+[12:10:46.435] Sent 65822 bytes
+[12:10:46.463] Received response
+[12:10:46.597] Sent 65662 bytes
+[12:10:46.619] Received response
+[12:10:46.728] Sent 65866 bytes
+[12:10:46.751] Received response
+[12:10:46.874] Sent 66899 bytes
+[12:10:46.924] Received response
+[12:10:47.031] Sent 67575 bytes
+[12:10:47.056] Received response
+[12:10:47.304] Sent 65198 bytes
+[12:10:47.326] Received response
+[12:10:47.462] Sent 64766 bytes
+[12:10:47.487] Received response
+[12:10:47.616] Sent 64749 bytes
+[12:10:47.643] Received response
+[12:10:47.806] Sent 65270 bytes
+[12:10:47.824] Received response
+[12:10:48.003] Sent 64174 bytes
+[12:10:48.031] Received response
+[12:10:48.138] Sent 64333 bytes
+[12:10:48.185] Received response
+[12:10:48.322] Sent 66440 bytes
+[12:10:48.350] Received response
+[12:10:48.504] Sent 66547 bytes
+[12:10:48.556] Received response
+[12:10:50.552] Disposing
+[12:19:17.533] Starting Python process...
+[12:19:19.559] Python process ready
+[12:20:38.972] Disposing
+[15:56:29.450] Starting Python process...
+[15:56:37.009] Python process ready
+[15:56:43.947] Sent 67836 bytes
+[15:56:48.459] Received response
+[15:56:50.203] Sent 68948 bytes
+[15:56:50.252] Received response
+[15:56:50.534] Sent 69268 bytes
+[15:56:50.592] Received response
+[15:56:50.743] Sent 68896 bytes
+[15:56:50.780] Received response
+[15:56:51.005] Sent 68337 bytes
+[15:56:51.053] Received response
+[15:56:51.122] Sent 68692 bytes
+[15:56:51.198] Received response
+[15:56:51.337] Sent 68070 bytes
+[15:56:51.389] Received response
+[15:56:51.532] Sent 68835 bytes
+[15:56:51.579] Received response
+[15:56:51.676] Sent 68544 bytes
+[15:56:51.720] Received response
+[15:56:51.865] Sent 68263 bytes
+[15:56:51.913] Received response
+[15:56:52.031] Sent 68632 bytes
+[15:56:52.063] Received response
+[15:56:52.198] Sent 68447 bytes
+[15:56:52.249] Received response
+[15:56:52.340] Sent 68345 bytes
+[15:56:52.392] Received response
+[15:56:52.542] Sent 68440 bytes
+[15:56:52.590] Received response
+[15:56:52.725] Sent 68451 bytes
+[15:56:52.793] Received response
+[15:56:52.883] Sent 68747 bytes
+[15:56:52.924] Received response
+[15:56:53.062] Sent 68567 bytes
+[15:56:53.115] Received response
+[15:56:53.208] Sent 68898 bytes
+[15:56:53.324] Received response
+[15:56:53.470] Sent 68401 bytes
+[15:56:53.600] Received response
+[15:56:53.945] Sent 68619 bytes
+[15:56:54.059] Received response
+[15:56:54.204] Sent 68894 bytes
+[15:56:54.334] Received response
+[15:56:54.548] Sent 68619 bytes
+[15:56:54.654] Received response
+[15:56:54.743] Sent 68774 bytes
+[15:56:54.860] Received response
+[15:56:55.275] Sent 69132 bytes
+[15:56:55.389] Received response
+[15:56:55.609] Sent 68789 bytes
+[15:56:55.864] Received response
+[15:56:55.943] Sent 68982 bytes
+[15:56:55.996] Received response
+[15:56:56.148] Sent 69126 bytes
+[15:56:56.191] Received response
+[15:56:56.408] Sent 68762 bytes
+[15:56:56.431] Received response
+[15:56:59.025] Sent 67997 bytes
+[15:56:59.132] Received response
+[15:56:59.428] Sent 67950 bytes
+[15:56:59.532] Received response
+[15:56:59.756] Sent 67883 bytes
+[15:56:59.868] Received response
+[15:57:28.651] Sent 51189 bytes
+[15:57:28.909] Received response
+[15:57:29.163] Sent 51580 bytes
+[15:57:29.248] Received response
+[15:57:29.482] Sent 51848 bytes
+[15:57:29.581] Received response
+[15:57:29.817] Sent 51592 bytes
+[15:57:29.918] Received response
+[15:57:30.117] Sent 51350 bytes
+[15:57:30.205] Received response
+[15:57:30.428] Sent 51223 bytes
+[15:57:30.509] Received response
+[15:57:30.582] Sent 51242 bytes
+[15:57:30.669] Received response
+[15:57:30.921] Sent 52586 bytes
+[15:57:31.004] Received response
+[15:57:31.229] Sent 52461 bytes
+[15:57:31.310] Received response
+[15:57:31.416] Sent 52869 bytes
+[15:57:31.516] Received response
+[15:57:31.751] Sent 54189 bytes
+[15:57:31.839] Received response
+[15:57:31.931] Sent 54087 bytes
+[15:57:32.014] Received response
+[15:57:32.114] Sent 54765 bytes
+[15:57:32.206] Received response
+[15:57:32.454] Sent 56203 bytes
+[15:57:32.544] Received response
+[15:57:32.757] Sent 57166 bytes
+[15:57:32.845] Received response
+[15:57:33.080] Sent 58097 bytes
+[15:57:33.180] Received response
+[15:57:33.453] Sent 60996 bytes
+[15:57:33.547] Received response
+[15:57:33.756] Sent 62824 bytes
+[15:57:33.836] Received response
+[15:57:33.962] Sent 63250 bytes
+[15:57:34.139] Received response
+[15:57:34.331] Sent 62883 bytes
+[15:57:34.414] Received response
+[15:57:34.648] Sent 63420 bytes
+[15:57:34.746] Received response
+[15:57:34.853] Sent 63384 bytes
+[15:57:34.941] Received response
+[15:57:35.223] Sent 63934 bytes
+[15:57:35.309] Received response
+[15:57:35.595] Sent 63496 bytes
+[15:57:35.810] Received response
+[15:57:35.989] Sent 63000 bytes
+[15:57:36.016] Received response
+[15:57:36.184] Sent 63317 bytes
+[15:57:36.211] Received response
+[15:57:36.362] Sent 63158 bytes
+[15:57:36.382] Received response
+[15:57:36.585] Sent 62741 bytes
+[15:57:36.607] Received response
+[15:57:36.793] Sent 63218 bytes
+[15:57:36.815] Received response
+[15:57:36.949] Sent 62787 bytes
+[15:57:36.974] Received response
+[15:57:37.131] Sent 63002 bytes
+[15:57:37.151] Received response
+[16:01:01.664] Starting Python process...
+[16:01:03.634] Python process ready
+[16:01:18.078] Sent 53831 bytes
+[16:01:19.748] Received response
+[16:01:20.143] Sent 54353 bytes
+[16:01:20.167] Received response
+[16:01:20.280] Sent 54559 bytes
+[16:01:20.324] Received response
+[16:01:20.466] Sent 54716 bytes
+[16:01:20.488] Received response
+[16:01:20.609] Sent 54726 bytes
+[16:01:20.693] Received response
+[16:01:20.942] Sent 54730 bytes
+[16:01:20.976] Received response
+[16:01:21.104] Sent 55184 bytes
+[16:01:21.128] Received response
+[16:01:21.263] Sent 55109 bytes
+[16:01:21.311] Received response
+[16:01:21.404] Sent 55192 bytes
+[16:01:21.431] Received response
+[16:01:21.567] Sent 55556 bytes
+[16:01:21.589] Received response
+[16:01:21.743] Sent 55598 bytes
+[16:01:21.768] Received response
+[16:01:21.907] Sent 55602 bytes
+[16:01:21.929] Received response
+[16:01:22.066] Sent 55916 bytes
+[16:01:22.087] Received response
+[16:01:22.241] Sent 55769 bytes
+[16:01:22.263] Received response
+[16:01:22.407] Sent 55250 bytes
+[16:01:22.453] Received response
+[16:01:22.546] Sent 55769 bytes
+[16:01:22.576] Received response
+[16:01:22.714] Sent 55937 bytes
+[16:01:22.755] Received response
+[16:01:23.012] Sent 55427 bytes
+[16:01:23.033] Received response
+[16:01:23.198] Sent 55908 bytes
+[16:01:23.253] Received response
+[16:01:23.361] Sent 55756 bytes
+[16:01:23.377] Received response
+[16:01:23.512] Sent 56754 bytes
+[16:01:23.552] Received response
+[16:01:23.695] Sent 56379 bytes
+[16:01:23.732] Received response
+[16:01:23.874] Sent 56748 bytes
+[16:01:23.895] Received response
+[16:01:24.065] Sent 56932 bytes
+[16:01:24.092] Received response
+[16:01:24.372] Sent 56607 bytes
+[16:01:24.396] Received response
+[16:01:24.540] Sent 57214 bytes
+[16:01:24.566] Received response
+[16:01:24.706] Sent 57325 bytes
+[16:01:24.727] Received response
+[16:01:24.897] Sent 57616 bytes
+[16:01:24.933] Received response
+[16:01:25.074] Sent 57679 bytes
+[16:01:25.095] Received response
+[16:01:25.266] Sent 57333 bytes
+[16:01:25.339] Received response
+[16:01:25.671] Sent 57555 bytes
+[16:01:25.753] Received response
+[16:01:25.970] Sent 57375 bytes
+[16:01:26.054] Received response
+[16:01:26.143] Sent 57541 bytes
+[16:01:26.231] Received response
+[16:01:26.459] Sent 57404 bytes
+[16:01:26.532] Received response
+[16:01:45.007] Disposing
+[16:06:47.939] Starting Python process...
+[16:06:49.909] Python process ready
+[16:06:57.930] Sent 75593 bytes
+[16:06:57.931] Received response
+[ERROR] 16:06:57.973 - Exception: 'builtin_function_or_method' object has no attribute 'time'
+[16:06:57.973] Restarting process...
+[WARNING] 16:06:58.002 - Process exited
+[16:06:58.002] Starting Python process...
+[16:06:59.917] Python process ready
+[16:06:59.918] Starting Python process...
+[16:07:01.750] Python process ready
+[16:07:45.166] Sent 75373 bytes
+[16:07:45.167] Received response
+[ERROR] 16:07:45.176 - Exception: 'builtin_function_or_method' object has no attribute 'time'
+[16:07:45.176] Restarting process...
+[WARNING] 16:07:45.203 - Process exited
+[16:07:45.203] Starting Python process...
+[16:07:47.098] Python process ready
+[16:07:47.098] Starting Python process...
+[16:07:48.985] Python process ready
+[16:08:15.932] Starting Python process...
+[16:08:17.846] Python process ready
+[16:08:19.805] Sent 74881 bytes
+[16:08:19.806] Received response
+[ERROR] 16:08:19.831 - Exception: 'builtin_function_or_method' object has no attribute 'time'
+[16:08:19.831] Restarting process...
+[WARNING] 16:08:19.860 - Process exited
+[16:08:19.860] Starting Python process...
+[16:08:21.765] Python process ready
+[16:08:21.765] Starting Python process...
+[16:08:23.608] Python process ready
+[16:08:25.992] Disposing
+[16:08:51.026] Starting Python process...
+[16:08:52.965] Python process ready
+[16:08:53.863] Sent 68225 bytes
+[16:08:53.864] Received response
+[ERROR] 16:08:53.887 - Exception: 'builtin_function_or_method' object has no attribute 'time'
+[16:08:53.887] Restarting process...
+[WARNING] 16:08:53.916 - Process exited
+[16:08:53.916] Starting Python process...
+[16:08:55.804] Python process ready
+[16:08:55.804] Starting Python process...
+[16:08:57.688] Python process ready
+[16:08:59.607] Disposing
+[16:09:27.244] Starting Python process...
+[16:09:29.135] Python process ready
+[16:09:30.643] Sent 66014 bytes
+[16:09:32.357] Received response
+[16:09:32.962] Sent 66101 bytes
+[16:09:33.029] Received response
+[16:09:33.573] Sent 66145 bytes
+[16:09:33.617] Received response
+[16:09:33.762] Sent 65896 bytes
+[16:09:33.783] Received response
+[16:09:33.966] Sent 66200 bytes
+[16:09:34.017] Received response
+[16:09:34.100] Sent 66007 bytes
+[16:09:34.146] Received response
+[16:09:34.301] Sent 66132 bytes
+[16:09:34.356] Received response
+[16:09:34.499] Sent 66061 bytes
+[16:09:34.563] Received response
+[16:09:34.854] Sent 66357 bytes
+[16:09:34.888] Received response
+[16:09:35.035] Sent 66246 bytes
+[16:09:35.054] Received response
+[16:09:35.233] Sent 66051 bytes
+[16:09:35.285] Received response
+[16:09:35.397] Sent 66270 bytes
+[16:09:35.432] Received response
+[16:09:35.629] Sent 66270 bytes
+[16:09:35.650] Received response
+[16:09:35.836] Sent 66229 bytes
+[16:09:35.857] Received response
+[16:09:36.045] Sent 66057 bytes
+[16:09:36.085] Received response
+[16:09:36.310] Sent 66169 bytes
+[16:09:36.362] Received response
+[16:09:36.504] Sent 65982 bytes
+[16:09:36.563] Received response
+[16:09:37.182] Sent 65974 bytes
+[16:09:37.222] Received response
+[16:09:37.636] Sent 65963 bytes
+[16:09:37.710] Received response
+[16:09:38.304] Sent 66272 bytes
+[16:09:38.423] Received response
+[16:09:38.518] Sent 66107 bytes
+[16:09:38.658] Received response
+[16:09:39.674] Disposing
+[16:12:14.708] Starting Python process...
+[16:12:16.662] Python process ready
+[16:12:17.906] Sent 71493 bytes
+[16:12:19.610] Received response
+[16:12:21.494] Sent 76175 bytes
+[16:12:21.518] Received response
+[16:12:40.485] Sent 76679 bytes
+[16:12:40.714] Received response
+[16:12:40.893] Sent 76923 bytes
+[16:12:40.939] Received response
+[16:12:41.129] Sent 76521 bytes
+[16:12:41.178] Received response
+[16:12:41.317] Sent 76272 bytes
+[16:12:41.341] Received response
+[16:12:41.490] Sent 76437 bytes
+[16:12:41.516] Received response
+[16:14:12.730] Disposing
+[16:17:28.025] Starting Python process...
+[16:17:30.003] Python process ready
+[16:17:31.570] Sent 66488 bytes
+[16:17:33.220] Received response
+[16:17:33.567] Sent 67110 bytes
+[16:17:33.626] Received response
+[16:17:33.896] Sent 67131 bytes
+[16:17:33.921] Received response
+[16:17:34.376] Sent 67129 bytes
+[16:17:34.399] Received response
+[16:17:34.631] Sent 66754 bytes
+[16:17:34.653] Received response
+[16:17:34.899] Sent 67119 bytes
+[16:17:34.954] Received response
+[16:17:35.240] Sent 67018 bytes
+[16:17:35.286] Received response
+[16:17:35.508] Sent 66818 bytes
+[16:17:35.529] Received response
+[16:17:35.703] Sent 66899 bytes
+[16:17:35.751] Received response
+[16:17:35.905] Sent 67129 bytes
+[16:17:35.931] Received response
+[16:17:36.105] Sent 67010 bytes
+[16:17:36.126] Received response
+[16:17:36.306] Sent 67136 bytes
+[16:17:36.332] Received response
+[16:17:36.514] Sent 66956 bytes
+[16:17:36.552] Received response
+[16:17:36.708] Sent 66773 bytes
+[16:17:36.733] Received response
+[16:22:01.929] Starting Python process...
+[16:22:03.879] Python process ready
+[16:22:05.722] Sent 66754 bytes
+[16:22:07.355] Received response
+[16:22:07.849] Sent 66864 bytes
+[16:22:07.873] Received response
+[16:22:08.165] Sent 66898 bytes
+[16:22:08.235] Received response
+[16:22:08.646] Sent 67101 bytes
+[16:22:08.679] Received response
+[16:22:08.800] Sent 67082 bytes
+[16:22:08.823] Received response
+[16:22:09.047] Sent 66726 bytes
+[16:22:09.078] Received response
+[16:22:09.241] Sent 66722 bytes
+[16:22:09.262] Received response
+[16:22:10.176] Sent 66179 bytes
+[16:22:10.202] Received response
+[16:22:10.374] Sent 67022 bytes
+[16:22:10.429] Received response
+[16:22:10.581] Sent 65816 bytes
+[16:22:10.608] Received response
+[16:22:10.901] Sent 65982 bytes
+[16:22:10.970] Received response
+[16:22:11.123] Sent 66502 bytes
+[16:22:11.163] Received response
+[16:22:11.319] Sent 64974 bytes
+[16:22:11.342] Received response
+[16:22:11.499] Sent 64953 bytes
+[16:22:11.504] Received response
+[16:22:11.649] Sent 66388 bytes
+[16:22:11.706] Received response
+[16:22:11.850] Sent 65807 bytes
+[16:22:11.898] Received response
+[16:22:14.877] Sent 66747 bytes
+[16:22:15.185] Received response
+[16:22:15.381] Sent 66325 bytes
+[16:22:15.403] Received response
+[16:22:15.717] Sent 66539 bytes
+[16:22:15.738] Received response
+[16:22:15.989] Sent 66403 bytes
+[16:22:16.011] Received response
+[16:22:16.192] Sent 66233 bytes
+[16:22:16.235] Received response
+[16:22:16.424] Sent 66056 bytes
+[16:22:16.445] Received response
+[16:22:16.664] Sent 66216 bytes
+[16:22:16.698] Received response
+[16:22:16.915] Sent 66282 bytes
+[16:22:16.971] Received response
+[16:22:17.128] Sent 66226 bytes
+[16:22:17.175] Received response
+[16:22:17.337] Sent 65715 bytes
+[16:22:17.371] Received response
+[16:22:17.556] Sent 65933 bytes
+[16:22:17.594] Received response
+[16:22:17.788] Sent 65872 bytes
+[16:22:17.838] Received response
+[16:22:17.942] Sent 65883 bytes
+[16:22:17.982] Received response
+[16:22:18.187] Sent 65969 bytes
+[16:22:18.235] Received response
+[16:22:18.393] Sent 64797 bytes
+[16:22:18.444] Received response
+[16:22:18.590] Sent 65604 bytes
+[16:22:18.639] Received response
+[16:22:18.983] Sent 65576 bytes
+[16:22:19.049] Received response
+[16:22:19.193] Sent 65926 bytes
+[16:22:19.308] Received response
+[16:22:19.530] Sent 65555 bytes
+[16:22:19.643] Received response
+[16:22:19.720] Sent 65566 bytes
+[16:22:19.853] Received response
+[16:22:19.932] Sent 65661 bytes
+[16:22:20.045] Received response
+[16:22:20.118] Sent 65937 bytes
+[16:22:20.252] Received response
+[16:22:22.532] Sent 66454 bytes
+[16:22:22.722] Received response
+[16:22:22.925] Sent 66246 bytes
+[16:22:22.946] Received response
+[16:22:23.128] Sent 66329 bytes
+[16:22:23.179] Received response
+[16:22:23.468] Sent 66453 bytes
+[16:22:23.517] Received response
+[16:22:23.657] Sent 66658 bytes
+[16:22:23.728] Received response
+[16:22:23.929] Sent 66512 bytes
+[16:22:23.951] Received response
+[16:22:24.133] Sent 66725 bytes
+[16:22:24.155] Received response
+[16:22:24.327] Sent 66650 bytes
+[16:22:24.351] Received response
+[16:22:24.670] Sent 66737 bytes
+[16:22:24.779] Received response
+[16:22:25.069] Sent 66720 bytes
+[16:22:25.180] Received response
+[16:22:25.403] Sent 66415 bytes
+[16:22:25.517] Received response
+[16:22:25.804] Sent 66309 bytes
+[16:22:25.917] Received response
+[16:22:26.140] Sent 66373 bytes
+[16:22:26.252] Received response
+[16:22:27.439] Disposing

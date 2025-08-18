@@ -1,10 +1,5 @@
-﻿using Emgu.CV;
-using Emgu.CV.Ocl;
-using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
-using System;
+﻿using System;
 using System.Diagnostics;
-using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;

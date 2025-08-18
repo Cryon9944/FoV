@@ -18,15 +18,18 @@ def get_config(field: str = None):
         return config
     return config[field]
 
+
 CONFIG_NAME = "config.json"
 LOG_FILENAME = get_config('log_settings')["filename"]
 MODEL_FOLDER = get_config("model_folder")
-model_bytes = None
-saved_model = None
+MODEL_DIR = os.path.dirname(os.path.abspath(__file__))
+saved_model = get_config('model_name')
+model_bytes = YOLO(os.path.join(MODEL_DIR, MODEL_FOLDER, saved_model))
+
 
 def write_to_log(prediction):
     if prediction is None and not get_config('log_settings')['append_empty']:
-        return 
+        return
     log_entry = {
         datetime.now().isoformat(): {
             "model_name": get_config('model_name'),
@@ -44,17 +47,15 @@ def write_to_log(prediction):
     except Exception as e:
         sys.stderr.write(f"DEBUG: Failed to write log: {e}\n")
 
-def init_model():
+
+def check_model():
     global model_bytes
     global saved_model
-    model_dir = os.path.dirname(os.path.abspath(__file__))
     selected_model = get_config('model_name')
     if selected_model != saved_model:
-        model_path = os.path.join(model_dir, MODEL_FOLDER, selected_model)
+        model_path = os.path.join(MODEL_DIR, MODEL_FOLDER, selected_model)
         model_bytes = YOLO(model_path)
         saved_model = selected_model
-
-    return model_bytes
 
 
 def process_image(image_bytes):
@@ -63,11 +64,10 @@ def process_image(image_bytes):
         img = cv2.imdecode(np.frombuffer(image_bytes, np.uint8), cv2.IMREAD_COLOR)
         if img is None:
             return {"error": "Failed to decode image"}
-
-        model = init_model()
+        check_model()
 
         try:
-            results = model(img, verbose=False)
+            results = model_bytes(img, verbose=False)
         except Exception as e:
             return {"error": f"Model error: {str(e)}"}
 
@@ -82,20 +82,15 @@ def process_image(image_bytes):
         for result in results:
             for box in result.boxes:
                 detected_objects.append({
-                    "class": model.names[int(box.cls)],
+                    "class": model_bytes.names[int(box.cls)],
                     "confidence": float(box.conf),
                     "bbox": box.xyxy[0].tolist()
                 })
-                class_name = model.names[int(box.cls)]
+                class_name = model_bytes.names[int(box.cls)]
                 object_counts[class_name] = object_counts.get(class_name, 0) + 1
 
         prediction = None if not object_counts else object_counts
-
-        # Записываем в лог
-        write_to_log(prediction)
-        processing_time = time.time() - start_time
-        print(f"Processing time: {processing_time:.2f}s", file=sys.stderr)
-
+        write_to_log(prediction)  # Записываем в лог
         return {
             "image": img_base64,
             "objects": detected_objects
@@ -121,7 +116,6 @@ if __name__ == "__main__":
             size_line = sys.stdin.readline()  # Читаем размер изображения
             if not size_line:
                 break
-
             try:
                 size = int(size_line.strip())
             except ValueError:
