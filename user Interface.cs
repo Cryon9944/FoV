@@ -10,6 +10,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static IronPython.Modules._ast;
 
 namespace CVI
 {
@@ -32,10 +33,14 @@ namespace CVI
         private Bitmap _currentDisplayBitmap;
         private List<DetectedObject> _currentDetections = new List<DetectedObject>();
         private readonly object _detectionLock = new object();
+        private Dictionary<string, string> foodDictionary;
         public MainForm()
         {
             var config = ConfigData.Instance;
             scriptPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, config.PythonFilename);
+            // Чтение JSON файла
+            string json = File.ReadAllText(config.TranslateFilename);
+             foodDictionary = JsonConvert.DeserializeObject<Dictionary<string, string>>(json);
             //Таймер вызова Модели Питон
             _processingTimer = new System.Windows.Forms.Timer();
             _currentModelCallingInterval = config.ModelCalling_ms;
@@ -465,7 +470,7 @@ namespace CVI
                     {
                         //if (obj?.Class == null) continue; // вроде не нужно
 
-                        string className = obj.Class;
+                        string className = foodDictionary.ContainsKey(obj.Class) ? foodDictionary[obj.Class] : $"неизвестный класс {obj.Class}"; 
                         if (classCounter.ContainsKey(className))
                         {
                             classCounter[className]++;

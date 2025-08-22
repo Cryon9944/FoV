@@ -1,13 +1,10 @@
 import os
 import sys
 import json
-from datetime import datetime
-
 import cv2
 import numpy as np
 import torch
 from ultralytics import YOLO
-
 
 model_dir = os.path.dirname(os.path.abspath(__file__))
 CONFIG_NAME = "config.json"
@@ -22,13 +19,9 @@ def get_config(field: str = None):
 tmp_config = get_config()
 LOG_FILENAME = tmp_config['log_settings']["filename"]
 MODEL_FOLDER = tmp_config["model_folder"]
-TRANSLATE_FILE_NAME = tmp_config['translate_filename']
-Translate_path = os.path.join(model_dir, TRANSLATE_FILE_NAME)
-with open(Translate_path, encoding='utf8') as f:
-    translate_dct = json.load(f)
 saved_model = tmp_config['model_name']
 MODEL_DIR = os.path.dirname(os.path.abspath(__file__))
-model_bytes = YOLO(os.path.join(MODEL_DIR, MODEL_FOLDER, saved_model))# Предзагрузка модели
+model_bytes = YOLO(os.path.join(MODEL_DIR, MODEL_FOLDER, saved_model)) # Предзагрузка модели
 
 
 
@@ -51,8 +44,7 @@ def process_image(image_bytes):
     return {
         "objects": [
             {
-                "class": translate_dct.get(model_bytes.names[int(box.cls)], 'неизвестное блюдо'),
-                # "class": model_bytes.names[int(box.cls)],
+                "class": model_bytes.names[int(box.cls)],
                 "confidence": float(box.conf),
                 "bbox": box.xyxy[0].tolist()
             }
