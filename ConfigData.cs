@@ -1,5 +1,4 @@
-﻿using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
+﻿using Newtonsoft.Json.Linq;
 using System;
 using System.IO;
 
@@ -10,12 +9,10 @@ namespace CVI
         public string Filename { get; set; }
         public bool AppendEmpty { get; set; }
     }
-
     public sealed class ConfigData
     {
         // Статический экземпляр, инициализируемый сразу
         private static readonly ConfigData _instance = new ConfigData();
-
         public static ConfigData Instance => _instance;
 
         // Свойства конфига
@@ -24,9 +21,25 @@ namespace CVI
         public LogSettings LogSettings { get; private set; }
         public string ModelsExtension { get; private set; }
         public string WeightsFilename { get; private set; }
-        public string PythonFilename { get; private set; }
-        private const string CONFIG_NAME = "config.json";
+        public string PythonFilename { get; private set; }        
+        public int DrawUpdate_ms { get; private set ; }
+        public string TranslateFilename { get; private set; }
 
+        public string GetConfigName { get; private set; }
+        public int ModelCalling_ms
+        {
+            get => _modelCalling_ms; private set
+            {
+                if (_modelCalling_ms != value)
+                {
+                    _modelCalling_ms = value;
+                    ConfigChanged?.Invoke(this, EventArgs.Empty);
+                }
+            }
+        }
+        public const string CONFIG_NAME = "config.json";
+        public event EventHandler ConfigChanged;
+        private int _modelCalling_ms;
         // Явный статический конструктор для дополнительного контроля
         static ConfigData()
         {
@@ -46,9 +59,10 @@ namespace CVI
         {
             try
             {
+                GetConfigName = CONFIG_NAME;
                 var json = File.ReadAllText(CONFIG_NAME);
                 var config = JObject.Parse(json);
-
+                
                 ModelName = config["model_name"]?.ToString();
                 ModelsDirectory = config["model_folder"]?.ToString();
                 LogSettings = new LogSettings
@@ -59,22 +73,15 @@ namespace CVI
                 ModelsExtension = config["models_extension"]?.ToString();
                 WeightsFilename = config["weights_filename"]?.ToString();
                 PythonFilename = config["python_filename"]?.ToString();
+                ModelCalling_ms = config["frame_rate_detection_ms"]?.ToObject<int>() ?? 100; // раз в сколько сек отправлять на разметку в питон
+                DrawUpdate_ms = config["drawing_update_ms"]?.ToObject<int>() ?? 20; // это fps= 1000/n, где n -этот параметр обновления разметки
+                TranslateFilename = config["translate_filename"]?.ToString();
+                
             }
             catch (Exception ex)
             {
-                // Запасные значения
-                ModelName = "yoloLAST.pt";
-                ModelsDirectory = "models";
-                LogSettings = new LogSettings
-                {
-                    Filename = "log.json",
-                    AppendEmpty = true
-                };
-                ModelsExtension = "*.pt";
-                WeightsFilename = "weights.csv";
-                PythonFilename = "Cotleta vision.py";
-
                 Console.WriteLine($"Ошибка загрузки конфига: {ex.Message}");
+                throw ex;    
             }
         }
 
@@ -82,45 +89,51 @@ namespace CVI
         {
             LoadConfig();
         }
-
-        public void UpdateModelName(string newModelName)
+        public void UpdateConfigValue<T>(string jsonPath, T newValue, Action<T> updateProperty = null)
         {
             try
             {
                 var json = File.ReadAllText(CONFIG_NAME);
                 var config = JObject.Parse(json);
+                var pathParts = jsonPath.Split('.');
+                JToken current = config;
 
-                config["model_name"] = newModelName;
+                for (int i = 0; i < pathParts.Length - 1; i++)
+                {
+                    current = current[pathParts[i]] ?? (current[pathParts[i]] = new JObject());
+                }
+
+                current[pathParts[pathParts.Length - 1]] = new JValue(newValue);
                 File.WriteAllText(CONFIG_NAME, config.ToString());
-                ModelName = newModelName;
+                updateProperty?.Invoke(newValue);
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Ошибка при обновлении имени модели: {ex.Message}");
+                Console.WriteLine($"Ошибка: {ex.Message}");
                 throw;
             }
+        }
+
+        public void UpdateModelCallingRate(int newFreq)
+        {
+            UpdateConfigValue("frame_rate_detection_ms", newFreq, value => ModelCalling_ms = value);
+        }
+
+        public void UpdateModelName(string newModelName)
+        {
+            UpdateConfigValue("model_name", newModelName, value => ModelName = value);
         }
 
         public void UpdateLogAppendEmpty(bool newAppendEmptyValue)
         {
-            try
-            {
-                var json = File.ReadAllText(CONFIG_NAME);
-                var config = JObject.Parse(json);
-
-                if (config["log_settings"] == null)
-                {
-                    config["log_settings"] = new JObject();
-                }
-                config["log_settings"]["append_empty"] = newAppendEmptyValue;
-                File.WriteAllText(CONFIG_NAME, config.ToString(Formatting.Indented));
-                LogSettings.AppendEmpty = newAppendEmptyValue;
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Ошибка при обновлении параметра лога: {ex.Message}");
-                throw;
-            }
+            UpdateConfigValue("log_settings.append_empty", newAppendEmptyValue,
+                             value => LogSettings.AppendEmpty = value);
         }
+        public void UpdateDrawing(int newDrawing_ms)
+        {
+            UpdateConfigValue("drawing_update_ms", newDrawing_ms,
+                             value => DrawUpdate_ms = value);
+        }
+
     }
 }

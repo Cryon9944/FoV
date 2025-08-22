@@ -197,6 +197,7 @@ C:\Users\user\Source\Repos\CVWF\obj\Debug\CVI.csproj.CoreCompileInputs.cache
 C:\Users\user\Source\Repos\CVWF\obj\Debug\CVI.csproj.Up2Date
 C:\Users\user\Source\Repos\CVWF\obj\Debug\CVI.exe
 C:\Users\user\Source\Repos\CVWF\obj\Debug\CVI.pdb
-C:\Users\user\Source\Repos\CVWF\bin\Debug\Cotleta vision.py
 C:\Users\user\Source\Repos\CVWF\bin\Debug\log.json
 C:\Users\user\Source\Repos\CVWF\bin\Debug\weights.csv
+C:\Users\user\Source\Repos\CVWF\bin\Debug\Cotleta_vision_realtime.py
+C:\Users\user\Source\Repos\CVWF\bin\Debug\russian_names.json

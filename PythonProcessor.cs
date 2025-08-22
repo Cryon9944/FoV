@@ -100,7 +100,51 @@ public sealed class PythonProcessor : IDisposable
             }
         }
     }
+    // Добавить новый метод для непрерывной обработки
+    public async Task<PythonResult> ProcessFrameContinuouslyAsync(Mat frame, CancellationToken ct)
+    {
+        await _semaphore.WaitAsync(ct);
+        try
+        {
+            using (var cts = CancellationTokenSource.CreateLinkedTokenSource(ct))
+            {
+                cts.CancelAfter(TimeSpan.FromSeconds(_timeoutSeconds));
 
+                byte[] imageData = frame.ToImage<Bgr, byte>().ToJpegData();
+                string jsonResult;
+
+                // Отправляем размер изображения
+                string sizeHeader = $"{imageData.Length}\n";
+                await _process.StandardInput.WriteAsync(sizeHeader);
+                await _process.StandardInput.BaseStream.WriteAsync(imageData, 0, imageData.Length, cts.Token);
+                await _process.StandardInput.WriteLineAsync();
+                await _process.StandardInput.FlushAsync();
+
+                // Читаем ответ
+                var responseTask = _process.StandardOutput.ReadLineAsync();
+                if (await Task.WhenAny(responseTask, Task.Delay(-1, cts.Token)) == responseTask)
+                {
+                    jsonResult = await responseTask;
+                }
+                else
+                {
+                    throw new TimeoutException($"No response after {_timeoutSeconds} seconds");
+                }
+
+                return JsonConvert.DeserializeObject<PythonResult>(jsonResult);
+            }
+        }
+        catch (Exception ex) when (!(ex is OperationCanceledException))
+        {
+            _logWriter.WriteLine($"[ERROR] {DateTime.Now:HH:mm:ss.fff} - {ex.GetType().Name}: {ex.Message}");
+            RestartPythonProcess();
+            throw;
+        }
+        finally
+        {
+            _semaphore.Release();
+        }
+    }
     public async Task<(Bitmap ProcessedImage, string DetectedObjects)> ProcessImageAsync(Mat frame, CancellationToken ct)
     {
         await _semaphore.WaitAsync(ct);

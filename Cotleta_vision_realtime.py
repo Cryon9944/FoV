@@ -1,125 +1,73 @@
-import sys
-from datetime import datetime
-import cv2
-import json
-import numpy as np
-from ultralytics import YOLO
-import base64
 import os
-import time
+import sys
+import json
+from datetime import datetime
+
+import cv2
+import numpy as np
+import torch
+from ultralytics import YOLO
 
 
+model_dir = os.path.dirname(os.path.abspath(__file__))
+CONFIG_NAME = "config.json"
+config_path = os.path.join(model_dir, CONFIG_NAME)
 def get_config(field: str = None):
-    model_dir = os.path.dirname(os.path.abspath(__file__))
-    config_path = os.path.join(model_dir, CONFIG_NAME)
     with open(config_path) as f:
         config = json.load(f)
     if field is None:
         return config
     return config[field]
 
-CONFIG_NAME = "config.json"
-LOG_FILENAME = get_config('log_settings')["filename"]
-MODEL_FOLDER = get_config("model_folder")
-model_bytes = None
-saved_model = None
+tmp_config = get_config()
+LOG_FILENAME = tmp_config['log_settings']["filename"]
+MODEL_FOLDER = tmp_config["model_folder"]
+TRANSLATE_FILE_NAME = tmp_config['translate_filename']
+Translate_path = os.path.join(model_dir, TRANSLATE_FILE_NAME)
+with open(Translate_path, encoding='utf8') as f:
+    translate_dct = json.load(f)
+saved_model = tmp_config['model_name']
+MODEL_DIR = os.path.dirname(os.path.abspath(__file__))
+model_bytes = YOLO(os.path.join(MODEL_DIR, MODEL_FOLDER, saved_model))# Предзагрузка модели
 
-def write_to_log(prediction):
-    if prediction is None and not get_config('log_settings')['append_empty']:
-        return 
-    log_entry = {
-        datetime.now().isoformat(): {
-            "model_name": get_config('model_name'),
-            "predict": prediction}}
-    try:
-        if os.path.exists(LOG_FILENAME):
-            with open(LOG_FILENAME, 'r') as f:
-                existing_data = json.load(f)
-        else:
-            existing_data = {}
-        existing_data.update(log_entry)
-        with open(LOG_FILENAME, 'w') as f:
-            json.dump(existing_data, f, indent=2)
 
-    except Exception as e:
-        sys.stderr.write(f"DEBUG: Failed to write log: {e}\n")
 
 def init_model():
     global model_bytes
     global saved_model
-    model_dir = os.path.dirname(os.path.abspath(__file__))
     selected_model = get_config('model_name')
     if selected_model != saved_model:
-        model_path = os.path.join(model_dir, MODEL_FOLDER, selected_model)
+        model_path = os.path.join(MODEL_DIR, MODEL_FOLDER, selected_model)
         model_bytes = YOLO(model_path)
         saved_model = selected_model
-
-    return model_bytes
-
+    # Очистка видеопамяти (если используется GPU)
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
 
 def process_image(image_bytes):
-    try:
-        start_time = time.time()
-        img = cv2.imdecode(np.frombuffer(image_bytes, np.uint8), cv2.IMREAD_COLOR)
-        if img is None:
-            return {"error": "Failed to decode image"}
-
-        model = init_model()
-
-        try:
-            results = model(img, verbose=False)
-        except Exception as e:
-            return {"error": f"Model error: {str(e)}"}
-
-        # Аннотирование
-        annotated_img = results[0].plot()
-        _, buffer = cv2.imencode('.jpg', annotated_img)
-        img_base64 = base64.b64encode(buffer).decode('utf-8')
-
-        # Сбор результатов
-        detected_objects = []
-        object_counts = {}  # Для подсчета количества объектов каждого класса
-        for result in results:
-            for box in result.boxes:
-                detected_objects.append({
-                    "class": model.names[int(box.cls)],
-                    "confidence": float(box.conf),
-                    "bbox": box.xyxy[0].tolist()
-                })
-                class_name = model.names[int(box.cls)]
-                object_counts[class_name] = object_counts.get(class_name, 0) + 1
-
-        prediction = None if not object_counts else object_counts
-
-        # Записываем в лог
-        write_to_log(prediction)
-        processing_time = time.time() - start_time
-        print(f"Processing time: {processing_time:.2f}s", file=sys.stderr)
-
-        return {
-            "image": img_base64,
-            "objects": detected_objects
-        }
-
-    except Exception as e:
-        return {"error": str(e)}
-
-
-def read_exact(size):
-    data = bytearray()
-    while len(data) < size:
-        remaining = size - len(data)
-        data.extend(sys.stdin.buffer.read(remaining))
-    return data
+    img = cv2.imdecode(np.frombuffer(image_bytes, np.uint8), cv2.IMREAD_COLOR)
+    init_model()
+    results = model_bytes(img, verbose=False)
+    return {
+        "objects": [
+            {
+                "class": translate_dct.get(model_bytes.names[int(box.cls)], 'неизвестное блюдо'),
+                # "class": model_bytes.names[int(box.cls)],
+                "confidence": float(box.conf),
+                "bbox": box.xyxy[0].tolist()
+            }
+            for box in results[0].boxes
+        ]
+    }
 
 
 if __name__ == "__main__":
-    print("READY", flush=True)
+    try:
+        print("READY", flush=True)  # Сигнал готовности
 
-    while True:
-        try:
-            size_line = sys.stdin.readline()  # Читаем размер изображения
-            if not size_line:
+        while True:
+            size_line = sys.stdin.readline() # Чтение размера изображения
+            if not size_line:  # Критически важная проверка!
                 break
 
             try:
@@ -127,14 +75,13 @@ if __name__ == "__main__":
             except ValueError:
                 print(json.dumps({"error": "Invalid size header"}), flush=True)
                 continue
+            image_data = sys.stdin.buffer.read(size)
+            sys.stdin.readline()  # Чтение завершающего \n
+            result = process_image(image_data)
+            print(json.dumps(result), flush=True)
 
-            image_data = read_exact(size)  # Читаем данные изображения
-            sys.stdin.readline()  # Читаем завершающий newline
-            result = process_image(image_data)  # Обрабатываем изображение
-            print(json.dumps(result), flush=True)  # Отправляем результат
-
-        except KeyboardInterrupt:
-            break
-        except Exception as e:
-            print(json.dumps({"error": f"System error: {str(e)}"}), flush=True)
-            break
+    except KeyboardInterrupt:
+        sys.exit(0)
+    except Exception as e:
+        print(json.dumps({"error": f"System error: {str(e)}"}), flush=True)
+        sys.exit(1)

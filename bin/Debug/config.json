@@ -1,5 +1,5 @@
 {
-  "model_name": "best.pt",
+  "model_name": "yoloLAST.pt",
   "model_folder": "models",
   "log_settings": {
     "filename": "log.json",
@@ -7,5 +7,8 @@
   },
   "weights_filename": "weights.csv",
   "models_extension": "*.pt",
-  "python_filename": "Cotleta vision.py"
+  "python_filename": "Cotleta_vision_realtime.py",
+  "frame_rate_detection_ms": 1000,
+  "drawing_update_ms": 1,
+  "translate_filename": "russian_names.json"
 }
