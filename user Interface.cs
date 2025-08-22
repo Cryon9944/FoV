@@ -10,7 +10,6 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using static IronPython.Modules._ast;
 
 namespace CVI
 {
@@ -34,6 +33,10 @@ namespace CVI
         private List<DetectedObject> _currentDetections = new List<DetectedObject>();
         private readonly object _detectionLock = new object();
         private Dictionary<string, string> foodDictionary;
+        private bool _isVideoPaused = false;
+        private Bitmap _pausedFrame = null;
+        private Bitmap _annotatedFrame = null; // Кадр с нарисованной разметкой
+        private readonly object _pauseLock = new object();
         public MainForm()
         {
             var config = ConfigData.Instance;
@@ -86,23 +89,23 @@ namespace CVI
 
         private void ProcessFrame(object sender, EventArgs e)
         {
+            if (_isVideoPaused) return; // Не обрабатываем кадры на паузе
+
             lock (_syncLock)
             {
                 _capture.Read(_currentFrame);
 
                 if (!_currentFrame.IsEmpty)
                 {
-                    // Отображаем текущий кадр
                     using (Image<Bgr, byte> img = _currentFrame.ToImage<Bgr, byte>())
                     {
                         Bitmap bitmap = img.ToBitmap();
                         winvid.BeginInvoke(new Action(() => UpdatePictureBox(bitmap)));
                     }
 
-                    // Добавляем в очередь для обработки
                     lock (_queueLock)
                     {
-                        if (_frameQueue.Count < 2) // Ограничиваем очередь
+                        if (_frameQueue.Count < 2)
                         {
                             _frameQueue.Enqueue(_currentFrame.Clone());
                         }
@@ -254,27 +257,26 @@ namespace CVI
                 Debug.WriteLine($"Draw error: {ex}");
             }
         }
-       
+
 
         private void UpdatePictureBox(Bitmap bitmap)
         {
-            if (IsDisposed || winvid.IsDisposed || bitmap == null) return;
+            if (IsDisposed || winvid.IsDisposed || bitmap == null || _isVideoPaused)
+                return;
 
             Bitmap oldDisplay = null;
             Bitmap oldImage = null;
 
             try
             {
-                // Сохраняем текущий кадр для отрисовки
                 oldDisplay = _currentDisplayBitmap;
                 _currentDisplayBitmap = (Bitmap)bitmap.Clone();
 
-                // Обновляем PictureBox
                 if (winvid.InvokeRequired)
                 {
                     winvid.Invoke((MethodInvoker)delegate
                     {
-                        if (!IsDisposed && !winvid.IsDisposed)
+                        if (!IsDisposed && !winvid.IsDisposed && !_isVideoPaused)
                         {
                             oldImage = winvid.Image as Bitmap;
                             winvid.Image = (Bitmap)_currentDisplayBitmap.Clone();
@@ -283,8 +285,11 @@ namespace CVI
                 }
                 else
                 {
-                    oldImage = winvid.Image as Bitmap;
-                    winvid.Image = (Bitmap)_currentDisplayBitmap.Clone();
+                    if (!IsDisposed && !winvid.IsDisposed && !_isVideoPaused)
+                    {
+                        oldImage = winvid.Image as Bitmap;
+                        winvid.Image = (Bitmap)_currentDisplayBitmap.Clone();
+                    }
                 }
             }
             catch (Exception ex)
@@ -299,7 +304,8 @@ namespace CVI
         }
         private void RefreshDetectionDisplay()
         {
-            if (IsDisposed || winvid.IsDisposed) return;
+            if (IsDisposed || winvid.IsDisposed || _currentDisplayBitmap == null)
+                return;
 
             Bitmap tempBitmap = null;
             Bitmap oldImage = null;
@@ -308,37 +314,57 @@ namespace CVI
             {
                 lock (_detectionLock)
                 {
-                    if (_currentDisplayBitmap == null || _currentDetections.Count == 0)
+                    if (_currentDetections.Count == 0)
+                    {
+                        // Если нет разметки - просто показываем чистый кадр
+                        _annotatedFrame?.Dispose();
+                        _annotatedFrame = null;
+
+                        if (this.InvokeRequired)
+                        {
+                            this.Invoke((MethodInvoker)delegate
+                            {
+                                if (!IsDisposed && !winvid.IsDisposed && !_isVideoPaused)
+                                {
+                                    oldImage = winvid.Image as Bitmap;
+                                    winvid.Image = (Bitmap)_currentDisplayBitmap.Clone();
+                                    oldImage?.Dispose();
+                                }
+                            });
+                        }
                         return;
+                    }
 
-                    // Создаем копию для работы
+                    // Создаем копию и рисуем разметку
                     tempBitmap = (Bitmap)_currentDisplayBitmap.Clone();
-
-                    // Рисуем разметку на временном bitmap
                     DrawDetectionResults(tempBitmap);
+
+                    // Сохраняем кадр с разметкой
+                    _annotatedFrame?.Dispose();
+                    _annotatedFrame = (Bitmap)tempBitmap.Clone();
                 }
 
-                // В UI потоке обновляем изображение
+                // Обновляем отображение
                 if (this.InvokeRequired)
                 {
                     this.Invoke((MethodInvoker)delegate
                     {
-                        if (!IsDisposed && !winvid.IsDisposed)
+                        if (!IsDisposed && !winvid.IsDisposed && !_isVideoPaused)
                         {
                             oldImage = winvid.Image as Bitmap;
-                            winvid.Image = tempBitmap;
-                            tempBitmap = null; // Предотвращаем dispose
+                            winvid.Image = (Bitmap)tempBitmap.Clone();
+                            tempBitmap = null;
                             oldImage?.Dispose();
                         }
                     });
                 }
                 else
                 {
-                    if (!IsDisposed && !winvid.IsDisposed)
+                    if (!IsDisposed && !winvid.IsDisposed && !_isVideoPaused)
                     {
                         oldImage = winvid.Image as Bitmap;
-                        winvid.Image = tempBitmap;
-                        tempBitmap = null; // Предотвращаем dispose
+                        winvid.Image = (Bitmap)tempBitmap.Clone();
+                        tempBitmap = null;
                         oldImage?.Dispose();
                     }
                 }
@@ -375,6 +401,8 @@ namespace CVI
                     }
                     _frameQueue.Clear();
                 }
+                _pausedFrame?.Dispose();
+                _pausedFrame = null;
                 // 5. Остановка и освобождение камеры
                 if (_capture != null)
                 {
@@ -389,6 +417,8 @@ namespace CVI
                         Debug.WriteLine($"Error disposing capture: {ex}");
                     }
                 }
+                _annotatedFrame?.Dispose();
+                _annotatedFrame = null;
                 // 6. Освобождение текущего кадра
                 _currentFrame?.Dispose();
                 _currentFrame = null;
@@ -450,27 +480,140 @@ namespace CVI
             }
         }
 
-        private void markup_Click(object sender, EventArgs e)
+        private void btn_createCheck_Click(object sender, EventArgs e)
+        {
+            lock (_pauseLock)
+            {
+                if (_isVideoPaused)
+                {
+                    // Возобновляем видео
+                    ResumeVideo();
+                    btn_createCheck.Text = "Создать чек";
+                }
+                else
+                {
+                    // Проверяем, есть ли обнаруженные объекты
+                    lock (_detectionLock)
+                    {
+                        if (_currentDetections.Count == 0) { ShowTemporaryMessage("Ничего не обнаружено"); ; return;}
+                    }
+                    // Если есть объекты - приостанавливаем видео
+                    PauseVideo();
+                    btn_createCheck.Text = "Продолжить видео";
+                }
+            }
+        }
+
+        private void PauseVideo()
+        {
+            if (_isVideoPaused) return;
+
+            _isVideoPaused = true;
+
+            // Останавливаем таймеры обработки
+            _processingTimer?.Stop();
+
+            // Показываем сохраненный кадр с разметкой
+            winvid.Invoke((MethodInvoker)delegate
+            {
+                Bitmap frameToShow = null;
+
+                // Пробуем использовать аннотированный кадр
+                if (_annotatedFrame != null)
+                {
+                    try
+                    {
+                        frameToShow = (Bitmap)_annotatedFrame.Clone();
+                    }
+                    catch
+                    {
+                        frameToShow = null;
+                    }
+                }
+
+                // Если аннотированный не доступен, используем обычный
+                if (frameToShow == null && _currentDisplayBitmap != null)
+                {
+                    try
+                    {
+                        frameToShow = (Bitmap)_currentDisplayBitmap.Clone();
+                    }
+                    catch
+                    {
+                        frameToShow = null;
+                    }
+                }
+
+                // Если все else failed, создаем пустой bitmap
+                if (frameToShow == null)
+                {
+                    frameToShow = new Bitmap(winvid.Width, winvid.Height);
+                }
+
+                winvid.Image?.Dispose();
+                winvid.Image = frameToShow;
+            });
+
+            // Показываем информацию о детекциях
+            ShowDetectionInfo();
+        }
+
+        private void ResumeVideo()
+        {
+            if (!_isVideoPaused) return;
+
+            _isVideoPaused = false;
+
+            // Возобновляем таймеры
+            _processingTimer?.Start();
+
+            // Очищаем сохраненный кадр (не обязательно, но для экономии памяти)
+            _annotatedFrame?.Dispose();
+            _annotatedFrame = null;
+
+            // Возвращаем live видео
+            winvid.Invoke((MethodInvoker)delegate
+            {
+                if (_currentDisplayBitmap != null)
+                {
+                    winvid.Image?.Dispose();
+                    winvid.Image = (Bitmap)_currentDisplayBitmap.Clone();
+                }
+            });
+        }
+        private void ShowTemporaryMessage(string message)
+        {
+            tbox_check.Text = message;
+
+            // Очищаем сообщение через 5 секунд
+            Task.Delay(5000).ContinueWith(t =>
+            {
+                if (!IsDisposed && !tbox_check.IsDisposed)
+                {
+                    this.Invoke((MethodInvoker)delegate
+                    {
+                        if (tbox_check.Text == message) // Проверяем, что сообщение не изменилось
+                        {
+                            tbox_check.Text = string.Empty;
+                        }
+                    });
+                }
+            });
+        }
+        private void ShowDetectionInfo()
         {
             try
             {
                 lock (_detectionLock)
                 {
-                    if (_currentDetections.Count == 0)
-                    {
-                        tbox_check.Text = "No detections found";
-                        return;
-                    }
-
-                    // Создаем словарь для подсчета классов
+                    // Убрали проверку на Count == 0, так как вызываем только когда есть объекты
                     Dictionary<string, int> classCounter = new Dictionary<string, int>();
 
-                    // Подсчитываем количество вхождений каждого класса
                     foreach (var obj in _currentDetections)
                     {
-                        //if (obj?.Class == null) continue; // вроде не нужно
+                        string className = foodDictionary.ContainsKey(obj.Class) ?
+                            foodDictionary[obj.Class] : $"неизвестный класс {obj.Class}";
 
-                        string className = foodDictionary.ContainsKey(obj.Class) ? foodDictionary[obj.Class] : $"неизвестный класс {obj.Class}"; 
                         if (classCounter.ContainsKey(className))
                         {
                             classCounter[className]++;
@@ -481,21 +624,26 @@ namespace CVI
                         }
                     }
 
-                    // Формируем строку для вывода в TextBox
                     StringBuilder result = new StringBuilder();
+                    result.AppendLine("=== ОБНАРУЖЕННЫЕ ОБЪЕКТЫ ===");
+                    result.AppendLine($"Время: {DateTime.Now:HH:mm:ss}");
+                    result.AppendLine("----------------------------");
+
                     foreach (var entry in classCounter)
                     {
-                        result.AppendLine($"{entry.Key}: {entry.Value}");
+                        result.AppendLine($"{entry.Key}: {entry.Value} шт.");
                     }
 
-                    // Выводим результат в TextBox
+                    result.AppendLine("----------------------------");
+                    result.AppendLine($"Всего: {_currentDetections.Count} объектов");
+
                     tbox_check.Text = result.ToString();
                 }
             }
             catch (Exception ex)
             {
                 Debug.WriteLine($"Markup error: {ex}");
-                tbox_check.Text = $"Error: {ex.Message}";
+                tbox_check.Text = $"Ошибка: {ex.Message}";
             }
         }
     }
