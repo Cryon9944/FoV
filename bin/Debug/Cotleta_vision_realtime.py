@@ -9,6 +9,7 @@ from ultralytics import YOLO
 model_dir = os.path.dirname(os.path.abspath(__file__))
 CONFIG_NAME = "config.json"
 config_path = os.path.join(model_dir, CONFIG_NAME)
+
 def get_config(field: str = None):
     with open(config_path) as f:
         config = json.load(f)

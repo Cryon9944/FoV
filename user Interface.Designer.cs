@@ -37,9 +37,10 @@
             // 
             // winvid
             // 
-            this.winvid.Location = new System.Drawing.Point(-29, 48);
+            this.winvid.Location = new System.Drawing.Point(-52, 11);
+            this.winvid.Margin = new System.Windows.Forms.Padding(2);
             this.winvid.Name = "winvid";
-            this.winvid.Size = new System.Drawing.Size(1467, 778);
+            this.winvid.Size = new System.Drawing.Size(1487, 977);
             this.winvid.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.winvid.TabIndex = 0;
             this.winvid.TabStop = false;
@@ -49,9 +50,10 @@
             this.adminButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(49)))), ((int)(((byte)(49)))));
             this.adminButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.adminButton.ForeColor = System.Drawing.Color.White;
-            this.adminButton.Location = new System.Drawing.Point(25, 899);
+            this.adminButton.Location = new System.Drawing.Point(1513, 885);
+            this.adminButton.Margin = new System.Windows.Forms.Padding(2);
             this.adminButton.Name = "adminButton";
-            this.adminButton.Size = new System.Drawing.Size(366, 55);
+            this.adminButton.Size = new System.Drawing.Size(274, 45);
             this.adminButton.TabIndex = 3;
             this.adminButton.Tag = "false";
             this.adminButton.Text = "Панель администратора";
@@ -63,9 +65,10 @@
             this.btn_createCheck.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(49)))), ((int)(((byte)(49)))));
             this.btn_createCheck.Font = new System.Drawing.Font("Microsoft Sans Serif", 24F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.btn_createCheck.ForeColor = System.Drawing.Color.White;
-            this.btn_createCheck.Location = new System.Drawing.Point(671, 876);
+            this.btn_createCheck.Location = new System.Drawing.Point(1513, 790);
+            this.btn_createCheck.Margin = new System.Windows.Forms.Padding(2);
             this.btn_createCheck.Name = "btn_createCheck";
-            this.btn_createCheck.Size = new System.Drawing.Size(358, 95);
+            this.btn_createCheck.Size = new System.Drawing.Size(268, 77);
             this.btn_createCheck.TabIndex = 5;
             this.btn_createCheck.Text = "Составить чек";
             this.btn_createCheck.UseVisualStyleBackColor = false;
@@ -78,27 +81,29 @@
             this.tbox_check.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.tbox_check.Font = new System.Drawing.Font("Microsoft Sans Serif", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.tbox_check.ForeColor = System.Drawing.Color.White;
-            this.tbox_check.Location = new System.Drawing.Point(1500, 129);
+            this.tbox_check.Location = new System.Drawing.Point(1385, 81);
+            this.tbox_check.Margin = new System.Windows.Forms.Padding(2);
             this.tbox_check.Multiline = true;
             this.tbox_check.Name = "tbox_check";
             this.tbox_check.ReadOnly = true;
             this.tbox_check.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.tbox_check.Size = new System.Drawing.Size(493, 630);
+            this.tbox_check.Size = new System.Drawing.Size(486, 678);
             this.tbox_check.TabIndex = 6;
             this.tbox_check.Text = "Нажмите кнопку составления чека!";
             // 
             // MainForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(36)))), ((int)(((byte)(36)))), ((int)(((byte)(36)))));
-            this.ClientSize = new System.Drawing.Size(1924, 1055);
+            this.ClientSize = new System.Drawing.Size(1924, 1061);
             this.Controls.Add(this.tbox_check);
             this.Controls.Add(this.btn_createCheck);
             this.Controls.Add(this.adminButton);
             this.Controls.Add(this.winvid);
             this.ForeColor = System.Drawing.Color.White;
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "MainForm";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             ((System.ComponentModel.ISupportInitialize)(this.winvid)).EndInit();

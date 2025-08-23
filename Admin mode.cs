@@ -211,6 +211,9 @@ namespace CVI
             ConfigData.Instance.UpdateDrawing((int)chooseDrawRate.Value);
         }
 
-        
+        private void lbl_helpDrawRate_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

@@ -99,7 +99,6 @@ C:\Users\projects\CV_canteen\InterfaceC#\CVI\obj\Debug\CVI.csproj.Up2Date
 C:\Users\projects\CV_canteen\InterfaceC#\CVI\obj\Debug\CVI.exe
 C:\Users\projects\CV_canteen\InterfaceC#\CVI\obj\Debug\CVI.pdb
 C:\Users\user\Desktop\CVI\bin\Debug\config.json
-C:\Users\user\Desktop\CVI\bin\Debug\Cotleta vision.py
 C:\Users\user\Desktop\CVI\bin\Debug\CVI.exe.config
 C:\Users\user\Desktop\CVI\bin\Debug\CVI.exe
 C:\Users\user\Desktop\CVI\bin\Debug\CVI.pdb
@@ -201,3 +200,7 @@ C:\Users\user\Source\Repos\CVWF\bin\Debug\log.json
 C:\Users\user\Source\Repos\CVWF\bin\Debug\weights.csv
 C:\Users\user\Source\Repos\CVWF\bin\Debug\Cotleta_vision_realtime.py
 C:\Users\user\Source\Repos\CVWF\bin\Debug\russian_names.json
+C:\Users\user\Desktop\CVI\bin\Debug\Cotleta_vision_realtime.py
+C:\Users\user\Desktop\CVI\bin\Debug\log.json
+C:\Users\user\Desktop\CVI\bin\Debug\russian_names.json
+C:\Users\user\Desktop\CVI\bin\Debug\weights.csv

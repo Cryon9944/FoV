@@ -76,7 +76,7 @@ namespace CVI
         {
             try
             {
-                _capture = new VideoCapture(0, VideoCapture.API.Any);
+                _capture = new VideoCapture(1, VideoCapture.API.Any);
                 Application.Idle += ProcessFrame;
             }
             catch (Exception ex)
@@ -625,7 +625,7 @@ namespace CVI
                     }
 
                     StringBuilder result = new StringBuilder();
-                    result.AppendLine("=== ОБНАРУЖЕННЫЕ ОБЪЕКТЫ ===");
+                    result.AppendLine("= ОБНАРУЖЕННЫЕ ОБЪЕКТЫ =");
                     result.AppendLine($"Время: {DateTime.Now:HH:mm:ss}");
                     result.AppendLine("----------------------------");
 
