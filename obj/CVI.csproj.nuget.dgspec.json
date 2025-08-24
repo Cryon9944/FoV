@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\user\\Desktop\\CVI\\CVI.csproj": {}
+    "C:\\Users\\user\\Source\\Repos\\CVWF\\CVI.csproj": {}
   },
   "projects": {
-    "C:\\Users\\user\\Desktop\\CVI\\CVI.csproj": {
+    "C:\\Users\\user\\Source\\Repos\\CVWF\\CVI.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\user\\Desktop\\CVI\\CVI.csproj",
+        "projectUniqueName": "C:\\Users\\user\\Source\\Repos\\CVWF\\CVI.csproj",
         "projectName": "CVI",
-        "projectPath": "C:\\Users\\user\\Desktop\\CVI\\CVI.csproj",
+        "projectPath": "C:\\Users\\user\\Source\\Repos\\CVWF\\CVI.csproj",
         "packagesPath": "C:\\Users\\user\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\user\\Desktop\\CVI\\obj\\",
+        "outputPath": "C:\\Users\\user\\Source\\Repos\\CVWF\\obj\\",
         "projectStyle": "PackageReference",
         "skipContentFileWrite": true,
         "UsingMicrosoftNETSdk": false,

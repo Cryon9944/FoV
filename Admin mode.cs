@@ -39,6 +39,7 @@ namespace CVI
             TRANSLATE_FILE_NAME = config.TranslateFilename;
 
             ModelName = config.ModelName;
+
             // Инициализация путей
             WeightsFilePath = Path.Combine(Application.StartupPath, WEIGHTS_FILE_NAME);
             ModelsDirectoryPath = Path.Combine(Application.StartupPath, MODELS_DIRECTORY);
@@ -52,7 +53,7 @@ namespace CVI
             lbl_filenameweights.Text = WEIGHTS_FILE_NAME;
             lbl_logname.Text = LOG_FILE_NAME;
             lbl_config.Text = CONFIG_FILE_NAME;
-
+            lbl_translate.Text = TRANSLATE_FILE_NAME;
             InitializeComponents();
             InitializeTimer();
             
@@ -78,7 +79,6 @@ namespace CVI
         private void LoadConfig()
         {
             comboBoxModels.Text = ModelName;
-            //comboBoxModels.Text = string.IsNullOrWhiteSpace(ModelName)  ? ModelName : "Выберите модель";        // не работает чёт       
         }
 
         private void LoadModelFilesToComboBox(ComboBox comboBox)

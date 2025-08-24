@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "0gCp6mF++yw=",
+  "dgSpecHash": "AjDdtMGRCQ0=",
   "success": true,
-  "projectFilePath": "C:\\Users\\user\\Desktop\\CVI\\CVI.csproj",
+  "projectFilePath": "C:\\Users\\user\\Source\\Repos\\CVWF\\CVI.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\user\\.nuget\\packages\\dynamiclanguageruntime\\1.3.5\\dynamiclanguageruntime.1.3.5.nupkg.sha512",
     "C:\\Users\\user\\.nuget\\packages\\emgu.cv\\4.11.0.5746\\emgu.cv.4.11.0.5746.nupkg.sha512",

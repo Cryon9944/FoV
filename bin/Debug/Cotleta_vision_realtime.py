@@ -6,8 +6,8 @@ import numpy as np
 import torch
 from ultralytics import YOLO
 
-model_dir = os.path.dirname(os.path.abspath(__file__))
 CONFIG_NAME = "config.json"
+model_dir = os.path.dirname(os.path.abspath(__file__))
 config_path = os.path.join(model_dir, CONFIG_NAME)
 
 def get_config(field: str = None):
