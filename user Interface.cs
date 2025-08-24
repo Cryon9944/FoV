@@ -49,9 +49,9 @@ namespace CVI
             _processingTimer.Tick += ProcessFrameQueue;
             _processingTimer.Start();
             ConfigData.Instance.ConfigChanged += OnConfigChanged;
-            var refreshTimer = new System.Windows.Forms.Timer { Interval = 200 }; 
-            refreshTimer.Tick += (s, e) => RefreshDetectionDisplay();
-            refreshTimer.Start();
+            //var refreshTimer = new System.Windows.Forms.Timer { Interval = 200 }; 
+            //refreshTimer.Tick += (s, e) => RefreshDetectionDisplay();
+            //refreshTimer.Start();
             InitializeComponent();
             InitializeCamera();
             InitializePythonProcessor();
@@ -95,17 +95,16 @@ namespace CVI
 
                 if (!_currentFrame.IsEmpty)
                 {
-                    // СОЗДАЕМ И СОХРАНЯЕМ BITMAP
                     using (Image<Bgr, byte> img = _currentFrame.ToImage<Bgr, byte>())
                     {
                         Bitmap bitmap = img.ToBitmap();
 
-                        // ОБНОВЛЯЕМ ТЕКУЩИЙ КАДР ДЛЯ ОТОБРАЖЕНИЯ
+                        // ОБНОВЛЯЕМ ТЕКУЩИЙ КАДР
                         _currentDisplayBitmap?.Dispose();
                         _currentDisplayBitmap = (Bitmap)bitmap.Clone();
 
-                        // НЕМЕДЛЕННО ОБНОВЛЯЕМ PictureBox
-                        UpdatePictureBox(bitmap);
+                        // ОБНОВЛЯЕМ ОТОБРАЖЕНИЕ (С РАЗМЕТКОЙ ЕСЛИ ЕСТЬ)
+                        UpdateDetectionDisplay();
                     }
 
                     // Добавляем в очередь для обработки
@@ -125,7 +124,6 @@ namespace CVI
                 return;
 
             Mat frameToProcess = null;
-            // ДОБАВЬТЕ ПРОВЕРКУ ОЧЕРЕДИ:
             lock (_queueLock)
             {
                 if (_frameQueue.Count > 0)
@@ -150,6 +148,9 @@ namespace CVI
                     {
                         _currentDetections = result.Objects;
                     }
+
+                    // НЕМЕДЛЕННО ОБНОВЛЯЕМ РАЗМЕТКУ ПРИ ПОЛУЧЕНИИ НОВЫХ ДАННЫХ
+                    UpdateDetectionDisplay();
                 }
                 else
                 {
@@ -157,6 +158,8 @@ namespace CVI
                     {
                         _currentDetections.Clear();
                     }
+                    // Тоже обновляем (очищаем разметку)
+                    UpdateDetectionDisplay();
                 }
             }
             catch (OperationCanceledException)
@@ -170,11 +173,67 @@ namespace CVI
                 {
                     _currentDetections.Clear();
                 }
+                UpdateDetectionDisplay();
             }
             finally
             {
                 frameToProcess?.Dispose();
                 _isFrameProcessing = false;
+            }
+        }
+        private void UpdateDetectionDisplay()
+        {
+            if (IsDisposed || winvid.IsDisposed || _currentDisplayBitmap == null || _isVideoPaused)
+                return;
+
+            try
+            {
+                if (winvid.InvokeRequired)
+                {
+                    winvid.BeginInvoke((MethodInvoker)delegate
+                    {
+                        UpdatePictureBoxWithDetections();
+                    });
+                }
+                else
+                {
+                    UpdatePictureBoxWithDetections();
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"UpdateDetectionDisplay error: {ex}");
+            }
+        }
+
+        private void UpdatePictureBoxWithDetections()
+        {
+            if (IsDisposed || winvid.IsDisposed || _currentDisplayBitmap == null || _isVideoPaused)
+                return;
+
+            try
+            {
+                // Создаем копию текущего кадра
+                using (Bitmap tempBitmap = (Bitmap)_currentDisplayBitmap.Clone())
+                {
+                    // Рисуем разметку если есть детекции
+                    lock (_detectionLock)
+                    {
+                        if (_currentDetections.Count > 0)
+                        {
+                            DrawDetectionResults(tempBitmap);
+                        }
+                    }
+
+                    // Обновляем PictureBox
+                    var oldImage = winvid.Image;
+                    winvid.Image = (Bitmap)tempBitmap.Clone();
+                    oldImage?.Dispose();
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"UpdatePictureBoxWithDetections error: {ex}");
             }
         }
         private void OnConfigChanged(object sender, EventArgs e)
@@ -262,116 +321,6 @@ namespace CVI
             catch (Exception ex)
             {
                 Debug.WriteLine($"Draw error: {ex}");
-            }
-        }
-
-
-        private void UpdatePictureBox(Bitmap bitmap)
-        {
-            if (IsDisposed || winvid.IsDisposed || bitmap == null || _isVideoPaused)
-                return;
-
-            try
-            {
-                if (winvid.InvokeRequired)
-                {
-                    winvid.BeginInvoke((MethodInvoker)delegate
-                    {
-                        if (!IsDisposed && !winvid.IsDisposed && !_isVideoPaused)
-                        {
-                            var oldImage = winvid.Image;
-                            winvid.Image = (Bitmap)bitmap.Clone();
-                            oldImage?.Dispose();
-                        }
-                    });
-                }
-                else
-                {
-                    var oldImage = winvid.Image;
-                    winvid.Image = (Bitmap)bitmap.Clone();
-                    oldImage?.Dispose();
-                }
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine($"UpdatePictureBox error: {ex}");
-            }
-        }
-        private void RefreshDetectionDisplay()
-        {
-            if (IsDisposed || winvid.IsDisposed || _currentDisplayBitmap == null || _isVideoPaused)
-                return;
-
-            // Быстрая проверка есть ли детекции
-            bool hasDetections;
-            lock (_detectionLock)
-            {
-                hasDetections = _currentDetections.Count > 0;
-            }
-
-            if (!hasDetections)
-            {
-                // Если нет детекций - просто выходим, основной поток сам покажет чистый кадр
-                return;
-            }
-
-            // Есть детекции - обновляем с разметкой
-            try
-            {
-                winvid.BeginInvoke((MethodInvoker)delegate
-                {
-                    if (!IsDisposed && !winvid.IsDisposed && !_isVideoPaused && _currentDisplayBitmap != null)
-                    {
-                        UpdatePictureBoxWithDetections();
-                    }
-                });
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine($"Refresh error: {ex}");
-            }
-        }
-
-        private void UpdatePictureBoxWithDetections()
-        {
-            try
-            {
-                // Создаем копию текущего кадра
-                using (Bitmap tempBitmap = (Bitmap)_currentDisplayBitmap.Clone())
-                {
-                    // Рисуем разметку на временной копии
-                    DrawDetectionResults(tempBitmap);
-
-                    // Обновляем PictureBox
-                    var oldImage = winvid.Image;
-                    winvid.Image = (Bitmap)tempBitmap.Clone();
-                    oldImage?.Dispose();
-                }
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine($"UpdatePictureBoxWithDetections error: {ex}");
-            }
-        }
-
-        private void DrawOnPictureBox()
-        {
-            try
-            {
-                // Создаем копию для рисования
-                using (Bitmap tempBitmap = (Bitmap)_currentDisplayBitmap.Clone())
-                {
-                    // Рисуем разметку на временном bitmap
-                    DrawDetectionResults(tempBitmap);
-
-                    // Обновляем PictureBox
-                    winvid.Image?.Dispose();
-                    winvid.Image = (Bitmap)tempBitmap.Clone();
-                }
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine($"DrawOnPictureBox error: {ex}");
             }
         }
 
