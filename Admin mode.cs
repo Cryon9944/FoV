@@ -16,12 +16,15 @@ namespace CVI
         private  string ModelName;
         private string CONFIG_FILE_NAME;
         private string TRANSLATE_FILE_NAME;
+        private string COLORS_FILE_NAME;
         // Полные пути к файлам
         private readonly string WeightsFilePath;
         private readonly string ModelsDirectoryPath;
         private readonly string LogFilePath;
         private readonly string ConfigFilePath;
         private readonly string TranslateFilePath;
+        private readonly string ColorsFilePath;
+
 
         // Таймер для обновления
         private Timer updateTimer;
@@ -37,6 +40,8 @@ namespace CVI
             LOG_FILE_NAME = config.LogSettings.Filename;
             CONFIG_FILE_NAME = config.GetConfigName;
             TRANSLATE_FILE_NAME = config.TranslateFilename;
+            COLORS_FILE_NAME = config.ColorFilename;
+
 
             ModelName = config.ModelName;
 
@@ -46,14 +51,17 @@ namespace CVI
             LogFilePath = Path.Combine(Application.StartupPath, LOG_FILE_NAME);
             ConfigFilePath = Path.Combine(Application.StartupPath, CONFIG_FILE_NAME);
             TranslateFilePath = Path.Combine(Application.StartupPath, TRANSLATE_FILE_NAME);
+            ColorsFilePath = Path.Combine(Application.StartupPath, COLORS_FILE_NAME);
+
             //Вывод действительных значений с конфига
             chkAppendEmpty.Checked = config.LogSettings.AppendEmpty;
             chooseModelCall.Value = config.ModelCalling_ms;
-            chooseDrawRate.Value = config.DrawUpdate_ms;
             lbl_filenameweights.Text = WEIGHTS_FILE_NAME;
             lbl_logname.Text = LOG_FILE_NAME;
             lbl_config.Text = CONFIG_FILE_NAME;
             lbl_translate.Text = TRANSLATE_FILE_NAME;
+            lbl_colorFilename.Text = COLORS_FILE_NAME;
+
             InitializeComponents();
             InitializeTimer();
             
@@ -191,7 +199,10 @@ namespace CVI
         private void lbl_config_Click(object sender, EventArgs e)
         {
             OpenFile(ConfigFilePath, CONFIG_FILE_NAME);
-
+        }
+        private void lbl_colorFilename_Click(object sender, EventArgs e)
+        {
+            OpenFile(ColorsFilePath, COLORS_FILE_NAME);
         }
         private void lbl_translate_Click(object sender, EventArgs e)
         {
@@ -206,14 +217,6 @@ namespace CVI
             ConfigData.Instance.UpdateModelCallingRate((int)chooseModelCall.Value);
         }
 
-        private void chooseDrawRate_ValueChanged(object sender, EventArgs e)
-        {
-            ConfigData.Instance.UpdateDrawing((int)chooseDrawRate.Value);
-        }
-
-        private void lbl_helpDrawRate_Click(object sender, EventArgs e)
-        {
-
-        }
+        
     }
 }

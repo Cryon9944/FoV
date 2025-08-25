@@ -8,7 +8,7 @@
   "weights_filename": "weights.csv",
   "models_extension": "*.pt",
   "python_filename": "Cotleta_vision_realtime.py",
-  "frame_rate_detection_ms": 400,
-  "drawing_update_ms": 30,
-  "translate_filename": "russian_names.json"
+  "frame_rate_detection_ms": 1000,
+  "translate_filename": "russian_names.json",
+  "color_filename": "classes_colors.json"
 }

@@ -4,6 +4,7 @@ using System.IO;
 
 namespace CVI
 {
+
     public class LogSettings
     {
         public string Filename { get; set; }
@@ -20,12 +21,12 @@ namespace CVI
         public string ModelsDirectory { get; private set; }
         public LogSettings LogSettings { get; private set; }
         public string ModelsExtension { get; private set; }
+        public string PythonFilename { get; private set; }
         public string WeightsFilename { get; private set; }
-        public string PythonFilename { get; private set; }        
-        public int DrawUpdate_ms { get; private set ; }
         public string TranslateFilename { get; private set; }
-
+        public string ColorFilename { get; private set; }
         public string GetConfigName { get; private set; }
+
         public int ModelCalling_ms
         {
             get => _modelCalling_ms; private set
@@ -37,10 +38,10 @@ namespace CVI
                 }
             }
         }
-        public const string CONFIG_NAME = "config.json";
         public event EventHandler ConfigChanged;
         private int _modelCalling_ms;
-        // Явный статический конструктор для дополнительного контроля
+        public const string CONFIG_NAME = "config.json";
+
         static ConfigData()
         {
             if (!File.Exists(CONFIG_NAME))
@@ -73,9 +74,9 @@ namespace CVI
                 ModelsExtension = config["models_extension"]?.ToString();
                 WeightsFilename = config["weights_filename"]?.ToString();
                 PythonFilename = config["python_filename"]?.ToString();
-                ModelCalling_ms = config["frame_rate_detection_ms"]?.ToObject<int>() ?? 100; // раз в сколько сек отправлять на разметку в питон
-                DrawUpdate_ms = config["drawing_update_ms"]?.ToObject<int>() ?? 20; // это fps= 1000/n, где n -этот параметр обновления разметки
                 TranslateFilename = config["translate_filename"]?.ToString();
+                ColorFilename = config["color_filename"]?.ToString();
+                ModelCalling_ms = config["frame_rate_detection_ms"]?.ToObject<int>() ?? 100; // раз в сколько сек отправлять на разметку в питон
                 
             }
             catch (Exception ex)
@@ -128,11 +129,6 @@ namespace CVI
         {
             UpdateConfigValue("log_settings.append_empty", newAppendEmptyValue,
                              value => LogSettings.AppendEmpty = value);
-        }
-        public void UpdateDrawing(int newDrawing_ms)
-        {
-            UpdateConfigValue("drawing_update_ms", newDrawing_ms,
-                             value => DrawUpdate_ms = value);
         }
 
     }

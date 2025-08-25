@@ -32,6 +32,8 @@ namespace CVI
         private List<DetectedObject> _currentDetections = new List<DetectedObject>();
         private readonly object _detectionLock = new object();
         private Dictionary<string, string> foodDictionary;
+        private DishColorDict colorDictionary;
+
         private bool _isVideoPaused = false;
         private Bitmap _pausedFrame = null;
         private readonly object _pauseLock = new object();
@@ -39,19 +41,17 @@ namespace CVI
         {
             var config = ConfigData.Instance;
             scriptPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, config.PythonFilename);
-            // Чтение JSON файла
-            string json = File.ReadAllText(config.TranslateFilename);
-             foodDictionary = JsonConvert.DeserializeObject<Dictionary<string, string>>(json);
+            // Чтение JSON файлов
+            string json_food_translate = File.ReadAllText(config.TranslateFilename);
+            foodDictionary = JsonConvert.DeserializeObject<Dictionary<string, string>>(json_food_translate);
+            colorDictionary = new DishColorDict(config.ColorFilename);
             //Таймер вызова Модели Питон
             _processingTimer = new System.Windows.Forms.Timer();
             _currentModelCallingInterval = config.ModelCalling_ms;
             _processingTimer.Interval = _currentModelCallingInterval;
             _processingTimer.Tick += ProcessFrameQueue;
             _processingTimer.Start();
-            ConfigData.Instance.ConfigChanged += OnConfigChanged;
-            //var refreshTimer = new System.Windows.Forms.Timer { Interval = 200 }; 
-            //refreshTimer.Tick += (s, e) => RefreshDetectionDisplay();
-            //refreshTimer.Start();
+            ConfigData.Instance.ConfigChanged += OnConfigChanged;           
             InitializeComponent();
             InitializeCamera();
             InitializePythonProcessor();
@@ -274,11 +274,13 @@ namespace CVI
                     if (_currentDetections.Count == 0) return;
 
                     using (Graphics g = Graphics.FromImage(bitmap))
-                    using (Pen pen = new Pen(Color.Red, 3))
                     using (Font font = new Font("Arial", 12, FontStyle.Bold))
                     using (Brush textBrush = new SolidBrush(Color.Yellow))
                     using (Brush bgBrush = new SolidBrush(Color.FromArgb(128, 0, 0, 0)))
                     {
+                        Color boxColor;
+                        Color textColor;
+                            
                         foreach (var obj in _currentDetections)
                         {
                             if (obj?.Bbox == null || obj.Bbox.Count < 4) continue;
@@ -297,23 +299,26 @@ namespace CVI
                             }
 
                             Rectangle rect = new Rectangle(x, y, width, height);
+                            boxColor = colorDictionary[obj.Class];
+                            textColor = GetContrastColor(boxColor);
+                            using (Pen pen = new Pen(boxColor, 3))
+                            {      // Рисуем bounding box
+                                g.DrawRectangle(pen, rect);
 
-                            // Рисуем bounding box
-                            g.DrawRectangle(pen, rect);
+                                // Рисуем фон для текста
+                                string label = $"{obj.Class} {obj.Confidence * 100:F1}%";
+                                SizeF textSize = g.MeasureString(label, font);
 
-                            // Рисуем фон для текста
-                            string label = $"{obj.Class} {obj.Confidence * 100:F1}%";
-                            SizeF textSize = g.MeasureString(label, font);
+                                // Проверяем, чтобы текст не выходил за границы
+                                float textX = Math.Max(0, Math.Min(rect.X, bitmap.Width - textSize.Width));
+                                float textY = Math.Max(0, Math.Min(rect.Y - textSize.Height, bitmap.Height - textSize.Height));
 
-                            // Проверяем, чтобы текст не выходил за границы
-                            float textX = Math.Max(0, Math.Min(rect.X, bitmap.Width - textSize.Width));
-                            float textY = Math.Max(0, Math.Min(rect.Y - textSize.Height, bitmap.Height - textSize.Height));
+                                RectangleF textBg = new RectangleF(textX, textY, textSize.Width, textSize.Height);
+                                g.FillRectangle(bgBrush, textBg);
 
-                            RectangleF textBg = new RectangleF(textX, textY, textSize.Width, textSize.Height);
-                            g.FillRectangle(bgBrush, textBg);
-
-                            // Рисуем текст
-                            g.DrawString(label, font, textBrush, textX, textY);
+                                // Рисуем текст
+                                g.DrawString(label, font, textBrush, textX, textY);
+                            }
                         }
                     }
                 }
@@ -323,7 +328,14 @@ namespace CVI
                 Debug.WriteLine($"Draw error: {ex}");
             }
         }
+        private Color GetContrastColor(Color backgroundColor)
+        {
+            // Вычисляем яркость цвета по формуле восприятия
+            double luminance = (0.299 * backgroundColor.R + 0.587 * backgroundColor.G + 0.114 * backgroundColor.B) / 255;
 
+            // Возвращаем белый или черный в зависимости от яркости фона
+            return luminance > 0.5 ? Color.Black : Color.White;
+        }
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
             try

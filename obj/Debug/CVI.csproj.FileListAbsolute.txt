@@ -204,3 +204,4 @@ C:\Users\user\Desktop\CVI\bin\Debug\Cotleta_vision_realtime.py
 C:\Users\user\Desktop\CVI\bin\Debug\log.json
 C:\Users\user\Desktop\CVI\bin\Debug\russian_names.json
 C:\Users\user\Desktop\CVI\bin\Debug\weights.csv
+C:\Users\user\Source\Repos\CVWF\bin\Debug\classes_colors.json
