@@ -54,6 +54,7 @@
     <Compile Include="Admin mode.Designer.cs">
       <DependentUpon>Admin mode.cs</DependentUpon>
     </Compile>
+    <Compile Include="CameraController.cs" />
     <Compile Include="ConfigData.cs" />
     <Compile Include="DishColorDict.cs" />
     <Compile Include="PythonProcessor.cs" />

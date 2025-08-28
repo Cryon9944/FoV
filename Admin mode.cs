@@ -9,21 +9,10 @@ namespace CVI
     public partial class AdminPanelForm : Form
     {        
         // Константы для имен файлов
-        private  string WEIGHTS_FILE_NAME;
-        private  string MODELS_DIRECTORY;
-        private  string MODELS_EXTENSION;
-        private  string LOG_FILE_NAME;
         private  string ModelName;
-        private string CONFIG_FILE_NAME;
-        private string TRANSLATE_FILE_NAME;
-        private string COLORS_FILE_NAME;
         // Полные пути к файлам
-        private readonly string WeightsFilePath;
-        private readonly string ModelsDirectoryPath;
-        private readonly string LogFilePath;
-        private readonly string ConfigFilePath;
-        private readonly string TranslateFilePath;
-        private readonly string ColorsFilePath;
+       
+        ConfigData config;
 
 
         // Таймер для обновления
@@ -32,35 +21,17 @@ namespace CVI
         public AdminPanelForm()
         {
             InitializeComponent();
-
-            var config = ConfigData.Instance;
-            WEIGHTS_FILE_NAME = config.WeightsFilename;
-            MODELS_DIRECTORY = config.ModelsDirectory;
-            MODELS_EXTENSION = config.ModelsExtension;
-            LOG_FILE_NAME = config.LogSettings.Filename;
-            CONFIG_FILE_NAME = config.GetConfigName;
-            TRANSLATE_FILE_NAME = config.TranslateFilename;
-            COLORS_FILE_NAME = config.ColorFilename;
-
-
+            config = ConfigData.Instance;  
             ModelName = config.ModelName;
-
-            // Инициализация путей
-            WeightsFilePath = Path.Combine(Application.StartupPath, WEIGHTS_FILE_NAME);
-            ModelsDirectoryPath = Path.Combine(Application.StartupPath, MODELS_DIRECTORY);
-            LogFilePath = Path.Combine(Application.StartupPath, LOG_FILE_NAME);
-            ConfigFilePath = Path.Combine(Application.StartupPath, CONFIG_FILE_NAME);
-            TranslateFilePath = Path.Combine(Application.StartupPath, TRANSLATE_FILE_NAME);
-            ColorsFilePath = Path.Combine(Application.StartupPath, COLORS_FILE_NAME);
 
             //Вывод действительных значений с конфига
             chkAppendEmpty.Checked = config.LogSettings.AppendEmpty;
             chooseModelCall.Value = config.ModelCalling_ms;
-            lbl_filenameweights.Text = WEIGHTS_FILE_NAME;
-            lbl_logname.Text = LOG_FILE_NAME;
-            lbl_config.Text = CONFIG_FILE_NAME;
-            lbl_translate.Text = TRANSLATE_FILE_NAME;
-            lbl_colorFilename.Text = COLORS_FILE_NAME;
+            lbl_filenameweights.Text = config.WeightsFilename;
+            lbl_logname.Text = config.LogSettings.Filename;
+            lbl_config.Text = config.GetConfigName;
+            lbl_translate.Text = config.TranslateFilename;
+            lbl_colorFilename.Text = config.ColorFilename;
 
             InitializeComponents();
             InitializeTimer();
@@ -91,13 +62,13 @@ namespace CVI
 
         private void LoadModelFilesToComboBox(ComboBox comboBox)
         {
-            if (!Directory.Exists(ModelsDirectoryPath))
+            if (!Directory.Exists(config.ModelsDirectoryPath))
             {
-                ShowErrorMessage($"Папка '{MODELS_DIRECTORY}' не найдена: {ModelsDirectoryPath}");
+                ShowErrorMessage($"Папка '{config.ModelsDirectory}' не найдена: {config.ModelsDirectoryPath}");
                 return;
             }
 
-            var modelFiles = Directory.GetFiles(ModelsDirectoryPath, MODELS_EXTENSION)
+            var modelFiles = Directory.GetFiles(config.ModelsDirectoryPath, config.ModelsExtension)
                                     .Select(Path.GetFileName)
                                     .ToArray();
 
@@ -133,7 +104,7 @@ namespace CVI
             try
             {
                        
-                var modelPath = Path.Combine(ModelsDirectoryPath, ModelName);
+                var modelPath = Path.Combine(config.ModelsDirectoryPath, ModelName);
                 fullmodelPath.Text = modelPath; 
             }
             catch (Exception ex)
@@ -189,24 +160,24 @@ namespace CVI
         }
         private void labelweights_Click(object sender, EventArgs e)
         {
-            OpenFile(WeightsFilePath, WEIGHTS_FILE_NAME);            
+            OpenFile(config.WeightsFilePath, config.WeightsFilename);            
         }
 
         private void labellog_Click(object sender, EventArgs e)
         {
-            OpenFile(LogFilePath, LOG_FILE_NAME);            
+            OpenFile(config.LogFilePath, config.LogSettings.Filename);            
         }
         private void lbl_config_Click(object sender, EventArgs e)
         {
-            OpenFile(ConfigFilePath, CONFIG_FILE_NAME);
+            OpenFile(config.ConfigFilePath, config.GetConfigName);
         }
         private void lbl_colorFilename_Click(object sender, EventArgs e)
         {
-            OpenFile(ColorsFilePath, COLORS_FILE_NAME);
+            OpenFile(config.ColorsFilePath, config.ColorFilename);
         }
         private void lbl_translate_Click(object sender, EventArgs e)
         {
-            OpenFile(TranslateFilePath, TRANSLATE_FILE_NAME);            
+            OpenFile(config.TranslateFilePath, config.TranslateFilename);            
         }
         private void chkAppendEmpty_CheckedChanged(object sender, EventArgs e)
         {

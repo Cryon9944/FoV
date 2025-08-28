@@ -3,7 +3,7 @@
   "model_folder": "models",
   "log_settings": {
     "filename": "log.json",
-    "append_empty": false
+    "append_empty": true
   },
   "weights_filename": "weights.csv",
   "models_extension": "*.pt",

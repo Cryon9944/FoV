@@ -1,6 +1,7 @@
 ﻿using Newtonsoft.Json.Linq;
 using System;
 using System.IO;
+using System.Windows.Forms;
 
 namespace CVI
 {
@@ -27,6 +28,13 @@ namespace CVI
         public string ColorFilename { get; private set; }
         public string GetConfigName { get; private set; }
 
+        public string WeightsFilePath { get; private set; }
+        public  string ModelsDirectoryPath { get; private set; }
+        public  string LogFilePath { get; private set; }
+        public  string ConfigFilePath { get; private set; }
+        public  string TranslateFilePath { get; private set; }
+        public  string ColorsFilePath { get; private set; }
+        public string PythonFilePath { get; private set; }
         public int ModelCalling_ms
         {
             get => _modelCalling_ms; private set
@@ -65,19 +73,29 @@ namespace CVI
                 var config = JObject.Parse(json);
                 
                 ModelName = config["model_name"]?.ToString();
-                ModelsDirectory = config["model_folder"]?.ToString();
+                ModelCalling_ms = config["frame_rate_detection_ms"]?.ToObject<int>() ?? 100; // раз в сколько сек отправлять на разметку в питон         
                 LogSettings = new LogSettings
                 {
                     Filename = config["log_settings"]?["filename"]?.ToString(),
                     AppendEmpty = config["log_settings"]?["append_empty"]?.ToObject<bool>() ?? false
                 };
+                ModelsDirectory = config["model_folder"]?.ToString();
+
                 ModelsExtension = config["models_extension"]?.ToString();
                 WeightsFilename = config["weights_filename"]?.ToString();
                 PythonFilename = config["python_filename"]?.ToString();
                 TranslateFilename = config["translate_filename"]?.ToString();
                 ColorFilename = config["color_filename"]?.ToString();
-                ModelCalling_ms = config["frame_rate_detection_ms"]?.ToObject<int>() ?? 100; // раз в сколько сек отправлять на разметку в питон
-                
+
+
+                WeightsFilePath = Path.Combine(Application.StartupPath, WeightsFilename);
+                ModelsDirectoryPath = Path.Combine(Application.StartupPath, ModelsDirectory);
+                LogFilePath = Path.Combine(Application.StartupPath, LogSettings.Filename);
+                ConfigFilePath = Path.Combine(Application.StartupPath, CONFIG_NAME);
+                TranslateFilePath = Path.Combine(Application.StartupPath, TranslateFilename);
+                ColorsFilePath = Path.Combine(Application.StartupPath, ColorFilename);
+                PythonFilePath = Path.Combine(Application.StartupPath, PythonFilename);
+
             }
             catch (Exception ex)
             {
