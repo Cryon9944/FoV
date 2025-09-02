@@ -20,5 +20,9 @@
     "predict": {
       "red_compote": 1
     }
+  },
+  "2025-08-29T13:53:09.63": {
+    "model_name": "yoloLAST.pt",
+    "predict": null
   }
 }

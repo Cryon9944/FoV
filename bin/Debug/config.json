@@ -3,9 +3,9 @@
   "model_folder": "models",
   "log_settings": {
     "filename": "log.json",
-    "append_empty": true
+    "append_empty": false
   },
-  "weights_filename": "weights.csv",
+  "weights_filename": "classes_weights.json",
   "models_extension": "*.pt",
   "python_filename": "Cotleta_vision_realtime.py",
   "frame_rate_detection_ms": 1000,

@@ -3,6 +3,7 @@ using Emgu.CV;
 using Emgu.CV.Structure;
 using Newtonsoft.Json;
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
@@ -18,7 +19,10 @@ public sealed class PythonProcessor : IDisposable
     private readonly SemaphoreSlim _semaphore = new SemaphoreSlim(1, 1);
     private bool _isDisposed;
     private readonly StreamWriter _logWriter;
-    private int _timeoutSeconds = 45; // Увеличенный таймаут
+    private int _timeoutSeconds = 45;
+    private StreamWriter _stdinWriter;
+    private StreamReader _stdoutReader;
+    private StreamReader _stderrReader;
 
     public PythonProcessor(string scriptPath)
     {
@@ -70,18 +74,21 @@ public sealed class PythonProcessor : IDisposable
                 };
 
                 _process.Start();
+
+                // Инициализируем потоки
+                _stdinWriter = _process.StandardInput;
+                _stdoutReader = _process.StandardOutput;
+                _stderrReader = _process.StandardError;
+
                 _process.BeginErrorReadLine();
 
                 // Ждем инициализации с таймаутом
                 using (var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10)))
                 {
-                    var readyTask = _process.StandardOutput.ReadLineAsync();
-
+                    var readyTask = _stdoutReader.ReadLineAsync();
                     try
                     {
-                        // Синхронное ожидание с таймаутом
                         readyTask.Wait(cts.Token);
-
                         if (readyTask.Result?.Trim() != "READY")
                             throw new Exception("Invalid ready signal");
                     }
@@ -100,8 +107,8 @@ public sealed class PythonProcessor : IDisposable
             }
         }
     }
-    // Добавить новый метод для непрерывной обработки
-    public async Task<PythonResult> ProcessFrameContinuouslyAsync(Mat frame, CancellationToken ct)
+
+    public async Task<PythonResult> ProcessFrameWithWeightAsync(Mat frame, float weight, CancellationToken ct)
     {
         await _semaphore.WaitAsync(ct);
         try
@@ -110,18 +117,32 @@ public sealed class PythonProcessor : IDisposable
             {
                 cts.CancelAfter(TimeSpan.FromSeconds(_timeoutSeconds));
 
-                byte[] imageData = frame.ToImage<Bgr, byte>().ToJpegData();
-                string jsonResult;
+                // Конвертируем изображение в JPEG
+                byte[] imageData;
+                using (var ms = new MemoryStream())
+                {
+                    using (Image<Bgr, byte> img = frame.ToImage<Bgr, byte>())
+                    {
+                        img.ToJpegData(85); // Качество 85%
+                        imageData = img.ToJpegData(85);
+                    }
+                }
 
-                // Отправляем размер изображения
-                string sizeHeader = $"{imageData.Length}\n";
-                await _process.StandardInput.WriteAsync(sizeHeader);
-                await _process.StandardInput.BaseStream.WriteAsync(imageData, 0, imageData.Length, cts.Token);
-                await _process.StandardInput.WriteLineAsync();
-                await _process.StandardInput.FlushAsync();
+                // Подготавливаем бинарные данные: вес (4 байта) + размер изображения (4 байта)
+                byte[] weightBytes = BitConverter.GetBytes(weight);
+                byte[] sizeBytes = BitConverter.GetBytes(imageData.Length);
+
+                // Отправляем бинарные данные
+                await _stdinWriter.BaseStream.WriteAsync(weightBytes, 0, 4, cts.Token);
+                await _stdinWriter.BaseStream.WriteAsync(sizeBytes, 0, 4, cts.Token);
+                await _stdinWriter.BaseStream.WriteAsync(imageData, 0, imageData.Length, cts.Token);
+                await _stdinWriter.BaseStream.FlushAsync(cts.Token);
+
+                _logWriter.WriteLine($"[{DateTime.Now:HH:mm:ss.fff}] Sent {imageData.Length} bytes with weight {weight}");
 
                 // Читаем ответ
-                var responseTask = _process.StandardOutput.ReadLineAsync();
+                string jsonResult;
+                var responseTask = _stdoutReader.ReadLineAsync();
                 if (await Task.WhenAny(responseTask, Task.Delay(-1, cts.Token)) == responseTask)
                 {
                     jsonResult = await responseTask;
@@ -130,6 +151,11 @@ public sealed class PythonProcessor : IDisposable
                 {
                     throw new TimeoutException($"No response after {_timeoutSeconds} seconds");
                 }
+
+                if (string.IsNullOrEmpty(jsonResult))
+                    throw new Exception("Empty response from Python");
+
+                _logWriter.WriteLine($"[{DateTime.Now:HH:mm:ss.fff}] Received response: {jsonResult}");
 
                 return JsonConvert.DeserializeObject<PythonResult>(jsonResult);
             }
@@ -145,7 +171,8 @@ public sealed class PythonProcessor : IDisposable
             _semaphore.Release();
         }
     }
-    public async Task<(Bitmap ProcessedImage, string DetectedObjects)> ProcessImageAsync(Mat frame, CancellationToken ct)
+
+    public async Task<(Bitmap ProcessedImage, string DetectedObjects)> ProcessImageAsync(Mat frame, float weight, CancellationToken ct)
     {
         await _semaphore.WaitAsync(ct);
         try
@@ -154,37 +181,7 @@ public sealed class PythonProcessor : IDisposable
             {
                 cts.CancelAfter(TimeSpan.FromSeconds(_timeoutSeconds));
 
-                byte[] imageData = frame.ToImage<Bgr, byte>().ToJpegData();
-                string jsonResult;
-
-                // Отправляем размер изображения
-                string sizeHeader = $"{imageData.Length}\n";
-                await _process.StandardInput.WriteAsync(sizeHeader);
-                await _process.StandardInput.BaseStream.WriteAsync(imageData, 0, imageData.Length, cts.Token);
-                await _process.StandardInput.WriteLineAsync(); // Финализируем передачу
-                await _process.StandardInput.FlushAsync();
-
-                _logWriter.WriteLine($"[{DateTime.Now:HH:mm:ss.fff}] Sent {imageData.Length} bytes");
-
-                // Читаем ответ
-                var responseTask = _process.StandardOutput.ReadLineAsync();
-                if (await Task.WhenAny(responseTask, Task.Delay(-1, cts.Token)) == responseTask)
-                {
-                    jsonResult = await responseTask;
-                }
-                else
-                {
-                    throw new TimeoutException($"No response after {_timeoutSeconds} seconds");
-                }
-
-                if (string.IsNullOrEmpty(jsonResult))
-                    throw new Exception("Empty response from Python");
-
-                _logWriter.WriteLine($"[{DateTime.Now:HH:mm:ss.fff}] Received response");
-
-                var result = JsonConvert.DeserializeObject<PythonResult>(jsonResult);
-                if (result == null)
-                    throw new Exception("Invalid JSON response");
+                var result = await ProcessFrameWithWeightAsync(frame, weight, cts.Token);
 
                 if (!string.IsNullOrEmpty(result.Error))
                     throw new Exception(result.Error);
@@ -253,6 +250,10 @@ public sealed class PythonProcessor : IDisposable
                 }
                 _process.Dispose();
             }
+
+            _stdinWriter?.Dispose();
+            _stdoutReader?.Dispose();
+            _stderrReader?.Dispose();
         }
         catch (Exception ex)
         {
@@ -261,6 +262,9 @@ public sealed class PythonProcessor : IDisposable
         finally
         {
             _process = null;
+            _stdinWriter = null;
+            _stdoutReader = null;
+            _stderrReader = null;
         }
     }
 
