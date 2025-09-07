@@ -1597,3 +1597,1381 @@
 [18:09:44.903] Starting Python process...
 [18:09:48.901] Python process ready
 [18:10:15.967] Disposing
+[12:28:48.776] Starting Python process...
+[CRITICAL] 12:28:48.798 - Start failed: System.InvalidOperationException: Невозможно смешивать синхронные и асинхронные операции в потоке процесса.
+   в System.Diagnostics.Process.BeginErrorReadLine()
+   в PythonProcessor.StartPythonProcess() в C:\Users\user\Source\Repos\CVWF\PythonProcessor.cs:строка 83
+[WARNING] 12:28:53.551 - Process exited
+[12:28:53.551] Starting Python process...
+[CRITICAL] 12:28:53.560 - Start failed: System.InvalidOperationException: Невозможно смешивать синхронные и асинхронные операции в потоке процесса.
+   в System.Diagnostics.Process.BeginErrorReadLine()
+   в PythonProcessor.StartPythonProcess() в C:\Users\user\Source\Repos\CVWF\PythonProcessor.cs:строка 83
+[12:31:50.693] Starting Python process...
+[CRITICAL] 12:31:50.713 - Start failed: System.InvalidOperationException: Невозможно смешивать синхронные и асинхронные операции в потоке процесса.
+   в System.Diagnostics.Process.BeginErrorReadLine()
+   в PythonProcessor.StartPythonProcess() в C:\Users\user\Source\Repos\CVWF\PythonProcessor.cs:строка 97
+[WARNING] 12:31:52.914 - Process exited
+[12:31:52.914] Starting Python process...
+[CRITICAL] 12:31:52.921 - Start failed: System.InvalidOperationException: Невозможно смешивать синхронные и асинхронные операции в потоке процесса.
+   в System.Diagnostics.Process.BeginErrorReadLine()
+   в PythonProcessor.StartPythonProcess() в C:\Users\user\Source\Repos\CVWF\PythonProcessor.cs:строка 97
+[12:48:46.718] Starting Python process...
+[CRITICAL] 12:48:46.757 - Start failed: System.InvalidOperationException: Невозможно смешивать синхронные и асинхронные операции в потоке процесса.
+   в System.Diagnostics.Process.BeginErrorReadLine()
+   в PythonProcessor.StartPythonProcess() в C:\Users\user\Source\Repos\CVWF\PythonProcessor.cs:строка 97
+[WARNING] 12:48:49.018 - Process exited
+[12:48:49.018] Starting Python process...
+[CRITICAL] 12:48:49.031 - Start failed: System.InvalidOperationException: Невозможно смешивать синхронные и асинхронные операции в потоке процесса.
+   в System.Diagnostics.Process.BeginErrorReadLine()
+   в PythonProcessor.StartPythonProcess() в C:\Users\user\Source\Repos\CVWF\PythonProcessor.cs:строка 97
+[13:54:34.715] Starting Python process...
+[CRITICAL] 13:54:34.751 - Start failed: System.InvalidOperationException: Невозможно смешивать синхронные и асинхронные операции в потоке процесса.
+   в System.Diagnostics.Process.BeginErrorReadLine()
+   в PythonProcessor.StartPythonProcess() в C:\Users\user\Source\Repos\CVWF\PythonProcessor.cs:строка 97
+[WARNING] 13:54:37.105 - Process exited
+[13:54:37.105] Starting Python process...
+[CRITICAL] 13:54:37.115 - Start failed: System.InvalidOperationException: Невозможно смешивать синхронные и асинхронные операции в потоке процесса.
+   в System.Diagnostics.Process.BeginErrorReadLine()
+   в PythonProcessor.StartPythonProcess() в C:\Users\user\Source\Repos\CVWF\PythonProcessor.cs:строка 97
+[13:57:54.496] Starting Python process...
+[CRITICAL] 13:57:54.522 - Start failed: System.InvalidOperationException: Невозможно смешивать синхронные и асинхронные операции в потоке процесса.
+   в System.Diagnostics.Process.BeginErrorReadLine()
+   в PythonProcessor.StartPythonProcess() в C:\Users\user\Source\Repos\CVWF\PythonProcessor.cs:строка 97
+[WARNING] 13:57:56.811 - Process exited
+[13:57:56.811] Starting Python process...
+[CRITICAL] 13:57:56.822 - Start failed: System.InvalidOperationException: Невозможно смешивать синхронные и асинхронные операции в потоке процесса.
+   в System.Diagnostics.Process.BeginErrorReadLine()
+   в PythonProcessor.StartPythonProcess() в C:\Users\user\Source\Repos\CVWF\PythonProcessor.cs:строка 97
+[14:04:10.909] Starting Python process...
+[PYTHON STDERR] Traceback (most recent call last):
+[PYTHON STDERR]   File "C:\Users\user\Source\Repos\CVWF\bin\Debug\Cotleta_vision_realtime.py", line 250, in <module>
+[PYTHON STDERR]     config_info = AppState()
+[PYTHON STDERR]   File "C:\Users\user\Source\Repos\CVWF\bin\Debug\Cotleta_vision_realtime.py", line 18, in __init__
+[PYTHON STDERR]     self.main_config = self._load_main_config() # ������� ������
+[PYTHON STDERR]                        ~~~~~~~~~~~~~~~~~~~~~~^^
+[PYTHON STDERR]   File "C:\Users\user\Source\Repos\CVWF\bin\Debug\Cotleta_vision_realtime.py", line 27, in _load_main_config
+[PYTHON STDERR]     with open(main_config_path, 'r', encoding='utf-8') as f:
+[PYTHON STDERR]          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[PYTHON STDERR] FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\user\\Source\\Repos\\CVWF\\bin\\Debug\\main_config.json'
+[WARNING] 14:04:13.153 - Process exited
+[CRITICAL] 14:04:20.936 - Start failed: System.TimeoutException: Python process initialization timeout
+   в PythonProcessor.StartPythonProcess() в C:\Users\user\Source\Repos\CVWF\PythonProcessor.cs:строка 105
+[14:04:20.950] Starting Python process...
+[PYTHON STDERR] Traceback (most recent call last):
+[PYTHON STDERR]   File "C:\Users\user\Source\Repos\CVWF\bin\Debug\Cotleta_vision_realtime.py", line 250, in <module>
+[PYTHON STDERR]     config_info = AppState()
+[PYTHON STDERR]   File "C:\Users\user\Source\Repos\CVWF\bin\Debug\Cotleta_vision_realtime.py", line 18, in __init__
+[PYTHON STDERR]     self.main_config = self._load_main_config() # ������� ������
+[PYTHON STDERR]                        ~~~~~~~~~~~~~~~~~~~~~~^^
+[PYTHON STDERR]   File "C:\Users\user\Source\Repos\CVWF\bin\Debug\Cotleta_vision_realtime.py", line 27, in _load_main_config
+[PYTHON STDERR]     with open(main_config_path, 'r', encoding='utf-8') as f:
+[PYTHON STDERR]          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[PYTHON STDERR] FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\user\\Source\\Repos\\CVWF\\bin\\Debug\\main_config.json'
+[WARNING] 14:04:23.228 - Process exited
+[CRITICAL] 14:04:30.985 - Start failed: System.TimeoutException: Python process initialization timeout
+   в PythonProcessor.StartPythonProcess() в C:\Users\user\Source\Repos\CVWF\PythonProcessor.cs:строка 105
+[14:11:24.601] Starting Python process...
+[PYTHON STDERR] Traceback (most recent call last):
+[PYTHON STDERR]   File "C:\Users\user\Source\Repos\CVWF\bin\Debug\Cotleta_vision_realtime.py", line 250, in <module>
+[PYTHON STDERR]     config_info = AppState()
+[PYTHON STDERR]   File "C:\Users\user\Source\Repos\CVWF\bin\Debug\Cotleta_vision_realtime.py", line 19, in __init__
+[PYTHON STDERR]     self.model_config = self._load_model_config() # ������ ������
+[PYTHON STDERR]                         ~~~~~~~~~~~~~~~~~~~~~~~^^
+[PYTHON STDERR]   File "C:\Users\user\Source\Repos\CVWF\bin\Debug\Cotleta_vision_realtime.py", line 33, in _load_model_config
+[PYTHON STDERR]     return json.load(f)  # ��������� ��� ������
+[PYTHON STDERR]            ~~~~~~~~~^^^
+[PYTHON STDERR]   File "C:\Users\programming\python\source\python 3.13.5\Lib\json\__init__.py", line 293, in load
+[PYTHON STDERR]     return loads(fp.read(),
+[PYTHON STDERR]         cls=cls, object_hook=object_hook,
+[PYTHON STDERR]         parse_float=parse_float, parse_int=parse_int,
+[PYTHON STDERR]         parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+[PYTHON STDERR]   File "C:\Users\programming\python\source\python 3.13.5\Lib\json\__init__.py", line 346, in loads
+[PYTHON STDERR]     return _default_decoder.decode(s)
+[PYTHON STDERR]            ~~~~~~~~~~~~~~~~~~~~~~~^^^
+[PYTHON STDERR]   File "C:\Users\programming\python\source\python 3.13.5\Lib\json\decoder.py", line 345, in decode
+[PYTHON STDERR]     obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+[PYTHON STDERR]                ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+[PYTHON STDERR]   File "C:\Users\programming\python\source\python 3.13.5\Lib\json\decoder.py", line 361, in raw_decode
+[PYTHON STDERR]     obj, end = self.scan_once(s, idx)
+[PYTHON STDERR]                ~~~~~~~~~~~~~~^^^^^^^^
+[PYTHON STDERR] json.decoder.JSONDecodeError: Expecting ',' delimiter: line 9 column 29 (char 218)
+[WARNING] 14:11:26.990 - Process exited
+[CRITICAL] 14:11:34.614 - Start failed: System.TimeoutException: Python process initialization timeout
+   в PythonProcessor.StartPythonProcess() в C:\Users\user\Source\Repos\CVWF\PythonProcessor.cs:строка 105
+[14:11:34.628] Starting Python process...
+[PYTHON STDERR] Traceback (most recent call last):
+[PYTHON STDERR]   File "C:\Users\user\Source\Repos\CVWF\bin\Debug\Cotleta_vision_realtime.py", line 250, in <module>
+[PYTHON STDERR]     config_info = AppState()
+[PYTHON STDERR]   File "C:\Users\user\Source\Repos\CVWF\bin\Debug\Cotleta_vision_realtime.py", line 19, in __init__
+[PYTHON STDERR]     self.model_config = self._load_model_config() # ������ ������
+[PYTHON STDERR]                         ~~~~~~~~~~~~~~~~~~~~~~~^^
+[PYTHON STDERR]   File "C:\Users\user\Source\Repos\CVWF\bin\Debug\Cotleta_vision_realtime.py", line 33, in _load_model_config
+[PYTHON STDERR]     return json.load(f)  # ��������� ��� ������
+[PYTHON STDERR]            ~~~~~~~~~^^^
+[PYTHON STDERR]   File "C:\Users\programming\python\source\python 3.13.5\Lib\json\__init__.py", line 293, in load
+[PYTHON STDERR]     return loads(fp.read(),
+[PYTHON STDERR]         cls=cls, object_hook=object_hook,
+[PYTHON STDERR]         parse_float=parse_float, parse_int=parse_int,
+[PYTHON STDERR]         parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+[PYTHON STDERR]   File "C:\Users\programming\python\source\python 3.13.5\Lib\json\__init__.py", line 346, in loads
+[PYTHON STDERR]     return _default_decoder.decode(s)
+[PYTHON STDERR]            ~~~~~~~~~~~~~~~~~~~~~~~^^^
+[PYTHON STDERR]   File "C:\Users\programming\python\source\python 3.13.5\Lib\json\decoder.py", line 345, in decode
+[PYTHON STDERR]     obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+[PYTHON STDERR]                ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+[PYTHON STDERR]   File "C:\Users\programming\python\source\python 3.13.5\Lib\json\decoder.py", line 361, in raw_decode
+[PYTHON STDERR]     obj, end = self.scan_once(s, idx)
+[PYTHON STDERR]                ~~~~~~~~~~~~~~^^^^^^^^
+[PYTHON STDERR] json.decoder.JSONDecodeError: Expecting ',' delimiter: line 9 column 29 (char 218)
+[WARNING] 14:11:36.980 - Process exited
+[CRITICAL] 14:11:44.688 - Start failed: System.TimeoutException: Python process initialization timeout
+   в PythonProcessor.StartPythonProcess() в C:\Users\user\Source\Repos\CVWF\PythonProcessor.cs:строка 105
+[14:15:01.133] Starting Python process...
+[PYTHON STDERR] DEBUG: Python processor started. Waiting for binary data...
+                       [PYTHON STDERR] DEBUG: [14:15:03.853] Python process ready
+[PYTHON STDERR] DEBUG: Expected image size: 37701 bytes
+[PYTHON STDERR] DEBUG: Read 37701 bytes of image data
+[14:15:04.929] Sent 37701 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:15:09.850] Received response: {"objects": []}
+[ERROR] 14:15:09.877 - JsonSerializationException: A member with the name 'error' already exists on 'PythonResult'. Use the JsonPropertyAttribute to specify another name.
+[14:15:09.877] Restarting process...
+[WARNING] 14:15:09.951 - Process exited
+[14:15:09.951] Starting Python process...
+[PYTHON STDERR] DEBUG: Python processor started. Waiting for binary data...
+[PYTHON STDERR] DEBUG: [14:15:12.504] Python process ready
+[14:15:26.020] Starting Python process...
+[PYTHON STDOUT] READY
+[PYTHON STDOUT] READY
+[PYTHON STDOUT] READY
+[PYTHON STDERR] DEBUG: Python processor started. Waiti[14:15:28.397] Python process ready
+[PYTHON STDERR] DEBUG: Expected image size: 37714 bytes
+[PYTHON STDERR] DEBUG: Read 37714 bytes of image data
+[14:15:29.451] Sent 37714 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:15:31.661] Received response: {"objects": []}
+[ERROR] 14:15:31.681 - JsonSerializationException: A member with the name 'error' already exists on 'PythonResult'. Use the JsonPropertyAttribute to specify another name.
+[14:15:31.681] Restarting process...
+[WARNING] 14:15:31.811 - Process exited
+[14:15:31.811] Starting Python process...
+[PYTHON STDERR] DEBUG: Python processor started. Waiting for binary data...
+[PYTHON STDERR] DEBUG: Python processor started. Waiting for binary data...
+[14:15:34.318] Python process ready
+[14:16:20.413] Starting Python process...
+[PYTHON STDOUT] READY
+[PYTHON STDERR] DEBUG: Python processor started. Waiting for binary data...
+[14:16:22.656] Python process ready
+[PYTHON STDERR] DEBUG: Expected image size: 37582 bytes
+[PYTHON STDERR] DEBUG: Read 37582 bytes of image data
+[14:16:23.723] Sent 37582 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:16:25.692] Received response: {"objects": []}
+[ERROR] 14:16:25.707 - JsonSerializationException: A member with the name 'error' already exists on 'PythonResult'. Use the JsonPropertyAttribute to specify another name.
+[14:16:25.708] Restarting process...
+[WARNING] 14:16:25.792 - Process exited
+[14:16:25.792] Starting Python process...
+[PYTHON STDERR] DEBUG: Python processor started. Waiting for binary data...
+ror' already exists on [PYTHON STDERR] DEBUG: [14:16:28.043] Python process ready
+[14:31:35.361] Starting Python process...
+[PYTHON STDOUT] READY
+[14:31:37.658] Python process ready
+[PYTHON STDERR] DEBUG: Python processor started. Waiting for binary data...
+[PYTHON STDERR] DEBUG: Expected image size: 38209 bytes
+[PYTHON STDERR] DEBUG: Read 38209 bytes of image data
+[14:31:38.668] Sent 38209 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:31:40.690] Received response: {"objects": []}
+[ERROR] 14:31:40.709 - JsonSerializationException: A member with the name 'error' already exists on 'PythonResult'. Use the JsonPropertyAttribute to specify another name.
+[14:31:40.710] Restarting process...
+[WARNING] 14:31:40.793 - Process exited
+[14:31:40.794] Starting Python process...
+[WARNING] 14:31:40.795 - Process exited
+[CRITICAL] 14:31:40.808 - Start failed: System.ObjectDisposedException: Доступ к ликвидированному объекту невозможен.
+Имя объекта: "Событие было удалено.".
+   в System.Threading.ManualResetEventSlim.ThrowIfDisposed()
+   в System.Threading.ManualResetEventSlim.Reset()
+   в PythonProcessor.StartPythonProcess() в C:\Users\user\Source\Repos\CVWF\PythonProcessor.cs:строка 54
+[CRITICAL] 14:31:40.825 - Restart failed: System.ObjectDisposedException: Доступ к ликвидированному объекту невозможен.
+Имя объекта: "Событие было удалено.".
+   в System.Threading.ManualResetEventSlim.ThrowIfDisposed()
+   в System.Threading.ManualResetEventSlim.Reset()
+   в PythonProcessor.StartPythonProcess() в C:\Users\user\Source\Repos\CVWF\PythonProcessor.cs:строка 116
+   в PythonProcessor.RestartPythonProcess() в C:\Users\user\Source\Repos\CVWF\PythonProcessor.cs:строка 284
+[14:32:04.839] Starting Python process...
+[PYTHON STDOUT] READY
+[14:32:07.111] Python process ready
+[PYTHON STDERR] DEBUG: Python processor started. Waiting for binary data...
+[PYTHON STDERR] DEBUG: Expected image size: 38318 bytes
+[PYTHON STDERR] DEBUG: Read 38318 bytes of image data
+[14:32:08.149] Sent 38318 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:32:10.158] Received response: {"objects": []}
+[ERROR] 14:32:10.178 - JsonSerializationException: A member with the name 'error' already exists on 'PythonResult'. Use the JsonPropertyAttribute to specify another name.
+[14:32:10.178] Restarting process...
+[WARNING] 14:32:10.280 - Process exited
+[14:32:10.280] Starting Python process...
+[WARNING] 14:32:10.282 - Process exited
+[CRITICAL] 14:32:10.297 - Start failed: System.ObjectDisposedException: Доступ к ликвидированному объекту невозможен.
+Имя объекта: "Событие было удалено.".
+   в System.Threading.ManualResetEventSlim.ThrowIfDisposed()
+   в System.Threading.ManualResetEventSlim.Reset()
+   в PythonProcessor.StartPythonProcess() в C:\Users\user\Source\Repos\CVWF\PythonProcessor.cs:строка 54
+[CRITICAL] 14:32:10.315 - Restart failed: System.ObjectDisposedException: Доступ к ликвидированному объекту невозможен.
+Имя объекта: "Событие было удалено.".
+   в System.Threading.ManualResetEventSlim.ThrowIfDisposed()
+   в System.Threading.ManualResetEventSlim.Reset()
+   в PythonProcessor.StartPythonProcess() в C:\Users\user\Source\Repos\CVWF\PythonProcessor.cs:строка 116
+   в PythonProcessor.RestartPythonProcess() в C:\Users\user\Source\Repos\CVWF\PythonProcessor.cs:строка 284
+[14:35:57.756] Starting Python process...
+[PYTHON STDOUT] READY
+[14:36:00.154] Python process ready
+[PYTHON STDERR] DEBUG: Python processor started. Waiting for binary data...
+[PYTHON STDERR] DEBUG: Expected image size: 38955 bytes
+[PYTHON STDERR] DEBUG: Read 38955 bytes of image data
+[14:36:01.166] Sent 38955 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[14:36:03.338] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 38986 bytes
+[PYTHON STDERR] DEBUG: Read 38986 bytes of image data
+[14:36:04.191] Sent 38986 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[14:36:04.208] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 39005 bytes
+[PYTHON STDERR] DEBUG: Read 39005 bytes of image data
+[14:36:05.198] Sent 39005 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[14:36:05.235] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 38820 bytes
+[PYTHON STDERR] DEBUG: Read 38820 bytes of image data
+[14:36:06.232] Sent 38820 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:06.246] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 39005 bytes
+[PYTHON STDERR] DEBUG: Read 39005 bytes of image data
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:07.258] Sent 39005 bytes with weight 0
+[14:36:07.258] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 39631 bytes
+[PYTHON STDERR] DEBUG: Read 39631 bytes of image data
+[14:36:08.241] Sent 39631 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[14:36:08.281] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 35971 bytes
+[PYTHON STDERR] DEBUG: Read 35971 bytes of image data
+[14:36:09.264] Sent 35971 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:09.460] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 37759 bytes
+[PYTHON STDERR] DEBUG: Read 37759 bytes of image data
+[14:36:10.268] Sent 37759 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:10.299] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 40347 bytes
+[PYTHON STDERR] DEBUG: Read 40347 bytes of image data
+[14:36:11.259] Sent 40347 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:11.333] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 40582 bytes
+[PYTHON STDERR] DEBUG: Read 40582 bytes of image data
+[14:36:12.269] Sent 40582 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:12.352] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 40622 bytes
+[PYTHON STDERR] DEBUG: Read 40622 bytes of image data
+[14:36:13.271] Sent 40622 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:13.459] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 40402 bytes
+[PYTHON STDERR] DEBUG: Read 40402 bytes of image data
+[14:36:14.281] Sent 40402 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:14.296] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 40491 bytes
+[PYTHON STDERR] DEBUG: Read 40491 bytes of image data
+[14:36:15.288] Sent 40491 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:15.315] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 40400 bytes
+[PYTHON STDERR] DEBUG: Read 40400 bytes of image data
+[14:36:16.311] Sent 40400 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:16.401] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 40501 bytes
+[PYTHON STDERR] DEBUG: Read 40501 bytes of image data
+[14:36:17.331] Sent 40501 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:17.419] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 40551 bytes
+[PYTHON STDERR] DEBUG: Read 40551 bytes of image data
+[14:36:18.322] Sent 40551 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:18.615] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 40451 bytes
+[PYTHON STDERR] DEBUG: Read 40451 bytes of image data
+[14:36:19.341] Sent 40451 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:19.356] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 40582 bytes
+[PYTHON STDERR] DEBUG: Read 40582 bytes of image data
+[14:36:20.351] Sent 40582 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:20.377] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 40556 bytes
+[PYTHON STDERR] DEBUG: Read 40556 bytes of image data
+[14:36:21.376] Sent 40556 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:21.574] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 40557 bytes
+[PYTHON STDERR] DEBUG: Read 40557 bytes of image data
+[14:36:22.392] Sent 40557 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:22.478] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 40554 bytes
+[PYTHON STDERR] DEBUG: Read 40554 bytes of image data
+[14:36:23.379] Sent 40554 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:23.443] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 40504 bytes
+[PYTHON STDERR] DEBUG: Read 40504 bytes of image data
+[14:36:24.418] Sent 40504 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:24.638] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 40569 bytes
+[PYTHON STDERR] DEBUG: Read 40569 bytes of image data
+[14:36:25.425] Sent 40569 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:25.439] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 40473 bytes
+[PYTHON STDERR] DEBUG: Read 40473 bytes of image data
+[14:36:26.420] Sent 40473 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:26.479] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 40458 bytes
+[PYTHON STDERR] DEBUG: Read 40458 bytes of image data
+[14:36:27.437] Sent 40458 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:27.629] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 40535 bytes
+[PYTHON STDERR] DEBUG: Read 40535 bytes of image data
+[14:36:28.441] Sent 40535 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:28.456] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 40654 bytes
+[PYTHON STDERR] DEBUG: Read 40654 bytes of image data
+[14:36:29.437] Sent 40654 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:29.514] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 40354 bytes
+[PYTHON STDERR] DEBUG: Read 40354 bytes of image data
+[14:36:30.456] Sent 40354 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:30.637] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 40526 bytes
+[PYTHON STDERR] DEBUG: Read 40526 bytes of image data
+[14:36:31.444] Sent 40526 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:31.458] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 40690 bytes
+[PYTHON STDERR] DEBUG: Read 40690 bytes of image data
+[14:36:32.463] Sent 40690 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:32.550] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 40162 bytes
+[PYTHON STDERR] DEBUG: Read 40162 bytes of image data
+[14:36:33.482] Sent 40162 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[14:36:33.650] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 51233 bytes
+[PYTHON STDERR] DEBUG: Read 51233 bytes of image data
+[14:36:34.472] Sent 51233 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[14:36:34.541] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 51133 bytes
+[PYTHON STDERR] DEBUG: Read 51133 bytes of image data
+[14:36:35.466] Sent 51133 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[14:36:35.632] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 52277 bytes
+[PYTHON STDERR] DEBUG: Read 52277 bytes of image data
+[14:36:36.459] Sent 52277 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[14:36:36.483] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 50959 bytes
+[PYTHON STDERR] DEBUG: Read 50959 bytes of image data
+[14:36:37.481] Sent 50959 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[14:36:37.528] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 48708 bytes
+[PYTHON STDERR] DEBUG: Read 48708 bytes of image data
+[14:36:38.498] Sent 48708 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[14:36:38.575] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 51757 bytes
+[PYTHON STDERR] DEBUG: Read 51757 bytes of image data
+[14:36:39.510] Sent 51757 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[14:36:39.597] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 52658 bytes
+[PYTHON STDERR] DEBUG: Read 52658 bytes of image data
+[14:36:40.496] Sent 52658 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[14:36:40.650] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 54220 bytes
+[PYTHON STDERR] DEBUG: Read 54220 bytes of image data
+[14:36:41.490] Sent 54220 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[14:36:41.565] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 55355 bytes
+[PYTHON STDERR] DEBUG: Read 55355 bytes of image data
+[14:36:42.495] Sent 55355 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[14:36:42.658] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 55163 bytes
+[PYTHON STDERR] DEBUG: Read 55163 bytes of image data
+[14:36:43.497] Sent 55163 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[14:36:43.575] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 34104 bytes
+[PYTHON STDERR] DEBUG: Read 34104 bytes of image data
+[14:36:44.533] Sent 34104 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:44.728] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 37674 bytes
+[PYTHON STDERR] DEBUG: Read 37674 bytes of image data
+[14:36:45.522] Sent 37674 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:45.600] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 36444 bytes
+[PYTHON STDERR] DEBUG: Read 36444 bytes of image data
+[14:36:46.541] Sent 36444 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:46.633] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 37046 bytes
+[PYTHON STDERR] DEBUG: Read 37046 bytes of image data
+[14:36:47.560] Sent 37046 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[14:36:47.767] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 37901 bytes
+[PYTHON STDERR] DEBUG: Read 37901 bytes of image data
+[14:36:48.537] Sent 37901 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:48.552] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 34932 bytes
+[PYTHON STDERR] DEBUG: Read 34932 bytes of image data
+[14:36:49.547] Sent 34932 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[14:36:49.562] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 44100 bytes
+[PYTHON STDERR] DEBUG: Read 44100 bytes of image data
+[14:36:50.563] Sent 44100 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:50.652] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 36184 bytes
+[PYTHON STDERR] DEBUG: Read 36184 bytes of image data
+[14:36:51.568] Sent 36184 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:51.688] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 36850 bytes
+[PYTHON STDERR] DEBUG: Read 36850 bytes of image data
+[14:36:52.582] Sent 36850 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:52.771] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 36846 bytes
+[PYTHON STDERR] DEBUG: Read 36846 bytes of image data
+[14:36:53.583] Sent 36846 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:53.598] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 36902 bytes
+[PYTHON STDERR] DEBUG: Read 36902 bytes of image data
+[14:36:54.600] Sent 36902 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:54.615] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 36809 bytes
+[PYTHON STDERR] DEBUG: Read 36809 bytes of image data
+[14:36:55.606] Sent 36809 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:55.783] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 36979 bytes
+[PYTHON STDERR] DEBUG: Read 36979 bytes of image data
+[14:36:56.615] Sent 36979 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:56.631] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 36936 bytes
+[PYTHON STDERR] DEBUG: Read 36936 bytes of image data
+[14:36:57.606] Sent 36936 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:57.651] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 36920 bytes
+[PYTHON STDERR] DEBUG: Read 36920 bytes of image data
+[14:36:58.608] Sent 36920 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:58.823] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 36917 bytes
+[PYTHON STDERR] DEBUG: Read 36917 bytes of image data
+[14:36:59.618] Sent 36917 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:36:59.650] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 36994 bytes
+[PYTHON STDERR] DEBUG: Read 36994 bytes of image data
+[14:37:00.629] Sent 36994 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:37:00.701] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 36981 bytes
+[PYTHON STDERR] DEBUG: Read 36981 bytes of image data
+[14:37:01.622] Sent 36981 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:37:01.823] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 36984 bytes
+[PYTHON STDERR] DEBUG: Read 36984 bytes of image data
+[14:37:02.656] Sent 36984 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:37:02.671] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 36973 bytes
+[PYTHON STDERR] DEBUG: Read 36973 bytes of image data
+[14:37:03.664] Sent 36973 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:37:03.751] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 36436 bytes
+[PYTHON STDERR] DEBUG: Read 36436 bytes of image data
+[14:37:04.670] Sent 36436 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:37:04.851] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 37327 bytes
+[PYTHON STDERR] DEBUG: Read 37327 bytes of image data
+[14:37:05.663] Sent 37327 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[14:37:05.740] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 41320 bytes
+[PYTHON STDERR] DEBUG: Read 41320 bytes of image data
+[14:37:06.667] Sent 41320 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[14:37:06.847] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 39466 bytes
+[PYTHON STDERR] DEBUG: Read 39466 bytes of image data
+[14:37:07.668] Sent 39466 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[14:37:07.757] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 39279 bytes
+[14:37:08.668] Sent 39279 bytes with weight 0
+[PYTHON STDERR] DEBUG: Read 39279 bytes of image data
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[14:37:08.758] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 39520 bytes
+[PYTHON STDERR] DEBUG: Read 39520 bytes of image data
+[14:37:09.675] Sent 39520 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[14:37:09.858] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 39692 bytes
+[PYTHON STDERR] DEBUG: Read 39692 bytes of image data
+[14:37:10.687] Sent 39692 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[14:37:10.754] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 40781 bytes
+[PYTHON STDERR] DEBUG: Read 40781 bytes of image data
+[14:37:11.690] Sent 40781 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[14:37:11.840] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 41358 bytes
+[PYTHON STDERR] DEBUG: Read 41358 bytes of image data
+[14:37:12.717] Sent 41358 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[14:37:12.803] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 39752 bytes
+[PYTHON STDERR] DEBUG: Read 39752 bytes of image data
+[14:37:13.723] Sent 39752 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[14:37:13.861] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 40708 bytes
+[PYTHON STDERR] DEBUG: Read 40708 bytes of image data
+[14:37:14.729] Sent 40708 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[14:37:14.820] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 31865 bytes
+[PYTHON STDERR] DEBUG: Read 31865 bytes of image data
+[14:37:15.726] Sent 31865 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[14:37:15.944] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 36733 bytes
+[PYTHON STDERR] DEBUG: Read 36733 bytes of image data
+[14:37:16.760] Sent 36733 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:37:16.850] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 36910 bytes
+[PYTHON STDERR] DEBUG: Read 36910 bytes of image data
+[14:37:17.742] Sent 36910 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:37:17.809] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 37024 bytes
+[PYTHON STDERR] DEBUG: Read 37024 bytes of image data
+[14:37:18.740] Sent 37024 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:37:18.939] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 37084 bytes
+[PYTHON STDERR] DEBUG: Read 37084 bytes of image data
+[14:37:19.760] Sent 37084 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:37:19.846] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 36749 bytes
+[PYTHON STDERR] DEBUG: Read 36749 bytes of image data
+[14:37:20.765] Sent 36749 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:37:20.944] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 36969 bytes
+[PYTHON STDERR] DEBUG: Read 36969 bytes of image data
+[14:37:21.761] Sent 36969 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:37:21.850] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 36964 bytes
+[PYTHON STDERR] DEBUG: Read 36964 bytes of image data
+[14:37:22.781] Sent 36964 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:37:22.945] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 42509 bytes
+[PYTHON STDERR] DEBUG: Read 42509 bytes of image data
+[14:37:23.798] Sent 42509 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[14:37:23.886] Received response: {"objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 38767 bytes
+[PYTHON STDERR] DEBUG: Read 38767 bytes of image data
+[14:37:24.813] Sent 38767 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[14:37:24.998] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 38156 bytes
+[PYTHON STDERR] DEBUG: Read 38156 bytes of image data
+[14:37:25.805] Sent 38156 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[14:37:25.837] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] DEBUG: Expected image size: 38589 bytes
+[PYTHON STDERR] DEBUG: Read 38589 bytes of image data
+[14:37:26.809] Sent 38589 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[14:37:26.878] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[14:37:27.448] Disposing
+[00:20:47.542] Starting Python process...
+[PYTHON STDOUT] READY
+[00:20:52.083] Python process ready
+[PYTHON STDERR] DEBUG: Python processor started. Waiting for binary data...
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 22416
+[PYTHON STDERR] [Debug]: Read 22416 bytes of image data
+[00:20:53.120] Sent 22416 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:20:56.915] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 22512
+[PYTHON STDERR] [Debug]: Read 22512 bytes of image data
+[00:20:57.127] Sent 22512 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:20:57.159] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33248
+[PYTHON STDERR] [Debug]: Read 33248 bytes of image data
+[00:20:58.120] Sent 33248 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:20:58.240] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33189
+[PYTHON STDERR] [Debug]: Read 33189 bytes of image data
+[00:20:59.157] Sent 33189 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:20:59.192] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32816
+[PYTHON STDERR] [Debug]: Read 32816 bytes of image data
+[00:21:00.139] Sent 32816 bytes with weight 0
+[00:21:00.211] Received response: {"objects": [], "real_weight": 0}
+[00:21:00.211] Received response: {"objects": [], "real_weight": 0}
+[00:21:00.211] Received response: {"objects": [],[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32740
+[PYTHON STDERR] [Debug]: Read 32740 bytes of image data
+[00:21:01.135] Sent 32740 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:21:01.317] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33035
+[PYTHON STDERR] [Debug]: Read 33035 bytes of image data
+[00:21:02.135] Sent 33035 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:21:02.164] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33019
+[PYTHON STDERR] [Debug]: Read 33019 bytes of image data
+[00:21:03.149] Sent 33019 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:21:03.220] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32918
+[PYTHON STDERR] [Debug]: Read 32918 bytes of image data
+[00:21:04.149] Sent 32918 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:21:04.239] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32992
+[PYTHON STDERR] [Debug]: Read 32992 bytes of image data
+[00:21:05.144] Sent 32992 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:21:05.346] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33169
+[PYTHON STDERR] [Debug]: Read 33169 bytes of image data
+[00:21:06.132] Sent 33169 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:21:06.147] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33093
+[PYTHON STDERR] [Debug]: Read 33093 bytes of image data
+[00:21:07.153] Sent 33093 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:21:07.193] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33198
+[PYTHON STDERR] [Debug]: Read 33198 bytes of image data
+[00:21:08.131] Sent 33198 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:21:08.209] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32967
+[PYTHON STDERR] [Debug]: Read 32967 bytes of image data
+[00:21:09.130] Sent 32967 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:21:09.213] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33109
+[PYTHON STDERR] [Debug]: Read 33109 bytes of image data
+[00:21:10.138] Sent 33109 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:21:10.350] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32937
+[PYTHON STDERR] [Debug]: Read 32937 bytes of image data
+[00:21:11.148] Sent 32937 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:21:11.165] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33343
+[PYTHON STDERR] [Debug]: Read 33343 bytes of image data
+[00:21:12.132] Sent 33343 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:21:12.215] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33093
+[PYTHON STDERR] [Debug]: Read 33093 bytes of image data
+[00:21:13.149] Sent 33093 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:21:13.224] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33055
+[PYTHON STDERR] [Debug]: Read 33055 bytes of image data
+[00:21:14.150] Sent 33055 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:21:14.337] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33096
+[PYTHON STDERR] [Debug]: Read 33096 bytes of image data
+[00:21:15.134] Sent 33096 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:21:15.160] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33111
+[PYTHON STDERR] [Debug]: Read 33111 bytes of image data
+[00:21:16.142] Sent 33111 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:21:16.169] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33209
+[PYTHON STDERR] [Debug]: Read 33209 bytes of image data
+[00:21:17.152] Sent 33209 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:21:17.235] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33211
+[PYTHON STDERR] [Debug]: Read 33211 bytes of image data
+[00:21:18.146] Sent 33211 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:21:18.236] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33124
+[PYTHON STDERR] [Debug]: Read 33124 bytes of image data
+[00:21:19.150] Sent 33124 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:21:19.338] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33060
+[PYTHON STDERR] [Debug]: Read 33060 bytes of image data
+[00:21:20.166] Sent 33060 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:21:20.198] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33131
+[PYTHON STDERR] [Debug]: Read 33131 bytes of image data
+[00:21:21.201] Sent 33131 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:21:21.286] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33140
+[PYTHON STDERR] [Debug]: Read 33140 bytes of image data
+[00:21:22.203] Sent 33140 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:21:22.293] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33259
+[PYTHON STDERR] [Debug]: Read 33259 bytes of image data
+[00:21:23.223] Sent 33259 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:21:23.437] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33085
+[PYTHON STDERR] [Debug]: Read 33085 bytes of image data
+[00:21:24.211] Sent 33085 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:21:24.300] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33182
+[PYTHON STDERR] [Debug]: Read 33182 bytes of image data
+[00:21:25.213] Sent 33182 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:21:25.301] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33117
+[PYTHON STDERR] [Debug]: Read 33117 bytes of image data
+[00:21:26.212] Sent 33117 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:21:26.381] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33079
+[PYTHON STDERR] [Debug]: Read 33079 bytes of image data
+[00:21:27.213] Sent 33079 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:21:27.305] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33307
+[PYTHON STDERR] [Debug]: Read 33307 bytes of image data
+[00:21:28.235] Sent 33307 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:21:28.441] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33134
+[PYTHON STDERR] [Debug]: Read 33134 bytes of image data
+[00:21:29.227] Sent 33134 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:21:29.293] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33082
+[PYTHON STDERR] [Debug]: Read 33082 bytes of image data
+[00:21:30.211] Sent 33082 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:21:30.290] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33179
+[PYTHON STDERR] [Debug]: Read 33179 bytes of image data
+[00:21:31.211] Sent 33179 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:21:31.376] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33199
+[PYTHON STDERR] [Debug]: Read 33199 bytes of image data
+[00:21:32.230] Sent 33199 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:21:32.320] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33025
+[PYTHON STDERR] [Debug]: Read 33025 bytes of image data
+[00:21:33.250] Sent 33025 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:21:33.451] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33206
+[PYTHON STDERR] [Debug]: Read 33206 bytes of image data
+[00:21:34.243] Sent 33206 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:21:34.331] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33084
+[PYTHON STDERR] [Debug]: Read 33084 bytes of image data
+[00:21:35.245] Sent 33084 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:21:35.333] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33118
+[PYTHON STDERR] [Debug]: Read 33118 bytes of image data
+[00:21:36.226] Sent 33118 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:21:36.366] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33220
+[PYTHON STDERR] [Debug]: Read 33220 bytes of image data
+[00:21:37.256] Sent 33220 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:21:37.347] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33159
+[PYTHON STDERR] [Debug]: Read 33159 bytes of image data
+[00:21:38.249] Sent 33159 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:21:38.462] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33131
+[PYTHON STDERR] [Debug]: Read 33131 bytes of image data
+[00:21:39.226] Sent 33131 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:21:39.309] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33309
+[PYTHON STDERR] [Debug]: Read 33309 bytes of image data
+[00:21:40.243] Sent 33309 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:21:40.331] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33068
+[PYTHON STDERR] [Debug]: Read 33068 bytes of image data
+[00:21:41.249] Sent 33068 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:21:41.481] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33254
+[PYTHON STDERR] [Debug]: Read 33254 bytes of image data
+[00:21:42.240] Sent 33254 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:21:42.254] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33243
+[PYTHON STDERR] [Debug]: Read 33243 bytes of image data
+[00:21:43.250] Sent 33243 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:21:43.287] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33067
+[PYTHON STDERR] [Debug]: Read 33067 bytes of image data
+[00:21:44.261] Sent 33067 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:21:44.350] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33131
+[PYTHON STDERR] [Debug]: Read 33131 bytes of image data
+[00:21:45.254] Sent 33131 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:21:45.341] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33172
+[PYTHON STDERR] [Debug]: Read 33172 bytes of image data
+[00:21:46.275] Sent 33172 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:21:46.502] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32813
+[PYTHON STDERR] [Debug]: Read 32813 bytes of image data
+[00:21:47.279] Sent 32813 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:21:47.295] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32507
+[PYTHON STDERR] [Debug]: Read 32507 bytes of image data
+[00:21:48.268] Sent 32507 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:21:48.283] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32857
+[PYTHON STDERR] [Debug]: Read 32857 bytes of image data
+[00:21:49.257] Sent 32857 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:21:49.471] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32920
+[PYTHON STDERR] [Debug]: Read 32920 bytes of image data
+[00:21:50.279] Sent 32920 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:21:50.308] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32798
+[PYTHON STDERR] [Debug]: Read 32798 bytes of image data
+[00:21:51.308] Sent 32798 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:21:51.350] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32792
+[PYTHON STDERR] [Debug]: Read 32792 bytes of image data
+[00:21:52.289] Sent 32792 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:21:52.468] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32807
+[PYTHON STDERR] [Debug]: Read 32807 bytes of image data
+[00:21:53.317] Sent 32807 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:21:53.334] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32648
+[PYTHON STDERR] [Debug]: Read 32648 bytes of image data
+[00:21:54.306] Sent 32648 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:21:54.352] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32770
+[PYTHON STDERR] [Debug]: Read 32770 bytes of image data
+[00:21:55.333] Sent 32770 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:21:55.525] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32771
+[PYTHON STDERR] [Debug]: Read 32771 bytes of image data
+[00:21:56.321] Sent 32771 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:21:56.337] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32789
+[PYTHON STDERR] [Debug]: Read 32789 bytes of image data
+[00:21:57.341] Sent 32789 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:21:57.430] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32808
+[PYTHON STDERR] [Debug]: Read 32808 bytes of image data
+[00:21:58.325] Sent 32808 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:21:58.499] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32715
+[PYTHON STDERR] [Debug]: Read 32715 bytes of image data
+[00:21:59.345] Sent 32715 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:21:59.377] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32659
+[PYTHON STDERR] [Debug]: Read 32659 bytes of image data
+[00:22:00.342] Sent 32659 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:00.407] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32734
+[PYTHON STDERR] [Debug]: Read 32734 bytes of image data
+[00:22:01.337] Sent 32734 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:01.528] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32739
+[PYTHON STDERR] [Debug]: Read 32739 bytes of image data
+[00:22:02.329] Sent 32739 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:02.345] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32631
+[PYTHON STDERR] [Debug]: Read 32631 bytes of image data
+[00:22:03.346] Sent 32631 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:03.414] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32785
+[PYTHON STDERR] [Debug]: Read 32785 bytes of image data
+[00:22:04.322] Sent 32785 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:04.515] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32730
+[PYTHON STDERR] [Debug]: Read 32730 bytes of image data
+[00:22:05.318] Sent 32730 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:22:05.347] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32726
+[PYTHON STDERR] [Debug]: Read 32726 bytes of image data
+[00:22:06.340] Sent 32726 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:06.421] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32742
+[PYTHON STDERR] [Debug]: Read 32742 bytes of image data
+[00:22:07.360] Sent 32742 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:07.524] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32850
+[PYTHON STDERR] [Debug]: Read 32850 bytes of image data
+[00:22:08.374] Sent 32850 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:08.390] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32748
+[PYTHON STDERR] [Debug]: Read 32748 bytes of image data
+[00:22:09.406] Sent 32748 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:09.485] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32726
+[PYTHON STDERR] [Debug]: Read 32726 bytes of image data
+[00:22:10.398] Sent 32726 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:10.579] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32757
+[PYTHON STDERR] [Debug]: Read 32757 bytes of image data
+[00:22:11.385] Sent 32757 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:11.469] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32749
+[PYTHON STDERR] [Debug]: Read 32749 bytes of image data
+[00:22:12.399] Sent 32749 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:12.565] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32850
+[PYTHON STDERR] [Debug]: Read 32850 bytes of image data
+[00:22:13.423] Sent 32850 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:13.500] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32715
+[PYTHON STDERR] [Debug]: Read 32715 bytes of image data
+[00:22:14.419] Sent 32715 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:14.634] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32663
+[PYTHON STDERR] [Debug]: Read 32663 bytes of image data
+[00:22:15.434] Sent 32663 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:22:15.499] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32708
+[PYTHON STDERR] [Debug]: Read 32708 bytes of image data
+[00:22:16.439] Sent 32708 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:16.509] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32806
+[PYTHON STDERR] [Debug]: Read 32806 bytes of image data
+[00:22:17.430] Sent 32806 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:17.615] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32745
+[PYTHON STDERR] [Debug]: Read 32745 bytes of image data
+[00:22:18.433] Sent 32745 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:18.510] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32859
+[PYTHON STDERR] [Debug]: Read 32859 bytes of image data
+[00:22:19.449] Sent 32859 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:19.534] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32820
+[PYTHON STDERR] [Debug]: Read 32820 bytes of image data
+[00:22:20.514] Sent 32820 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:20.715] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32811
+[PYTHON STDERR] [Debug]: Read 32811 bytes of image data
+[00:22:21.471] Sent 32811 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:22:21.486] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32768
+[PYTHON STDERR] [Debug]: Read 32768 bytes of image data
+[00:22:22.494] Sent 32768 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:22.512] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32744
+[PYTHON STDERR] [Debug]: Read 32744 bytes of image data
+[00:22:23.497] Sent 32744 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:23.657] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32770
+[PYTHON STDERR] [Debug]: Read 32770 bytes of image data
+[00:22:24.481] Sent 32770 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:24.508] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32768
+[PYTHON STDERR] [Debug]: Read 32768 bytes of image data
+[00:22:25.477] Sent 32768 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:25.492] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32860
+[PYTHON STDERR] [Debug]: Read 32860 bytes of image data
+[00:22:26.476] Sent 32860 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:26.658] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32811
+[PYTHON STDERR] [Debug]: Read 32811 bytes of image data
+[00:22:27.497] Sent 32811 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:27.515] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32706
+[PYTHON STDERR] [Debug]: Read 32706 bytes of image data
+[00:22:28.482] Sent 32706 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:28.506] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32504
+[PYTHON STDERR] [Debug]: Read 32504 bytes of image data
+[00:22:29.476] Sent 32504 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:22:29.684] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32785
+[PYTHON STDERR] [Debug]: Read 32785 bytes of image data
+[00:22:30.514] Sent 32785 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:30.530] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33289
+[PYTHON STDERR] [Debug]: Read 33289 bytes of image data
+[00:22:31.509] Sent 33289 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:22:31.603] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33053
+[PYTHON STDERR] [Debug]: Read 33053 bytes of image data
+[00:22:32.505] Sent 33053 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:32.693] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33018
+[PYTHON STDERR] [Debug]: Read 33018 bytes of image data
+[00:22:33.508] Sent 33018 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:22:33.537] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33219
+[PYTHON STDERR] [Debug]: Read 33219 bytes of image data
+[00:22:34.512] Sent 33219 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:22:34.601] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33050
+[PYTHON STDERR] [Debug]: Read 33050 bytes of image data
+[00:22:35.521] Sent 33050 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:35.713] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33024
+[PYTHON STDERR] [Debug]: Read 33024 bytes of image data
+[00:22:36.524] Sent 33024 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:36.540] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32875
+[PYTHON STDERR] [Debug]: Read 32875 bytes of image data
+[00:22:37.533] Sent 32875 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:37.600] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32965
+[PYTHON STDERR] [Debug]: Read 32965 bytes of image data
+[00:22:38.539] Sent 32965 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:22:38.711] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32740
+[PYTHON STDERR] [Debug]: Read 32740 bytes of image data
+[00:22:39.530] Sent 32740 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:22:39.545] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 45502
+[PYTHON STDERR] [Debug]: Read 45502 bytes of image data
+[00:22:40.535] Sent 45502 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:40.621] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 42999
+[PYTHON STDERR] [Debug]: Read 42999 bytes of image data
+[00:22:41.528] Sent 42999 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:41.708] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 45115
+[PYTHON STDERR] [Debug]: Read 45115 bytes of image data
+[00:22:42.541] Sent 45115 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:42.580] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 45461
+[PYTHON STDERR] [Debug]: Read 45461 bytes of image data
+[00:22:43.542] Sent 45461 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:43.568] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 43379
+[PYTHON STDERR] [Debug]: Read 43379 bytes of image data
+[00:22:44.563] Sent 43379 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:44.591] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 41776
+[PYTHON STDERR] [Debug]: Read 41776 bytes of image data
+[00:22:45.557] Sent 41776 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:45.573] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 37133
+[PYTHON STDERR] [Debug]: Read 37133 bytes of image data
+[00:22:46.571] Sent 37133 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:46.757] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 41218
+[PYTHON STDERR] [Debug]: Read 41218 bytes of image data
+[00:22:47.564] Sent 41218 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:47.638] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 40250
+[PYTHON STDERR] [Debug]: Read 40250 bytes of image data
+[00:22:48.613] Sent 40250 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:48.756] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 41744
+[PYTHON STDERR] [Debug]: Read 41744 bytes of image data
+[00:22:49.579] Sent 41744 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:49.654] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 42007
+[PYTHON STDERR] [Debug]: Read 42007 bytes of image data
+[00:22:50.625] Sent 42007 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:50.837] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 42165
+[PYTHON STDERR] [Debug]: Read 42165 bytes of image data
+[00:22:51.585] Sent 42165 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: 'list' object has no attribute 'names'
+[00:22:51.662] Received response: {"error": "Unexpected error: 'list' object has no attribute 'names'", "objects": []}
+[00:22:52.150] Disposing
+[00:30:47.650] Starting Python process...
+[PYTHON STDOUT] READY
+[00:30:50.066] Python process ready
+[PYTHON STDERR] DEBUG: Python processor started. Waiting for binary data...
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32887
+[PYTHON STDERR] [Debug]: Read 32887 bytes of image data
+[00:30:51.103] Sent 32887 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:30:53.078] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33078
+[PYTHON STDERR] [Debug]: Read 33078 bytes of image data
+[00:30:53.136] Sent 33078 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:30:53.164] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 36420
+[PYTHON STDERR] [Debug]: Read 36420 bytes of image data
+[00:30:54.102] Sent 36420 bytes with weight 0
+[00:30:54.117] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] DEBUG: Result sent successfully
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 47289
+[PYTHON STDERR] [Debug]: Read 47289 bytes of image data
+[00:30:55.096] Sent 47289 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: type object 'AppState' has no attribute 'model'
+[00:30:55.159] Received response: {"error": "Unexpected error: type object 'AppState' has no attribute 'model'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 45995
+[PYTHON STDERR] [Debug]: Read 45995 bytes of image data
+[00:30:56.102] Sent 45995 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: type object 'AppState' has no attribute 'model'
+[00:30:56.117] Received response: {"error": "Unexpected error: type object 'AppState' has no attribute 'model'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 46641
+[PYTHON STDERR] [Debug]: Read 46641 bytes of image data
+[00:30:57.107] Sent 46641 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: type object 'AppState' has no attribute 'model'
+[00:30:57.123] Received response: {"error": "Unexpected error: type object 'AppState' has no attribute 'model'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 47085
+[PYTHON STDERR] [Debug]: Read 47085 bytes of image data
+[00:30:58.107] Sent 47085 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: type object 'AppState' has no attribute 'model'
+[00:30:58.166] Received response: {"error": "Unexpected error: type object 'AppState' has no attribute 'model'", "objects": []}
+[00:30:58.594] Disposing
+[00:32:38.035] Starting Python process...
+[PYTHON STDOUT] READY
+[00:32:40.424] Python process ready
+[PYTHON STDERR] DEBUG: Python processor started. Waiting for binary data...
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 39042
+[PYTHON STDERR] [Debug]: Read 39042 bytes of image data
+[00:32:41.459] Sent 39042 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: type object 'AppState' has no attribute 'model'
+[00:32:43.547] Received response: {"error": "Unexpected error: type object 'AppState' has no attribute 'model'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 39172
+[PYTHON STDERR] [Debug]: Read 39172 bytes of image data
+[00:32:44.429] Sent 39172 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: type object 'AppState' has no attribute 'model'
+[00:32:44.445] Received response: {"error": "Unexpected error: type object 'AppState' has no attribute 'model'", "objects": []}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 36012
+[PYTHON STDERR] [Debug]: Read 36012 bytes of image data
+[00:32:45.455] Sent 36012 bytes with weight 0
+[PYTHON STDERR] DEBUG: Unexpected error: type object 'AppState' has no attribute 'model'
+[00:32:45.471] Received response: {"error": "Unexpected error: type object 'AppState' has no attribute 'model'", "objects": []}
+[00:32:46.124] Disposing
+[00:33:18.912] Starting Python process...
+[PYTHON STDOUT] READY
+[00:33:21.262] Python process ready
+[PYTHON STDERR] DEBUG: Python processor started. Waiting for binary data...
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 31813
+[PYTHON STDERR] [Debug]: Read 31813 bytes of image data
+[00:33:22.279] Sent 31813 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:33:24.289] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 31953
+[PYTHON STDERR] [Debug]: Read 31953 bytes of image data
+[00:33:25.275] Sent 31953 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:33:25.291] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 34928
+[PYTHON STDERR] [Debug]: Read 34928 bytes of image data
+[00:33:26.310] Sent 34928 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:33:26.353] Received response: {"objects": [{"class": "red_compote", "confidence": 0.5475630760192871, "bbox": [375.9228210449219, 304.36285400390625, 458.9124755859375, 390.9926452636719]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 35951
+[PYTHON STDERR] [Debug]: Read 35951 bytes of image data
+[00:33:27.257] Sent 35951 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:33:27.282] Received response: {"objects": [{"class": "borsch", "confidence": 0.8639182448387146, "bbox": [258.35882568359375, 240.5458221435547, 412.76373291015625, 421.984619140625]}, {"class": "circle_bun", "confidence": 0.7743508815765381, "bbox": [540.6312866210938, 132.19918823242188, 615.100341796875, 215.4309539794922]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 39934
+[PYTHON STDERR] [Debug]: Read 39934 bytes of image data
+[00:33:28.282] Sent 39934 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:33:28.317] Received response: {"objects": [{"class": "borsch", "confidence": 0.9917252063751221, "bbox": [256.35601806640625, 228.74411010742188, 426.95306396484375, 413.6454772949219]}, {"class": "cucumber_salad_with_radish", "confidence": 0.6340736746788025, "bbox": [0.0, 222.36416625976562, 58.08086395263672, 280.57550048828125]}, {"class": "borsch", "confidence": 0.5498211979866028, "bbox": [469.87652587890625, 265.7647399902344, 609.8294677734375, 395.10101318359375]}, {"class": "circle_bun", "confidence": 0.26946842670440674, "bbox": [554.5020751953125, 124.44328308105469, 628.4530639648438, 204.91744995117188]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 40568
+[PYTHON STDERR] [Debug]: Read 40568 bytes of image data
+[00:33:29.304] Sent 40568 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:33:29.399] Received response: {"objects": [{"class": "borsch", "confidence": 0.9767135381698608, "bbox": [239.68356323242188, 220.9365692138672, 416.6702575683594, 400.9947509765625]}, {"class": "circle_bun", "confidence": 0.8556751608848572, "bbox": [537.2337646484375, 111.34153747558594, 611.3515625, 190.17861938476562]}, {"class": "borsch", "confidence": 0.7422727346420288, "bbox": [458.15087890625, 250.0776824951172, 596.9782104492188, 380.22076416015625]}, {"class": "cucumber_salad_with_radish", "confidence": 0.7096473574638367, "bbox": [0.0, 216.99935913085938, 48.89860153198242, 272.25018310546875]}, {"class": "cucumber_salad_with_radish", "confidence": 0.5503862500190735, "bbox": [0.0, 285.2865295410156, 48.40775680541992, 449.1167907714844]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 40888
+[PYTHON STDERR] [Debug]: Read 40888 bytes of image data
+[00:33:30.263] Sent 40888 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:33:30.453] Received response: {"objects": [{"class": "borsch", "confidence": 0.9883949756622314, "bbox": [259.32122802734375, 215.7789306640625, 424.5557556152344, 398.1888427734375]}, {"class": "circle_bun", "confidence": 0.7892451286315918, "bbox": [545.1165161132812, 101.56734466552734, 616.8984375, 184.59317016601562]}, {"class": "borsch", "confidence": 0.7319877743721008, "bbox": [467.1407165527344, 242.94577026367188, 602.3104858398438, 374.6690673828125]}, {"class": "cucumber_salad_with_radish", "confidence": 0.38955798745155334, "bbox": [0.0, 285.5729064941406, 54.959068298339844, 452.630859375]}, {"class": "cucumber_salad_with_radish", "confidence": 0.3537483811378479, "bbox": [0.0, 211.01187133789062, 53.31446075439453, 271.9751281738281]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 40423
+[PYTHON STDERR] [Debug]: Read 40423 bytes of image data
+[00:33:31.258] Sent 40423 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:33:31.335] Received response: {"objects": [{"class": "borsch", "confidence": 0.9893708229064941, "bbox": [274.31060791015625, 224.09326171875, 435.6918640136719, 407.97064208984375]}, {"class": "borsch", "confidence": 0.8487039804458618, "bbox": [477.23785400390625, 248.88571166992188, 616.2271118164062, 383.3559265136719]}, {"class": "circle_bun", "confidence": 0.8184846043586731, "bbox": [555.369140625, 109.2583236694336, 629.3116455078125, 191.59115600585938]}, {"class": "cucumber_salad_with_radish", "confidence": 0.34895241260528564, "bbox": [0.33001708984375, 228.3255615234375, 62.636226654052734, 285.7278747558594]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 40681
+[PYTHON STDERR] [Debug]: Read 40681 bytes of image data
+[00:33:32.259] Sent 40681 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:33:32.391] Received response: {"objects": [{"class": "borsch", "confidence": 0.9541728496551514, "bbox": [336.4066162109375, 221.56393432617188, 480.80938720703125, 399.0263366699219]}, {"class": "borsch", "confidence": 0.8561974167823792, "bbox": [523.1388549804688, 249.680419921875, 639.9430541992188, 377.39105224609375]}, {"class": "circle_bun", "confidence": 0.45681628584861755, "bbox": [599.8472900390625, 108.65556335449219, 639.9069213867188, 189.7459716796875]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 41169
+[PYTHON STDERR] [Debug]: Read 41169 bytes of image data
+[00:33:33.278] Sent 41169 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:33:33.484] Received response: {"objects": [{"class": "borsch", "confidence": 0.9690659642219543, "bbox": [319.1136474609375, 225.0052490234375, 472.23046875, 407.2848815917969]}, {"class": "borsch", "confidence": 0.8775347471237183, "bbox": [514.0435791015625, 252.3872528076172, 639.7725219726562, 380.9869384765625]}, {"class": "circle_bun", "confidence": 0.3870079517364502, "bbox": [587.35400390625, 113.8082275390625, 640.0, 194.06138610839844]}, {"class": "cucumber_salad_with_radish", "confidence": 0.3203573524951935, "bbox": [39.24688720703125, 234.3904266357422, 101.15984344482422, 289.1781921386719]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 40784
+[PYTHON STDERR] [Debug]: Read 40784 bytes of image data
+[00:33:34.307] Sent 40784 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:33:34.336] Received response: {"objects": [{"class": "borsch", "confidence": 0.9609460234642029, "bbox": [316.65771484375, 221.44247436523438, 469.642822265625, 399.7956237792969]}, {"class": "borsch", "confidence": 0.7703893780708313, "bbox": [512.2001342773438, 250.46847534179688, 639.476806640625, 373.9661865234375]}, {"class": "circle_bun", "confidence": 0.6304345726966858, "bbox": [584.2887573242188, 108.42437744140625, 640.0, 186.53045654296875]}, {"class": "cucumber_salad_with_radish", "confidence": 0.31996482610702515, "bbox": [39.195091247558594, 227.8562469482422, 101.58598327636719, 284.1672058105469]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 38317
+[PYTHON STDERR] [Debug]: Read 38317 bytes of image data
+[00:33:35.275] Sent 38317 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:33:35.291] Received response: {"objects": [{"class": "borsch", "confidence": 0.907107412815094, "bbox": [281.67352294921875, 222.67709350585938, 445.91552734375, 399.8348083496094]}, {"class": "circle_bun", "confidence": 0.624167799949646, "bbox": [558.9207153320312, 107.212158203125, 628.4072875976562, 185.91378784179688]}, {"class": "borsch", "confidence": 0.3537573218345642, "bbox": [485.329345703125, 249.1251220703125, 613.8570556640625, 371.2731628417969]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 40975
+[PYTHON STDERR] [Debug]: Read 40975 bytes of image data
+[00:33:36.290] Sent 40975 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[00:33:36.376] Received response: {"objects": [{"class": "borsch", "confidence": 0.9742569923400879, "bbox": [235.98507690429688, 212.5731201171875, 396.25714111328125, 384.7991638183594]}, {"class": "circle_bun", "confidence": 0.7360822558403015, "bbox": [503.79931640625, 97.24223327636719, 571.8737182617188, 172.6263885498047]}, {"class": "cucumber_salad_with_radish", "confidence": 0.7322877645492554, "bbox": [0.0, 287.117431640625, 46.2702751159668, 447.533203125]}, {"class": "borsch", "confidence": 0.25527623295783997, "bbox": [436.5101013183594, 228.35055541992188, 564.7865600585938, 354.3385925292969]}], "real_weight": 0}
+[00:33:37.498] Disposing
+[10:21:06.186] Starting Python process...
+[PYTHON STDOUT] READY
+[10:21:09.672] Python process ready
+[PYTHON STDERR] DEBUG: Python processor started. Waiting for binary data...
+[10:21:10.001] Disposing

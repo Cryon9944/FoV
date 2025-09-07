@@ -48,7 +48,7 @@ namespace CVI
         }
         public event EventHandler ConfigChanged;
         private int _modelCalling_ms;
-        public const string CONFIG_NAME = "config.json";
+        public const string CONFIG_NAME = "main_config.json";
 
         static ConfigData()
         {

@@ -22,7 +22,8 @@ public sealed class PythonProcessor : IDisposable
     private int _timeoutSeconds = 45;
     private StreamWriter _stdinWriter;
     private StreamReader _stdoutReader;
-    private StreamReader _stderrReader;
+    private readonly ManualResetEventSlim _readyEvent = new ManualResetEventSlim(false);
+    private readonly StringBuilder _stderrBuilder = new StringBuilder();
 
     public PythonProcessor(string scriptPath)
     {
@@ -45,6 +46,8 @@ public sealed class PythonProcessor : IDisposable
                 }
 
                 _logWriter.WriteLine($"[{DateTime.Now:HH:mm:ss.fff}] Starting Python process...");
+                _readyEvent.Reset();
+                _stderrBuilder.Clear();
 
                 _process = new Process
                 {
@@ -69,33 +72,34 @@ public sealed class PythonProcessor : IDisposable
                     if (!_isDisposed)
                     {
                         _logWriter.WriteLine($"[WARNING] {DateTime.Now:HH:mm:ss.fff} - Process exited");
-                        StartPythonProcess();
+                    }
+                };
+
+                _process.ErrorDataReceived += (sender, e) =>
+                {
+                    if (!string.IsNullOrEmpty(e.Data))
+                    {
+                        _stderrBuilder.AppendLine(e.Data);
+                        _logWriter.WriteLine($"[PYTHON STDERR] {e.Data}");
                     }
                 };
 
                 _process.Start();
 
-                // Инициализируем потоки
+                // Инициализируем потоки ПОСЛЕ запуска процесса
                 _stdinWriter = _process.StandardInput;
                 _stdoutReader = _process.StandardOutput;
-                _stderrReader = _process.StandardError;
 
+                // Начинаем асинхронное чтение stderr
                 _process.BeginErrorReadLine();
 
-                // Ждем инициализации с таймаутом
-                using (var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10)))
+                // Запускаем ожидание READY в отдельном потоке
+                Task.Run(() => WaitForReadySignal());
+
+                // Ждем готовности с таймаутом
+                if (!_readyEvent.Wait(TimeSpan.FromSeconds(10)))
                 {
-                    var readyTask = _stdoutReader.ReadLineAsync();
-                    try
-                    {
-                        readyTask.Wait(cts.Token);
-                        if (readyTask.Result?.Trim() != "READY")
-                            throw new Exception("Invalid ready signal");
-                    }
-                    catch (OperationCanceledException)
-                    {
-                        throw new TimeoutException("Python process initialization timeout");
-                    }
+                    throw new TimeoutException("Python process initialization timeout");
                 }
 
                 _logWriter.WriteLine($"[{DateTime.Now:HH:mm:ss.fff}] Python process ready");
@@ -108,6 +112,28 @@ public sealed class PythonProcessor : IDisposable
         }
     }
 
+    private void WaitForReadySignal()
+    {
+        try
+        {
+            string line;
+            while ((line = _stdoutReader.ReadLine()) != null)
+            {
+                _logWriter.WriteLine($"[PYTHON STDOUT] {line}");
+                if (line.Trim() == "READY")
+                {
+                    _readyEvent.Set();
+                    break;
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            _logWriter.WriteLine($"[ERROR] Error reading stdout: {ex}");
+            _readyEvent.Set(); // Все равно разрешаем продолжение
+        }
+    }
+
     public async Task<PythonResult> ProcessFrameWithWeightAsync(Mat frame, float weight, CancellationToken ct)
     {
         await _semaphore.WaitAsync(ct);
@@ -117,18 +143,20 @@ public sealed class PythonProcessor : IDisposable
             {
                 cts.CancelAfter(TimeSpan.FromSeconds(_timeoutSeconds));
 
-                // Конвертируем изображение в JPEG
-                byte[] imageData;
-                using (var ms = new MemoryStream())
+                // Проверяем что потоки инициализированы
+                if (_stdinWriter == null || _stdoutReader == null)
                 {
-                    using (Image<Bgr, byte> img = frame.ToImage<Bgr, byte>())
-                    {
-                        img.ToJpegData(85); // Качество 85%
-                        imageData = img.ToJpegData(85);
-                    }
+                    throw new InvalidOperationException("Python process streams not initialized");
                 }
 
-                // Подготавливаем бинарные данные: вес (4 байта) + размер изображения (4 байта)
+                // Конвертируем изображение в JPEG
+                byte[] imageData;
+                using (var img = frame.ToImage<Bgr, byte>())
+                {
+                    imageData = img.ToJpegData(85);
+                }
+
+                // Подготавливаем бинарные данные
                 byte[] weightBytes = BitConverter.GetBytes(weight);
                 byte[] sizeBytes = BitConverter.GetBytes(imageData.Length);
 
@@ -141,16 +169,7 @@ public sealed class PythonProcessor : IDisposable
                 _logWriter.WriteLine($"[{DateTime.Now:HH:mm:ss.fff}] Sent {imageData.Length} bytes with weight {weight}");
 
                 // Читаем ответ
-                string jsonResult;
-                var responseTask = _stdoutReader.ReadLineAsync();
-                if (await Task.WhenAny(responseTask, Task.Delay(-1, cts.Token)) == responseTask)
-                {
-                    jsonResult = await responseTask;
-                }
-                else
-                {
-                    throw new TimeoutException($"No response after {_timeoutSeconds} seconds");
-                }
+                string jsonResult = await _stdoutReader.ReadLineAsync();
 
                 if (string.IsNullOrEmpty(jsonResult))
                     throw new Exception("Empty response from Python");
@@ -172,7 +191,13 @@ public sealed class PythonProcessor : IDisposable
         }
     }
 
-    public async Task<(Bitmap ProcessedImage, string DetectedObjects)> ProcessImageAsync(Mat frame, float weight, CancellationToken ct)
+    public async Task<PythonResult> ProcessFrameWithWeightAsync(ProcessingRequest request, CancellationToken ct)
+    {
+        return await ProcessFrameWithWeightAsync(request.Image, request.Weight, ct);
+    }
+
+    public async Task<(Bitmap ProcessedImage, string DetectedObjects, PythonResult Result)> ProcessImageAsync(
+        Mat frame, float weight, CancellationToken ct)
     {
         await _semaphore.WaitAsync(ct);
         try
@@ -186,17 +211,19 @@ public sealed class PythonProcessor : IDisposable
                 if (!string.IsNullOrEmpty(result.Error))
                     throw new Exception(result.Error);
 
+                // Создаем bitmap из исходного кадра
                 Bitmap processedImage = null;
-                if (!string.IsNullOrEmpty(result.Image))
+                if (frame != null && !frame.IsEmpty)
                 {
-                    try
+                    using (var img = frame.ToImage<Bgr, byte>())
                     {
-                        byte[] bytes = Convert.FromBase64String(result.Image);
-                        processedImage = new Bitmap(new MemoryStream(bytes));
-                    }
-                    catch
-                    {
-                        throw new Exception("Failed to decode image");
+                        processedImage = img.ToBitmap();
+
+                        // Рисуем детекции если они есть
+                        if (result.Objects?.Count > 0)
+                        {
+                            DrawDetectionsOnBitmap(processedImage, result.Objects);
+                        }
                     }
                 }
 
@@ -204,18 +231,44 @@ public sealed class PythonProcessor : IDisposable
                     ? string.Join("\n", result.Objects.Select(x => $"{x.Class} ({(x.Confidence * 100):F1}%)"))
                     : "No objects detected";
 
-                return (processedImage, objectsText);
+                return (processedImage, objectsText, result);
             }
-        }
-        catch (Exception ex) when (!(ex is OperationCanceledException))
-        {
-            _logWriter.WriteLine($"[ERROR] {DateTime.Now:HH:mm:ss.fff} - {ex.GetType().Name}: {ex.Message}");
-            RestartPythonProcess();
-            throw new Exception("Processing failed. Please try again.");
         }
         finally
         {
             _semaphore.Release();
+        }
+    }
+
+    private void DrawDetectionsOnBitmap(Bitmap bitmap, List<DetectedObject> detections)
+    {
+        using (Graphics g = Graphics.FromImage(bitmap))
+        using (Pen pen = new Pen(Color.Red, 3))
+        using (Brush textBrush = new SolidBrush(Color.Yellow))
+        using (Brush bgBrush = new SolidBrush(Color.FromArgb(128, 0, 0, 0)))
+        using (Font font = new Font("Arial", 12, FontStyle.Bold))
+        {
+            foreach (var obj in detections)
+            {
+                if (obj?.Bbox == null || obj.Bbox.Count < 4) continue;
+
+                var bbox = obj.Bbox;
+                int x = (int)bbox[0];
+                int y = (int)bbox[1];
+                int width = (int)(bbox[2] - bbox[0]);
+                int height = (int)(bbox[3] - bbox[1]);
+
+                // Рисуем bounding box
+                g.DrawRectangle(pen, x, y, width, height);
+
+                // Рисуем фон для текста
+                string label = $"{obj.Class} {obj.Confidence * 100:F1}%";
+                SizeF textSize = g.MeasureString(label, font);
+                g.FillRectangle(bgBrush, x, y - textSize.Height, textSize.Width, textSize.Height);
+
+                // Рисуем текст
+                g.DrawString(label, font, textBrush, x, y - textSize.Height);
+            }
         }
     }
 
@@ -253,7 +306,7 @@ public sealed class PythonProcessor : IDisposable
 
             _stdinWriter?.Dispose();
             _stdoutReader?.Dispose();
-            _stderrReader?.Dispose();
+            _readyEvent?.Dispose();
         }
         catch (Exception ex)
         {
@@ -264,7 +317,6 @@ public sealed class PythonProcessor : IDisposable
             _process = null;
             _stdinWriter = null;
             _stdoutReader = null;
-            _stderrReader = null;
         }
     }
 
@@ -279,7 +331,51 @@ public sealed class PythonProcessor : IDisposable
             _semaphore?.Dispose();
             DisposeProcess();
             _logWriter?.Dispose();
+            _readyEvent?.Dispose();
         }
         catch { }
     }
+}
+
+public class ProcessingRequest
+{
+    public Mat Image { get; set; }
+    public float Weight { get; set; }
+    public string ImagePath { get; set; }
+}
+
+public class PythonResult
+{
+    [JsonProperty("error")]
+    public string Error { get; set; }
+
+    [JsonProperty("objects")]
+    public List<DetectedObject> Objects { get; set; }
+
+    [JsonProperty("success")]
+    public bool? Success { get; set; }
+
+    [JsonProperty("predicted_weight")]
+    public float? PredictedWeight { get; set; }
+
+    [JsonProperty("real_weight")]
+    public float? RealWeight { get; set; }
+
+    [JsonProperty("error_rate")]
+    public float? ErrorRate { get; set; }
+
+    [JsonProperty("confidence")]
+    public float? Confidence { get; set; }
+}
+
+public class DetectedObject
+{
+    [JsonProperty("class")]
+    public string Class { get; set; }
+
+    [JsonProperty("confidence")]
+    public float Confidence { get; set; }
+
+    [JsonProperty("bbox")]
+    public List<float> Bbox { get; set; }
 }

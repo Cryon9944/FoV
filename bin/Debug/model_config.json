@@ -1,0 +1,10 @@
+{
+  "min_confidence": 0.1,
+  "max_confidence": 0.9,
+  "allowed_err_rate": 0.1,
+  "confidence_step": 0.05,
+  "confidence_step_step": 0.005,
+  "max_iterations": 30,
+  "start_confidence": 0.5,
+  "max_img_size": 419430400
+}

@@ -10,5 +10,6 @@
   "python_filename": "Cotleta_vision_realtime.py",
   "frame_rate_detection_ms": 1000,
   "translate_filename": "russian_names.json",
-  "color_filename": "classes_colors.json"
+  "color_filename": "classes_colors.json",
+  "model_config_name": "model_config.json"
 }

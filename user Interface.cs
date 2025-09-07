@@ -39,25 +39,56 @@ namespace CVI
         private Bitmap _pausedFrame = null;
         private readonly object _pauseLock = new object();
         ConfigData configData;
-        
+        private readonly float zeroWeight = 0.0f;
+        private bool _isInitializing = false;
         public MainForm()
         {
             configData = ConfigData.Instance;
             scriptPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, configData.PythonFilename);
+
             // Чтение JSON файлов
             string json_food_translate = File.ReadAllText(configData.TranslateFilename);
             foodDictionary = JsonConvert.DeserializeObject<Dictionary<string, string>>(json_food_translate);
             colorDictionary = new DishColorDict(configData.ColorFilename);
+
             //Таймер вызова Модели Питон
             _processingTimer = new System.Windows.Forms.Timer();
             _currentModelCallingInterval = configData.ModelCalling_ms;
             _processingTimer.Interval = _currentModelCallingInterval;
             _processingTimer.Tick += ProcessFrameQueue;
-            _processingTimer.Start();
-            ConfigData.Instance.ConfigChanged += OnConfigChanged;           
+
+            ConfigData.Instance.ConfigChanged += OnConfigChanged;
             InitializeComponent();
-            InitializeCameraController();
-            InitializePythonProcessor();
+
+            // ЗАПУСКАЕМ ИНИЦИАЛИЗАЦИЮ В ОТДЕЛЬНОМ ПОТОКЕ
+            Task.Run(async () => await InitializeAsync());
+        }
+
+        // ДОБАВЛЯЕМ АСИНХРОННУЮ ИНИЦИАЛИЗАЦИЮ
+        private async Task InitializeAsync()
+        {
+            if (_isInitializing) return;
+            _isInitializing = true;
+
+            try
+            {
+                await Task.Delay(100); // Даем форме полностью инициализироваться
+
+                this.Invoke((MethodInvoker)delegate
+                {
+                    InitializeCameraController();
+                    InitializePythonProcessor();
+                    _processingTimer.Start();
+                });
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"Async initialization error: {ex}");
+            }
+            finally
+            {
+                _isInitializing = false;
+            }
         }
         private void InitializeCameraController()
         {
@@ -65,7 +96,7 @@ namespace CVI
             {
                 _cameraController = new CameraController(0, VideoCapture.API.Any);
 
-                // Подписываемся на события камеры
+                // Подписываемся на события камеры - УБИРАЕМ OnFrameCaptured ЕСЛИ ОН ЕСТЬ
                 _cameraController.FrameCaptured += OnCameraFrameCaptured;
                 _cameraController.ErrorOccurred += OnCameraError;
                 _cameraController.CameraStatusChanged += OnCameraStatusChanged;
@@ -92,7 +123,6 @@ namespace CVI
         private void OnCameraError(string errorMessage)
         {
             Debug.WriteLine($"Camera error: {errorMessage}");
-            // Можно показать сообщение пользователю
             this.Invoke((MethodInvoker)delegate
             {
                 ShowTemporaryMessage($"Ошибка камеры: {errorMessage}");
@@ -108,39 +138,7 @@ namespace CVI
             //    statusLabel.ForeColor = isActive ? Color.Green : Color.Red;
             //});
         }
-        private void OnFrameCaptured(Mat frame)
-        {
-            // Обработка захваченного кадра
-            if (_isVideoPaused) return;
 
-            try
-            {
-                using (Image<Bgr, byte> img = frame.ToImage<Bgr, byte>())
-                {
-                    Bitmap bitmap = img.ToBitmap();
-
-                    // ОБНОВЛЯЕМ ТЕКУЩИЙ КАДР
-                    _currentDisplayBitmap?.Dispose();
-                    _currentDisplayBitmap = (Bitmap)bitmap.Clone();
-
-                    // ОБНОВЛЯЕМ ОТОБРАЖЕНИЕ
-                    UpdateDetectionDisplay();
-                }
-
-                // Добавляем в очередь для обработки
-                lock (_queueLock)
-                {
-                    if (_frameQueue.Count < 2)
-                    {
-                        _frameQueue.Enqueue(frame.Clone());
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine($"Error processing captured frame: {ex}");
-            }
-        }
         private void StartContinuousCapture()
         {
             _captureCts = new CancellationTokenSource();
@@ -164,7 +162,6 @@ namespace CVI
                     }
                     catch (OperationCanceledException)
                     {
-                        // Игнорируем отмену
                         break;
                     }
                     catch (Exception ex)
@@ -185,27 +182,13 @@ namespace CVI
             }
             catch (AggregateException)
             {
-                // Игнорируем таймауты
             }
             _captureCts?.Dispose();
             _captureTask?.Dispose();
         }
 
 
-        private void ProcessFrameFromController(object sender, EventArgs e)
-        {
-            if (_isVideoPaused) return;
 
-            try
-            {
-                // Просто запрашиваем следующий кадр - обработка будет в OnFrameCaptured
-                _cameraController.GrabFrame();
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine($"Error grabbing frame: {ex}");
-            }
-        }
         private void InitializePythonProcessor()
         {
             try
@@ -221,10 +204,14 @@ namespace CVI
 
         private void OnCameraFrameCaptured(Mat frame)
         {
-            if (_isVideoPaused || frame == null || frame.IsEmpty) return;
+            if (_isVideoPaused || frame == null || frame.IsEmpty) 
+            {
+                Debug.WriteLine("Frame captured but skipped (paused/empty)");
+                return; }
 
             try
             {
+                Debug.WriteLine($"Frame captured: {frame.Width}x{frame.Height}");
                 // Конвертируем Mat в Bitmap для отображения
                 using (Image<Bgr, byte> img = frame.ToImage<Bgr, byte>())
                 {
@@ -241,7 +228,7 @@ namespace CVI
                 // Добавляем в очередь для обработки Python
                 lock (_queueLock)
                 {
-                    if (_frameQueue.Count < 2) // Ограничиваем размер очереди
+                    if (_frameQueue.Count < 2)
                     {
                         _frameQueue.Enqueue(frame.Clone());
                     }
@@ -250,8 +237,11 @@ namespace CVI
             catch (Exception ex)
             {
                 Debug.WriteLine($"Error processing camera frame: {ex}");
+                Debug.WriteLine($"Error processing camera frame: {ex}");
             }
         }
+
+
         private async void ProcessFrameQueue(object sender, EventArgs e)
         {
             if (_isFrameProcessing || _pythonProcessor == null || IsDisposed)
@@ -263,6 +253,7 @@ namespace CVI
                 if (_frameQueue.Count > 0)
                 {
                     frameToProcess = _frameQueue.Dequeue();
+                    Debug.WriteLine($"Processing frame from queue. Queue size: {_frameQueue.Count}");
                 }
             }
 
@@ -273,17 +264,20 @@ namespace CVI
 
             try
             {
-                var result = await _pythonProcessor.ProcessFrameContinuouslyAsync(
-                    frameToProcess, _processingCts.Token);
+                Debug.WriteLine("Sending frame to Python processor...");
+                var result = await _pythonProcessor.ProcessFrameWithWeightAsync(
+                    frameToProcess, zeroWeight, _processingCts.Token);
+
+                Debug.WriteLine($"Python result received. Objects count: {result?.Objects?.Count}");
+                Debug.WriteLine($"Python result error: {result?.Error}");
 
                 if (result?.Objects?.Count > 0)
                 {
+
                     lock (_detectionLock)
                     {
                         _currentDetections = result.Objects;
                     }
-
-                    // НЕМЕДЛЕННО ОБНОВЛЯЕМ РАЗМЕТКУ ПРИ ПОЛУЧЕНИИ НОВЫХ ДАННЫХ
                     UpdateDetectionDisplay();
                 }
                 else
@@ -292,13 +286,8 @@ namespace CVI
                     {
                         _currentDetections.Clear();
                     }
-                    // Тоже обновляем (очищаем разметку)
                     UpdateDetectionDisplay();
                 }
-            }
-            catch (OperationCanceledException)
-            {
-                // Игнорируем отмену
             }
             catch (Exception ex)
             {
@@ -347,10 +336,8 @@ namespace CVI
 
             try
             {
-                // Создаем копию текущего кадра
                 using (Bitmap tempBitmap = (Bitmap)_currentDisplayBitmap.Clone())
                 {
-                    // Рисуем разметку если есть детекции
                     lock (_detectionLock)
                     {
                         if (_currentDetections.Count > 0)
@@ -359,7 +346,6 @@ namespace CVI
                         }
                     }
 
-                    // Обновляем PictureBox
                     var oldImage = winvid.Image;
                     winvid.Image = (Bitmap)tempBitmap.Clone();
                     oldImage?.Dispose();
@@ -704,16 +690,11 @@ namespace CVI
             try
             {
                 StopContinuousCapture();
-
-                // 2. Остановка таймера обработки
                 _processingTimer?.Stop();
                 _processingTimer?.Dispose();
                 _processingTimer = null;
-
-                // 3. Отмена всех операций
                 _processingCts?.Cancel();
 
-                // 4. Отписываемся от событий камеры
                 if (_cameraController != null)
                 {
                     _cameraController.FrameCaptured -= OnCameraFrameCaptured;
@@ -721,7 +702,6 @@ namespace CVI
                     _cameraController.CameraStatusChanged -= OnCameraStatusChanged;
                 }
 
-                // 5. Очистка очереди кадров
                 lock (_queueLock)
                 {
                     foreach (var frame in _frameQueue)
@@ -731,54 +711,23 @@ namespace CVI
                     _frameQueue.Clear();
                 }
 
-                // 5. Остановка и освобождение камеры через контроллер
                 _cameraController?.Dispose();
-
-                // 6. Освобождение рисовки
                 _currentDisplayBitmap?.Dispose();
                 _currentDisplayBitmap = null;
-
-                lock (_timerLock)
-                {
-                    _processingTimer?.Stop();
-                    _processingTimer?.Dispose();
-                    _processingTimer = null;
-                }
 
                 lock (_detectionLock)
                 {
                     _currentDetections.Clear();
                 }
 
-                // 7. Очистка PictureBox
                 if (winvid != null && !winvid.IsDisposed)
                 {
-                    if (winvid.InvokeRequired)
-                    {
-                        winvid.Invoke((Action)(() =>
-                        {
-                            winvid.Image?.Dispose();
-                            winvid.Image = null;
-                        }));
-                    }
-                    else
-                    {
-                        winvid.Image?.Dispose();
-                        winvid.Image = null;
-                    }
+                    winvid.Image?.Dispose();
+                    winvid.Image = null;
                 }
 
-                // 8. Освобождение Python процессора
                 _pythonProcessor?.Dispose();
                 _pythonProcessor = null;
-
-                // 9. Отписка от событий
-                if (_cameraController != null)
-                {
-                    _cameraController.FrameCaptured -= OnFrameCaptured;
-                    _cameraController.ErrorOccurred -= OnCameraError;
-                    _cameraController.CameraStatusChanged -= OnCameraStatusChanged;
-                }
             }
             catch (Exception ex)
             {
@@ -790,6 +739,7 @@ namespace CVI
             }
         }
 
+
         private void tableLayoutPanel1_Paint(object sender, PaintEventArgs e)
         {
 
@@ -798,29 +748,7 @@ namespace CVI
 
 
 
-    public class PythonResult
-    {
-        [JsonProperty("error")]
-        public string Error { get; set; }
-
-        [JsonProperty("objects")]
-        public List<DetectedObject> Objects { get; set; }
-
-        [JsonProperty("image")]
-        public string Image { get; set; }
-    }
-
-    public class DetectedObject
-    {
-        [JsonProperty("class")]
-        public string Class { get; set; }
-
-        [JsonProperty("confidence")]
-        public float Confidence { get; set; }
-
-        [JsonProperty("bbox")]
-        public List<float> Bbox { get; set; }
-    }
+    
     public static class TaskExtensions
     {
         public static async Task<T> WithCancellation<T>(this Task<T> task, CancellationToken cancellationToken)
@@ -834,6 +762,6 @@ namespace CVI
             return await task;
         }
     }
-
+    
 
 }
