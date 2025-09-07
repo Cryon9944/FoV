@@ -24,5 +24,93 @@
   "2025-08-29T13:53:09.63": {
     "model_name": "yoloLAST.pt",
     "predict": null
+  },
+  "2025-09-07T11:47:14.32": {
+    "model_name": "yoloLAST.pt",
+    "predict": {
+      "borsch": 2
+    },
+    "weight_info": null,
+    "timestamp": "2025-09-07T11:47:14.321"
+  },
+  "2025-09-07T11:49:13.12": {
+    "model_name": "yoloLAST.pt",
+    "predict": {
+      "borsch": 3,
+      "circle_bun": 1
+    },
+    "weight_info": null,
+    "timestamp": "2025-09-07T11:49:13.121"
+  },
+  "2025-09-07T11:49:39.94": {
+    "model_name": "yoloLAST.pt",
+    "predict": {
+      "borsch": 2,
+      "circle_bun": 1
+    },
+    "weight_info": null,
+    "timestamp": "2025-09-07T11:49:39.942"
+  },
+  "2025-09-07T12:16:18.10": {
+    "model_name": "yoloLAST.pt",
+    "predict": {
+      "borsch": 2,
+      "circle_bun": 1
+    },
+    "weight_info": null,
+    "timestamp": "2025-09-07T12:16:18.101"
+  },
+  "2025-09-07T12:18:15.64": {
+    "model_name": "yoloLAST.pt",
+    "predict": {
+      "borsch": 3,
+      "circle_bun": 1
+    },
+    "weight_info": null,
+    "timestamp": "2025-09-07T12:18:15.642"
+  },
+  "2025-09-07T12:18:17.68": {
+    "model_name": "yoloLAST.pt",
+    "predict": {
+      "borsch": 3,
+      "circle_bun": 1
+    },
+    "weight_info": {
+      "input_weight": 700.0,
+      "predicted_weight": 800.0,
+      "error_rate": null,
+      "confidence": 0.345,
+      "success": false
+    },
+    "timestamp": "2025-09-07T12:18:17.682"
+  },
+  "2025-09-07T12:18:36.08": {
+    "model_name": "yoloLAST.pt",
+    "predict": {
+      "red_compote": 1
+    },
+    "weight_info": {
+      "input_weight": 100.0,
+      "predicted_weight": 800.0,
+      "error_rate": null,
+      "confidence": 0.345,
+      "success": false
+    },
+    "timestamp": "2025-09-07T12:18:36.081"
+  },
+  "2025-09-07T12:18:42.15": {
+    "model_name": "yoloLAST.pt",
+    "predict": {
+      "circle_bun": 1,
+      "red_compote": 1
+    },
+    "weight_info": {
+      "input_weight": 100.0,
+      "predicted_weight": 250.0,
+      "error_rate": null,
+      "confidence": 0.195,
+      "success": false
+    },
+    "timestamp": "2025-09-07T12:18:42.154"
   }
 }

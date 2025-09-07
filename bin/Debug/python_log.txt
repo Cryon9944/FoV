@@ -2975,3 +2975,657 @@ ror' already exists on [PYTHON STDERR] DEBUG: [14:16:28.043] Python process read
 [10:21:09.672] Python process ready
 [PYTHON STDERR] DEBUG: Python processor started. Waiting for binary data...
 [10:21:10.001] Disposing
+[11:46:42.075] Starting Python process...
+[PYTHON STDOUT] READY
+[11:46:44.656] Python process ready
+[PYTHON STDERR] DEBUG: Python processor started. Waiting for binary data...
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 5535
+[PYTHON STDERR] [Debug]: Read 5535 bytes of image data
+[11:46:45.685] Sent 5535 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:46:49.032] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 5437
+[11:46:49.687] Sent 5437 bytes with weight 0
+[PYTHON STDERR] [Debug]: Read 5437 bytes of image data
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:46:49.702] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 13652
+[PYTHON STDERR] [Debug]: Read 13652 bytes of image data
+[11:46:50.671] Sent 13652 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:46:50.701] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33250
+[PYTHON STDERR] [Debug]: Read 33250 bytes of image data
+[11:46:51.674] Sent 33250 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:46:51.689] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33143
+[PYTHON STDERR] [Debug]: Read 33143 bytes of image data
+[11:46:52.669] Sent 33143 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:46:52.759] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33126
+[PYTHON STDERR] [Debug]: Read 33126 bytes of image data
+[11:46:53.684] Sent 33126 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:46:53.956] Received response: {"objects": [{"class": "red_compote", "confidence": 0.35569730401039124, "bbox": [237.27978515625, 178.9708709716797, 357.56219482421875, 262.892333984375]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33028
+[PYTHON STDERR] [Debug]: Read 33028 bytes of image data
+[11:46:54.668] Sent 33028 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:46:54.684] Received response: {"objects": [{"class": "red_compote", "confidence": 0.4446646273136139, "bbox": [238.5356903076172, 181.9393768310547, 356.24737548828125, 251.9645233154297]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33032
+[PYTHON STDERR] [Debug]: Read 33032 bytes of image data
+[11:46:55.694] Sent 33032 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:46:55.723] Received response: {"objects": [{"class": "red_compote", "confidence": 0.38798850774765015, "bbox": [237.7753143310547, 180.2796630859375, 352.09527587890625, 256.16668701171875]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33140
+[PYTHON STDERR] [Debug]: Read 33140 bytes of image data
+[11:46:56.665] Sent 33140 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:46:56.750] Received response: {"objects": [{"class": "red_compote", "confidence": 0.4520350694656372, "bbox": [244.5201416015625, 178.9402313232422, 362.5362243652344, 273.25994873046875]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33075
+[PYTHON STDERR] [Debug]: Read 33075 bytes of image data
+[11:46:57.678] Sent 33075 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:46:57.751] Received response: {"objects": [{"class": "red_compote", "confidence": 0.5660709738731384, "bbox": [240.3227996826172, 179.06185913085938, 359.4788818359375, 268.585693359375]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33450
+[PYTHON STDERR] [Debug]: Read 33450 bytes of image data
+[11:46:58.676] Sent 33450 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:46:58.854] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 34819
+[PYTHON STDERR] [Debug]: Read 34819 bytes of image data
+[11:46:59.686] Sent 34819 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:46:59.700] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 43830
+[PYTHON STDERR] [Debug]: Read 43830 bytes of image data
+[11:47:00.689] Sent 43830 bytes with weight 0
+[11:47:00.761] Received response: {"objects": [{"class": "red_compote", "confidence": 0.33022332191467285, "bbox": [296.9766540527344, 139.507080078125, 349.82867431640625, 243.8582763671875]}, {"class": "red_compote", "confidence": 0.27489355206489563, "bbox": [298.47918701171875, 21.311370849609375, 359.44427490234375, 83.69107055664062]}], "real_weight": 0}
+[11:47:00.761] Received response: {"objects": [{"class": "red_compote", "confidence": 0.33022332191467285, "bbox": [296.9766540527344, 139.507080078125, 349.82867431640625, 243.8582763671875]}, {"class": "red_compote", "confidence": 0.27489355206489563, "bbox": [298.47918701171875, 21.311370849609375, 359.44427490234375, 83.69107055664062]}], "real_weight": 0}
+[PYTHON STDERR] DEBUG: Result sent successfully
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 44623
+[PYTHON STDERR] [Debug]: Read 44623 bytes of image data
+[11:47:01.694] Sent 44623 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:47:01.770] Received response: {"objects": [{"class": "borsch", "confidence": 0.8608235716819763, "bbox": [283.4466857910156, 141.73789978027344, 415.3643493652344, 279.34716796875]}, {"class": "circle_bun", "confidence": 0.543823778629303, "bbox": [143.21336364746094, 302.05303955078125, 193.45904541015625, 367.4109802246094]}, {"class": "red_compote", "confidence": 0.5410441756248474, "bbox": [316.1884765625, 8.718788146972656, 400.359619140625, 86.65889739990234]}, {"class": "borsch", "confidence": 0.2713446319103241, "bbox": [152.6473388671875, 155.48512268066406, 247.6826171875, 261.7144470214844]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 47966
+[PYTHON STDERR] [Debug]: Read 47966 bytes of image data
+[11:47:02.680] Sent 47966 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:47:02.863] Received response: {"objects": [{"class": "borsch", "confidence": 0.9585068821907043, "bbox": [281.5926208496094, 113.47726440429688, 396.45623779296875, 249.2715301513672]}, {"class": "borsch", "confidence": 0.4208223819732666, "bbox": [146.42678833007812, 129.11325073242188, 244.57003784179688, 229.4192352294922]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 47903
+[PYTHON STDERR] [Debug]: Read 47903 bytes of image data
+[11:47:03.687] Sent 47903 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:47:03.703] Received response: {"objects": [{"class": "borsch", "confidence": 0.9802917838096619, "bbox": [282.07232666015625, 125.61576843261719, 395.0524597167969, 265.51824951171875]}, {"class": "borsch", "confidence": 0.8198817372322083, "bbox": [327.9037780761719, 156.81028747558594, 392.45660400390625, 262.8486328125]}, {"class": "borsch", "confidence": 0.4294443428516388, "bbox": [144.47442626953125, 141.99368286132812, 244.32598876953125, 246.96141052246094]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 47484
+[PYTHON STDERR] [Debug]: Read 47484 bytes of image data
+[11:47:04.707] Sent 47484 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:47:04.738] Received response: {"objects": [{"class": "borsch", "confidence": 0.9493365287780762, "bbox": [279.8251647949219, 140.43472290039062, 401.592529296875, 273.7397766113281]}, {"class": "borsch", "confidence": 0.4081287384033203, "bbox": [327.60455322265625, 157.135498046875, 391.5177001953125, 270.099365234375]}, {"class": "rassolnik", "confidence": 0.25790539383888245, "bbox": [140.09808349609375, 145.36227416992188, 240.64797973632812, 251.92086791992188]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 47259
+[PYTHON STDERR] [Debug]: Read 47259 bytes of image data
+[11:47:05.692] Sent 47259 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:47:05.772] Received response: {"objects": [{"class": "borsch", "confidence": 0.9690136909484863, "bbox": [288.6724853515625, 131.8125, 406.3124694824219, 271.615478515625]}, {"class": "circle_bun", "confidence": 0.4504321217536926, "bbox": [137.95187377929688, 292.9021911621094, 191.2059783935547, 359.15570068359375]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 47127
+[PYTHON STDERR] [Debug]: Read 47127 bytes of image data
+[11:47:06.685] Sent 47127 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:47:06.775] Received response: {"objects": [{"class": "borsch", "confidence": 0.9787570834159851, "bbox": [303.0965576171875, 131.83792114257812, 417.45416259765625, 267.61602783203125]}, {"class": "borsch", "confidence": 0.8279447555541992, "bbox": [350.05438232421875, 143.671630859375, 416.61346435546875, 263.56396484375]}, {"class": "borsch", "confidence": 0.7562897205352783, "bbox": [162.84649658203125, 139.53201293945312, 263.5288391113281, 244.91281127929688]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 47652
+[PYTHON STDERR] [Debug]: Read 47652 bytes of image data
+[11:47:07.686] Sent 47652 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:47:07.883] Received response: {"objects": [{"class": "borsch", "confidence": 0.9801545739173889, "bbox": [287.08380126953125, 134.90826416015625, 404.2240905761719, 270.72344970703125]}, {"class": "borsch", "confidence": 0.4962337911128998, "bbox": [149.0033416748047, 147.212158203125, 249.1839599609375, 250.574462890625]}, {"class": "circle_bun", "confidence": 0.3336808979511261, "bbox": [138.37376403808594, 296.59674072265625, 192.21231079101562, 362.421142578125]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 47658
+[PYTHON STDERR] [Debug]: Read 47658 bytes of image data
+[11:47:08.707] Sent 47658 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:47:08.764] Received response: {"objects": [{"class": "borsch", "confidence": 0.9277443885803223, "bbox": [288.43243408203125, 135.70736694335938, 407.3665466308594, 265.56072998046875]}, {"class": "borsch", "confidence": 0.7187995910644531, "bbox": [149.4994354248047, 143.93780517578125, 250.0725555419922, 247.4080810546875]}, {"class": "borsch", "confidence": 0.6136259436607361, "bbox": [336.8922119140625, 155.7813262939453, 401.6174011230469, 262.850830078125]}, {"class": "cucumber_salad_with_radish", "confidence": 0.33792465925216675, "bbox": [604.2494506835938, 211.65731811523438, 640.0, 267.14495849609375]}, {"class": "circle_bun", "confidence": 0.2814748287200928, "bbox": [140.98545837402344, 292.1612548828125, 193.88287353515625, 358.6360778808594]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 46107
+[PYTHON STDERR] [Debug]: Read 46107 bytes of image data
+[11:47:09.693] Sent 46107 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:47:09.871] Received response: {"objects": [{"class": "borsch", "confidence": 0.9642630219459534, "bbox": [305.99322509765625, 113.5348129272461, 424.30352783203125, 254.77891540527344]}, {"class": "borsch", "confidence": 0.3336828052997589, "bbox": [166.54931640625, 135.65597534179688, 267.28118896484375, 238.6962890625]}, {"class": "circle_bun", "confidence": 0.31774434447288513, "bbox": [157.3968963623047, 281.96429443359375, 212.78414916992188, 349.3966064453125]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 47583
+[PYTHON STDERR] [Debug]: Read 47583 bytes of image data
+[11:47:10.681] Sent 47583 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:47:10.769] Received response: {"objects": [{"class": "borsch", "confidence": 0.9836586117744446, "bbox": [294.45489501953125, 134.70516967773438, 410.8905944824219, 274.4237060546875]}, {"class": "borsch", "confidence": 0.645818293094635, "bbox": [154.89756774902344, 153.23497009277344, 254.94375610351562, 260.24945068359375]}, {"class": "circle_bun", "confidence": 0.27381402254104614, "bbox": [146.38262939453125, 303.1414489746094, 199.68032836914062, 370.07928466796875]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 47973
+[PYTHON STDERR] [Debug]: Read 47973 bytes of image data
+[11:47:11.688] Sent 47973 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:47:11.765] Received response: {"objects": [{"class": "borsch", "confidence": 0.9768744111061096, "bbox": [291.93524169921875, 135.4636993408203, 406.69476318359375, 273.537841796875]}, {"class": "circle_bun", "confidence": 0.4438929855823517, "bbox": [144.07122802734375, 301.01025390625, 197.0437469482422, 368.12078857421875]}, {"class": "borsch", "confidence": 0.3788728415966034, "bbox": [153.19461059570312, 153.4817352294922, 252.35760498046875, 257.18414306640625]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 46937
+[PYTHON STDERR] [Debug]: Read 46937 bytes of image data
+[11:47:12.682] Sent 46937 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:47:12.861] Received response: {"objects": [{"class": "borsch", "confidence": 0.9380502104759216, "bbox": [304.184326171875, 142.3692626953125, 420.02386474609375, 264.5712585449219]}, {"class": "borsch", "confidence": 0.5567521452903748, "bbox": [165.79151916503906, 143.8090057373047, 266.6150817871094, 248.7698211669922]}, {"class": "circle_bun", "confidence": 0.3451421558856964, "bbox": [156.7677001953125, 290.9872741699219, 210.8612518310547, 358.80645751953125]}, {"class": "red_compote", "confidence": 0.3095844089984894, "bbox": [326.6580505371094, 0.0, 412.888916015625, 72.05314636230469]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 41104
+[PYTHON STDERR] [Debug]: Read 41104 bytes of image data
+[11:47:13.686] Sent 41104 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:47:13.710] Received response: {"objects": [{"class": "borsch", "confidence": 0.5701144337654114, "bbox": [315.3494873046875, 126.33480834960938, 429.81170654296875, 234.0909881591797]}, {"class": "borsch", "confidence": 0.43626534938812256, "bbox": [172.7863006591797, 116.39964294433594, 275.62225341796875, 220.33966064453125]}], "real_weight": 0}
+[11:48:59.156] Starting Python process...
+[PYTHON STDOUT] READY
+[11:49:01.511] Python process ready
+[PYTHON STDERR] DEBUG: Python processor started. Waiting for binary data...
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33261
+[PYTHON STDERR] [Debug]: Read 33261 bytes of image data
+[11:49:02.540] Sent 33261 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:49:04.586] Received response: {"objects": [{"class": "red_compote", "confidence": 0.4434516429901123, "bbox": [247.5455322265625, 179.46365356445312, 368.556640625, 260.3807678222656]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33251
+[PYTHON STDERR] [Debug]: Read 33251 bytes of image data
+[11:49:05.515] Sent 33251 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:49:05.541] Received response: {"objects": [{"class": "red_compote", "confidence": 0.45380711555480957, "bbox": [248.0533447265625, 180.51202392578125, 373.6392822265625, 253.87796020507812]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33261
+[PYTHON STDERR] [Debug]: Read 33261 bytes of image data
+[11:49:06.510] Sent 33261 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:49:06.538] Received response: {"objects": [{"class": "red_compote", "confidence": 0.6248586177825928, "bbox": [249.27587890625, 179.4985809326172, 370.1261901855469, 254.58517456054688]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33026
+[PYTHON STDERR] [Debug]: Read 33026 bytes of image data
+[11:49:07.527] Sent 33026 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:49:07.543] Received response: {"objects": [{"class": "red_compote", "confidence": 0.3665638267993927, "bbox": [224.0415496826172, 179.17825317382812, 345.7698669433594, 260.21258544921875]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33235
+[PYTHON STDERR] [Debug]: Read 33235 bytes of image data
+[11:49:08.519] Sent 33235 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:49:08.534] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32994
+[PYTHON STDERR] [Debug]: Read 32994 bytes of image data
+[11:49:09.522] Sent 32994 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:49:09.593] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 39476
+[PYTHON STDERR] [Debug]: Read 39476 bytes of image data
+[11:49:10.528] Sent 39476 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:49:10.726] Received response: {"objects": [{"class": "red_compote", "confidence": 0.7398848533630371, "bbox": [235.21725463867188, 112.22306823730469, 326.41436767578125, 210.18577575683594]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 40761
+[PYTHON STDERR] [Debug]: Read 40761 bytes of image data
+[11:49:11.534] Sent 40761 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:49:11.603] Received response: {"objects": [{"class": "borsch", "confidence": 0.8246636986732483, "bbox": [320.9250793457031, 97.6115951538086, 433.6075134277344, 222.1433563232422]}, {"class": "borsch", "confidence": 0.3092077374458313, "bbox": [367.0506286621094, 105.15666198730469, 433.6268005371094, 218.2822723388672]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 44451
+[PYTHON STDERR] [Debug]: Read 44451 bytes of image data
+[11:49:12.520] Sent 44451 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:49:12.610] Received response: {"objects": [{"class": "borsch", "confidence": 0.9543258547782898, "bbox": [343.703369140625, 131.20257568359375, 460.401123046875, 258.18621826171875]}, {"class": "borsch", "confidence": 0.3733445405960083, "bbox": [205.4012451171875, 132.56851196289062, 304.8470153808594, 240.05747985839844]}, {"class": "borsch", "confidence": 0.3448663055896759, "bbox": [391.4915466308594, 134.39129638671875, 458.794921875, 253.234619140625]}, {"class": "circle_bun", "confidence": 0.31297215819358826, "bbox": [192.72373962402344, 282.7000427246094, 246.02566528320312, 349.777587890625]}], "real_weight": 0}
+[11:49:30.021] Starting Python process...
+[PYTHON STDOUT] READY
+[11:49:32.349] Python process ready
+[PYTHON STDERR] DEBUG: Python processor started. Waiting for binary data...
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 35441
+[PYTHON STDERR] [Debug]: Read 35441 bytes of image data
+[11:49:33.378] Sent 35441 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:49:35.510] Received response: {"objects": [{"class": "circle_bun", "confidence": 0.6961199641227722, "bbox": [518.6627197265625, 447.20709228515625, 614.4360961914062, 480.0]}, {"class": "red_compote", "confidence": 0.5545276999473572, "bbox": [356.551513671875, 207.8673095703125, 450.5771484375, 297.3022155761719]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 35346
+[PYTHON STDERR] [Debug]: Read 35346 bytes of image data
+[11:49:36.349] Sent 35346 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:49:36.364] Received response: {"objects": [{"class": "red_compote", "confidence": 0.6111485362052917, "bbox": [355.42388916015625, 208.089111328125, 447.8420104980469, 292.63507080078125]}, {"class": "circle_bun", "confidence": 0.4890628755092621, "bbox": [515.34619140625, 445.67822265625, 614.44921875, 480.0]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 41075
+[PYTHON STDERR] [Debug]: Read 41075 bytes of image data
+[11:49:37.349] Sent 41075 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:49:37.379] Received response: {"objects": [{"class": "borsch", "confidence": 0.9499415755271912, "bbox": [532.8970947265625, 309.6859130859375, 630.0718994140625, 418.40533447265625]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 44218
+[PYTHON STDERR] [Debug]: Read 44218 bytes of image data
+[11:49:38.355] Sent 44218 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:49:38.385] Received response: {"objects": [{"class": "borsch", "confidence": 0.7772393822669983, "bbox": [318.5576171875, 114.70838928222656, 474.906494140625, 249.6978759765625]}, {"class": "borsch", "confidence": 0.7270314693450928, "bbox": [368.62603759765625, 132.1653594970703, 436.9146728515625, 242.28182983398438]}, {"class": "borsch", "confidence": 0.7136236429214478, "bbox": [317.7408142089844, 125.54112243652344, 438.2598571777344, 245.52810668945312]}, {"class": "borsch", "confidence": 0.3759600520133972, "bbox": [180.51025390625, 133.9664306640625, 279.8427429199219, 239.9363250732422]}, {"class": "circle_bun", "confidence": 0.3386704623699188, "bbox": [170.49102783203125, 284.4061279296875, 223.8279266357422, 358.4194030761719]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 43887
+[PYTHON STDERR] [Debug]: Read 43887 bytes of image data
+[11:49:39.379] Sent 43887 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:49:39.394] Received response: {"objects": [{"class": "borsch", "confidence": 0.9114906787872314, "bbox": [328.04132080078125, 121.22945404052734, 449.23101806640625, 246.48532104492188]}, {"class": "circle_bun", "confidence": 0.5440352559089661, "bbox": [179.14254760742188, 289.249755859375, 233.385498046875, 359.85662841796875]}, {"class": "borsch", "confidence": 0.27389904856681824, "bbox": [187.08323669433594, 136.84417724609375, 288.5160217285156, 245.09359741210938]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 1000.0, image_size: 37300
+[PYTHON STDERR] [Debug]: Read 37300 bytes of image data
+[11:49:54.128] Sent 37300 bytes with weight 1000
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 1000.0
+[PYTHON STDERR] [DEBUG] �������� 1: conf=0.500, pred_weight=800.00, error=0.2000
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 1000.0
+[PYTHON STDERR] [DEBUG] �������� 2: conf=0.450, pred_weight=800.00, error=0.2000
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 1000.0
+[PYTHON STDERR] [DEBUG] �������� 3: conf=0.400, pred_weight=800.00, error=0.2000
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 1000.0
+[PYTHON STDERR] [DEBUG] �������� 4: conf=0.350, pred_weight=800.00, error=0.2000
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 1000.0
+[PYTHON STDERR] [DEBUG] �������� 5: conf=0.300, pred_weight=800.00, error=0.2000
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 1000.0
+[PYTHON STDERR] [DEBUG] �������� 6: conf=0.250, pred_weight=800.00, error=0.2000
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 1000.0
+[PYTHON STDERR] [DEBUG] �������� 7: conf=0.200, pred_weight=800.00, error=0.2000
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 1000.0
+[PYTHON STDERR] [DEBUG] �������� 8: conf=0.150, pred_weight=800.00, error=0.2000
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 1000.0
+[PYTHON STDERR] [DEBUG] �������� 9: conf=0.100, pred_weight=1200.00, error=0.2000
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 1000.0
+[PYTHON STDERR] [DEBUG] �������� 10: conf=0.150, pred_weight=800.00, error=0.2000
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 1000.0
+[PYTHON STDERR] [DEBUG] �������� 11: conf=0.105, pred_weight=1200.00, error=0.2000
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:49:54.538] Received response: {"objects": [{"class": "borsch", "confidence": 0.9569360017776489, "bbox": [345.0946044921875, 121.790771484375, 469.6724853515625, 257.9888916015625]}, {"class": "borsch", "confidence": 0.6377443075180054, "bbox": [200.6547088623047, 144.5538787841797, 304.73529052734375, 248.2957763671875]}, {"class": "borsch", "confidence": 0.5322645902633667, "bbox": [397.95330810546875, 139.18243408203125, 469.113525390625, 252.02752685546875]}, {"class": "circle_bun", "confidence": 0.5284445285797119, "bbox": [192.15817260742188, 294.2630615234375, 247.43466186523438, 367.1105651855469]}, {"class": "yellow_compote", "confidence": 0.14424623548984528, "bbox": [191.6407928466797, 293.36151123046875, 247.756591796875, 369.203125]}, {"class": "red_compote", "confidence": 0.12977103888988495, "bbox": [201.29901123046875, 146.3563690185547, 302.921875, 252.0059814453125]}], "real_weight": 1000.0, "success": false, "predicted_weight": 1200, "error": 0.2, "confidence": 0.145}
+[PYTHON STDERR] [Debug]: Received weight: 1000.0, image_size: 37300
+[PYTHON STDERR] [Debug]: Read 37300 bytes of image data
+[11:50:02.781] Sent 37300 bytes with weight 1000
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 1000.0
+[PYTHON STDERR] [DEBUG] �������� 1: conf=0.500, pred_weight=800.00, error=0.2000
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 1000.0
+[PYTHON STDERR] [DEBUG] �������� 2: conf=0.450, pred_weight=800.00, error=0.2000
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 1000.0
+[PYTHON STDERR] [DEBUG] �������� 3: conf=0.400, pred_weight=800.00, error=0.2000
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 1000.0
+[PYTHON STDERR] [DEBUG] �������� 4: conf=0.350, pred_weight=800.00, error=0.2000
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 1000.0
+[PYTHON STDERR] [DEBUG] �������� 5: conf=0.300, pred_weight=800.00, error=0.2000
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 1000.0
+[PYTHON STDERR] [DEBUG] �������� 6: conf=0.250, pred_weight=800.00, error=0.2000
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 1000.0
+[PYTHON STDERR] [DEBUG] �������� 7: conf=0.200, pred_weight=800.00, error=0.2000
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 1000.0
+[PYTHON STDERR] [DEBUG] �������� 8: conf=0.150, pred_weight=800.00, error=0.2000
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 1000.0
+[PYTHON STDERR] [DEBUG] �������� 9: conf=0.100, pred_weight=1200.00, error=0.2000
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 1000.0
+[PYTHON STDERR] [DEBUG] �������� 10: conf=0.150, pred_weight=800.00, error=0.2000
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 1000.0
+[PYTHON STDERR] [DEBUG] �������� 11: conf=0.105, pred_weight=1200.00, error=0.2000
+[PYTHON STDERR] DEBUG: Result sent successfully
+[11:50:03.135] Received response: {"objects": [{"class": "borsch", "confidence": 0.9569360017776489, "bbox": [345.0946044921875, 121.790771484375, 469.6724853515625, 257.9888916015625]}, {"class": "borsch", "confidence": 0.6377443075180054, "bbox": [200.6547088623047, 144.5538787841797, 304.73529052734375, 248.2957763671875]}, {"class": "borsch", "confidence": 0.5322645902633667, "bbox": [397.95330810546875, 139.18243408203125, 469.113525390625, 252.02752685546875]}, {"class": "circle_bun", "confidence": 0.5284445285797119, "bbox": [192.15817260742188, 294.2630615234375, 247.43466186523438, 367.1105651855469]}, {"class": "yellow_compote", "confidence": 0.14424623548984528, "bbox": [191.6407928466797, 293.36151123046875, 247.756591796875, 369.203125]}, {"class": "red_compote", "confidence": 0.12977103888988495, "bbox": [201.29901123046875, 146.3563690185547, 302.921875, 252.0059814453125]}], "real_weight": 1000.0, "success": false, "predicted_weight": 1200, "error": 0.2, "confidence": 0.145}
+[12:15:55.104] Starting Python process...
+[PYTHON STDOUT] READY
+[12:15:57.441] Python process ready
+[PYTHON STDERR] DEBUG: Python processor started. Waiting for binary data...
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 34963
+[PYTHON STDERR] [Debug]: Read 34963 bytes of image data
+[12:15:58.483] Sent 34963 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:16:00.645] Received response: {"objects": [{"class": "boiled_sausage", "confidence": 0.6096977591514587, "bbox": [196.4677734375, 390.1897888183594, 347.0777282714844, 479.72821044921875]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 34839
+[PYTHON STDERR] [Debug]: Read 34839 bytes of image data
+[12:16:01.452] Sent 34839 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:16:01.491] Received response: {"objects": [{"class": "boiled_sausage", "confidence": 0.3478541076183319, "bbox": [203.0543670654297, 387.2825622558594, 348.8472595214844, 479.35443115234375]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 37634
+[PYTHON STDERR] [Debug]: Read 37634 bytes of image data
+[12:16:02.462] Sent 37634 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:16:02.478] Received response: {"objects": [{"class": "circle_bun", "confidence": 0.2827228903770447, "bbox": [206.5126953125, 128.6656036376953, 347.616943359375, 244.569580078125]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 44343
+[PYTHON STDERR] [Debug]: Read 44343 bytes of image data
+[12:16:03.455] Sent 44343 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:16:03.472] Received response: {"objects": [{"class": "borsch", "confidence": 0.9644162058830261, "bbox": [395.24212646484375, 216.4654541015625, 522.3085327148438, 357.3605651855469]}, {"class": "borsch", "confidence": 0.837358832359314, "bbox": [257.2236328125, 221.27928161621094, 357.98114013671875, 328.070556640625]}, {"class": "yellow_compote", "confidence": 0.5559899806976318, "bbox": [237.927001953125, 371.0766296386719, 291.6023864746094, 445.2646179199219]}, {"class": "red_compote", "confidence": 0.3681354522705078, "bbox": [257.1812744140625, 225.54905700683594, 354.82177734375, 331.08575439453125]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 44469
+[PYTHON STDERR] [Debug]: Read 44469 bytes of image data
+[12:16:04.447] Sent 44469 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:16:04.473] Received response: {"objects": [{"class": "borsch", "confidence": 0.9462363123893738, "bbox": [416.721435546875, 234.5865478515625, 546.9359741210938, 380.67236328125]}, {"class": "borsch", "confidence": 0.7680026292800903, "bbox": [267.62652587890625, 242.1029052734375, 375.75958251953125, 356.5235595703125]}, {"class": "yellow_compote", "confidence": 0.313328355550766, "bbox": [255.63558959960938, 403.5259704589844, 314.64788818359375, 475.8982849121094]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 39130
+[PYTHON STDERR] [Debug]: Read 39130 bytes of image data
+[12:16:05.456] Sent 39130 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:16:05.546] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 35058
+[PYTHON STDERR] [Debug]: Read 35058 bytes of image data
+[12:16:06.446] Sent 35058 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:16:06.525] Received response: {"objects": [{"class": "circle_bun", "confidence": 0.8571733832359314, "bbox": [200.0401611328125, 294.9656982421875, 300.85552978515625, 396.3230895996094]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 41593
+[PYTHON STDERR] [Debug]: Read 41593 bytes of image data
+[12:16:07.469] Sent 41593 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:16:07.712] Received response: {"objects": [{"class": "borsch", "confidence": 0.9658858776092529, "bbox": [354.1151123046875, 165.90902709960938, 536.35302734375, 380.2688903808594]}, {"class": "borsch", "confidence": 0.49847379326820374, "bbox": [157.8643341064453, 198.3809051513672, 297.695556640625, 353.306640625]}, {"class": "red_compote", "confidence": 0.2559761106967926, "bbox": [6.7956953048706055, 23.74560546875, 116.5847396850586, 120.4753646850586]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 42432
+[PYTHON STDERR] [Debug]: Read 42432 bytes of image data
+[12:16:08.491] Sent 42432 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:16:08.520] Received response: {"objects": [{"class": "borsch", "confidence": 0.9763368368148804, "bbox": [389.3055114746094, 114.87530517578125, 574.36181640625, 315.917236328125]}, {"class": "circle_bun", "confidence": 0.9173435568809509, "bbox": [172.3197021484375, 354.4639892578125, 251.43917846679688, 454.2775573730469]}, {"class": "rassolnik", "confidence": 0.5353026986122131, "bbox": [185.4662322998047, 129.5738983154297, 333.3941345214844, 284.6268310546875]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 43301
+[PYTHON STDERR] [Debug]: Read 43301 bytes of image data
+[12:16:09.451] Sent 43301 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:16:09.467] Received response: {"objects": [{"class": "borsch", "confidence": 0.9424087405204773, "bbox": [438.9610290527344, 132.85838317871094, 619.0308837890625, 315.05926513671875]}, {"class": "circle_bun", "confidence": 0.9047616720199585, "bbox": [222.1359100341797, 374.3660583496094, 307.78826904296875, 473.47698974609375]}, {"class": "borsch", "confidence": 0.7345925569534302, "bbox": [223.8717498779297, 139.63206481933594, 382.5592041015625, 301.6129455566406]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 43498
+[PYTHON STDERR] [Debug]: Read 43498 bytes of image data
+[12:16:10.471] Sent 43498 bytes with weight 0
+[12:16:10.554] Received response: {"objects": [{"class": "borsch", "confidence": 0.9801062941551208, "bbox": [370.9090270996094, 101.03323364257812, 548.8414306640625, 301.33209228515625]}, {"class": "circle_bun", "confidence": 0.9255594611167908, "bbox": [146.14096069335938, 347.17254638671875, 231.14974975585938, 446.9324645996094]}, {"class": "borsch", "confidence": 0.3454037308692932, "bbox": [158.5102996826172, 117.93624114990234, 314.8201904296875, 278.3752136230469]}, {"class": "rassolnik", "confidence": 0.2766511142253876, "bbox": [158.2794952392578, 117.75149536132812, 313.8332214355469, 278.58087158203125]}], "real_weight": 0}
+[12:16:10.554] Received response: {"objects": [{"class": "borsch", "confidence": 0.9801062941551208, "bbox": [370.9090270996094, 101.03323364257812, 548.8414306640625, 301.33209228515625]}, {"class": "circle_bun", "confidence": 0.9255594611167908, "bbox": [146.14096069335938, 347.17254638671875, 231.14974975585938, 446.9324645996094]}, {"class": "borsch", "confidence": 0.3454037308692932, "bbox": [158.5102996826172, 117.93624114990234, 314.8201904296875, 278.3752136230469]}, {"class": "rassolnik", "confidence": 0.2766511142253876, "bbox": [158.2794952392578, 117.75149536132812, 313.8332214355469, 278.58087158203125]}], "real_weight": 0}
+[PYTHON STDERR] DEBUG: Result sent successfully
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 42261
+[PYTHON STDERR] [Debug]: Read 42261 bytes of image data
+[12:16:11.463] Sent 42261 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:16:11.554] Received response: {"objects": [{"class": "borsch", "confidence": 0.9376063346862793, "bbox": [379.859375, 106.54862976074219, 560.5294799804688, 320.0048828125]}, {"class": "circle_bun", "confidence": 0.7358328104019165, "bbox": [148.45803833007812, 379.1231384277344, 239.82635498046875, 476.96771240234375]}, {"class": "borsch", "confidence": 0.47496265172958374, "bbox": [155.5339813232422, 129.48187255859375, 320.842041015625, 274.00537109375]}, {"class": "yellow_compote", "confidence": 0.33657291531562805, "bbox": [147.67605590820312, 378.7348327636719, 240.67185974121094, 478.4388427734375]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 42988
+[PYTHON STDERR] [Debug]: Read 42988 bytes of image data
+[12:16:12.470] Sent 42988 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:16:12.665] Received response: {"objects": [{"class": "borsch", "confidence": 0.9302064180374146, "bbox": [375.43408203125, 117.26473236083984, 553.191162109375, 303.53314208984375]}, {"class": "circle_bun", "confidence": 0.8515823483467102, "bbox": [140.31768798828125, 356.08416748046875, 231.83128356933594, 465.0263671875]}, {"class": "borsch", "confidence": 0.4832659661769867, "bbox": [151.20733642578125, 109.42735290527344, 315.6889953613281, 272.6448059082031]}, {"class": "rassolnik", "confidence": 0.28633710741996765, "bbox": [150.73036193847656, 109.07000732421875, 314.6519775390625, 273.20477294921875]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 43730
+[PYTHON STDERR] [Debug]: Read 43730 bytes of image data
+[12:16:13.454] Sent 43730 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:16:13.491] Received response: {"objects": [{"class": "borsch", "confidence": 0.9545456171035767, "bbox": [376.35546875, 106.09025573730469, 549.9357299804688, 295.39349365234375]}, {"class": "circle_bun", "confidence": 0.8625429272651672, "bbox": [140.28457641601562, 347.1209411621094, 231.36648559570312, 455.4495544433594]}, {"class": "rassolnik", "confidence": 0.4830237627029419, "bbox": [154.34161376953125, 105.52616882324219, 316.8891906738281, 271.619873046875]}, {"class": "borsch", "confidence": 0.3073331415653229, "bbox": [154.3351287841797, 105.28850555419922, 317.9542236328125, 271.5508728027344]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 43534
+[PYTHON STDERR] [Debug]: Read 43534 bytes of image data
+[12:16:14.444] Sent 43534 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:16:14.475] Received response: {"objects": [{"class": "borsch", "confidence": 0.9354290962219238, "bbox": [403.82537841796875, 84.75836181640625, 576.41162109375, 297.7445068359375]}, {"class": "circle_bun", "confidence": 0.872797966003418, "bbox": [170.42935180664062, 354.94598388671875, 260.3601989746094, 458.85986328125]}, {"class": "borsch", "confidence": 0.5949310064315796, "bbox": [180.1085205078125, 118.5909423828125, 344.1871032714844, 274.1842956542969]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 43820
+[PYTHON STDERR] [Debug]: Read 43820 bytes of image data
+[12:16:15.448] Sent 43820 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:16:15.524] Received response: {"objects": [{"class": "circle_bun", "confidence": 0.9273703098297119, "bbox": [168.2305908203125, 364.932861328125, 258.960205078125, 469.6260681152344]}, {"class": "borsch", "confidence": 0.9231704473495483, "bbox": [395.7832946777344, 104.22765350341797, 571.5695190429688, 308.18292236328125]}, {"class": "borsch", "confidence": 0.43152403831481934, "bbox": [178.2592010498047, 120.70369720458984, 340.805419921875, 274.3509216308594]}, {"class": "rassolnik", "confidence": 0.3768633008003235, "bbox": [177.50485229492188, 120.62701416015625, 340.01019287109375, 275.2499084472656]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 43785
+[PYTHON STDERR] [Debug]: Read 43785 bytes of image data
+[12:16:16.456] Sent 43785 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:16:16.644] Received response: {"objects": [{"class": "borsch", "confidence": 0.9733826518058777, "bbox": [394.1990966796875, 69.0575180053711, 567.651611328125, 285.92156982421875]}, {"class": "circle_bun", "confidence": 0.9211746454238892, "bbox": [168.8475341796875, 349.5352478027344, 258.6532897949219, 452.729736328125]}, {"class": "borsch", "confidence": 0.6897009015083313, "bbox": [177.15341186523438, 109.06270599365234, 337.50946044921875, 273.42547607421875]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 41452
+[PYTHON STDERR] [Debug]: Read 41452 bytes of image data
+[12:16:17.459] Sent 41452 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:16:17.476] Received response: {"objects": [{"class": "borsch", "confidence": 0.9429761171340942, "bbox": [431.7797546386719, 116.06459045410156, 601.0581665039062, 284.2563171386719]}, {"class": "circle_bun", "confidence": 0.8229045271873474, "bbox": [203.49417114257812, 344.658203125, 293.0631408691406, 449.71502685546875]}, {"class": "borsch", "confidence": 0.639563262462616, "bbox": [212.17721557617188, 105.46014404296875, 374.0455322265625, 264.2911376953125]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 500.0, image_size: 34320
+[PYTHON STDERR] [Debug]: Read 34320 bytes of image data
+[12:16:35.798] Sent 34320 bytes with weight 500
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 500.0
+[PYTHON STDERR] [DEBUG] �������� 1: conf=0.500, pred_weight=550.00, error=0.1000
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:16:35.963] Received response: {"objects": [{"class": "borsch", "confidence": 0.9604701399803162, "bbox": [430.58538818359375, 103.276611328125, 600.5999755859375, 299.7318115234375]}, {"class": "borsch", "confidence": 0.8795243501663208, "bbox": [207.5397186279297, 118.14693450927734, 371.28076171875, 278.48004150390625]}, {"class": "circle_bun", "confidence": 0.6308557391166687, "bbox": [201.95989990234375, 359.6119079589844, 291.87445068359375, 467.01214599609375]}], "real_weight": 500.0, "success": true, "predicted_weight": 550, "error": 0.1, "confidence": 0.5}
+[PYTHON STDERR] [Debug]: Received weight: 500.0, image_size: 34320
+[PYTHON STDERR] [Debug]: Read 34320 bytes of image data
+[12:16:54.540] Sent 34320 bytes with weight 500
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 500.0
+[PYTHON STDERR] [DEBUG] �������� 1: conf=0.500, pred_weight=550.00, error=0.1000
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:16:54.723] Received response: {"objects": [{"class": "borsch", "confidence": 0.9604701399803162, "bbox": [430.58538818359375, 103.276611328125, 600.5999755859375, 299.7318115234375]}, {"class": "borsch", "confidence": 0.8795243501663208, "bbox": [207.5397186279297, 118.14693450927734, 371.28076171875, 278.48004150390625]}, {"class": "circle_bun", "confidence": 0.6308557391166687, "bbox": [201.95989990234375, 359.6119079589844, 291.87445068359375, 467.01214599609375]}], "real_weight": 500.0, "success": true, "predicted_weight": 550, "error": 0.1, "confidence": 0.5}
+[PYTHON STDERR] [Debug]: Received weight: 500.0, image_size: 34320
+[PYTHON STDERR] [Debug]: Read 34320 bytes of image data
+[12:17:20.823] Sent 34320 bytes with weight 500
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 500.0
+[PYTHON STDERR] [DEBUG] �������� 1: conf=0.500, pred_weight=550.00, error=0.1000
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:17:21.008] Received response: {"objects": [{"class": "borsch", "confidence": 0.9604701399803162, "bbox": [430.58538818359375, 103.276611328125, 600.5999755859375, 299.7318115234375]}, {"class": "borsch", "confidence": 0.8795243501663208, "bbox": [207.5397186279297, 118.14693450927734, 371.28076171875, 278.48004150390625]}, {"class": "circle_bun", "confidence": 0.6308557391166687, "bbox": [201.95989990234375, 359.6119079589844, 291.87445068359375, 467.01214599609375]}], "real_weight": 500.0, "success": true, "predicted_weight": 550, "error": 0.1, "confidence": 0.5}
+[12:17:43.711] Starting Python process...
+[PYTHON STDOUT] READY
+[12:17:46.043] Python process ready
+[PYTHON STDERR] DEBUG: Python processor started. Waiting for binary data...
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32768
+[PYTHON STDERR] [Debug]: Read 32768 bytes of image data
+[12:17:47.046] Sent 32768 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:17:49.189] Received response: {"objects": [{"class": "circle_bun", "confidence": 0.4118880033493042, "bbox": [186.28683471679688, 129.06362915039062, 348.8697509765625, 235.52890014648438]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32677
+[PYTHON STDERR] [Debug]: Read 32677 bytes of image data
+[12:17:50.080] Sent 32677 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:17:50.107] Received response: {"objects": [{"class": "circle_bun", "confidence": 0.5256624817848206, "bbox": [186.3481903076172, 128.1579132080078, 349.24066162109375, 235.67770385742188]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32674
+[PYTHON STDERR] [Debug]: Read 32674 bytes of image data
+[12:17:51.068] Sent 32674 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:17:51.084] Received response: {"objects": [{"class": "circle_bun", "confidence": 0.38434597849845886, "bbox": [187.7602996826172, 128.8548583984375, 350.8201904296875, 234.7144012451172]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33985
+[PYTHON STDERR] [Debug]: Read 33985 bytes of image data
+[12:17:52.056] Sent 33985 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:17:52.072] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 37222
+[PYTHON STDERR] [Debug]: Read 37222 bytes of image data
+[12:17:53.062] Sent 37222 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:17:53.088] Received response: {"objects": [{"class": "red_compote", "confidence": 0.9123237729072571, "bbox": [358.4547119140625, 114.9041976928711, 450.1756591796875, 204.99557495117188]}, {"class": "red_compote", "confidence": 0.31929320096969604, "bbox": [530.9375, 119.84501647949219, 599.0960693359375, 229.58114624023438]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 43163
+[PYTHON STDERR] [Debug]: Read 43163 bytes of image data
+[12:17:54.059] Sent 43163 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:17:54.256] Received response: {"objects": [{"class": "borsch", "confidence": 0.9689786434173584, "bbox": [272.6405944824219, 58.756614685058594, 414.69586181640625, 213.2490234375]}, {"class": "circle_bun", "confidence": 0.9324671626091003, "bbox": [84.8280258178711, 231.9270477294922, 146.82115173339844, 313.7105712890625]}, {"class": "borsch", "confidence": 0.8648362159729004, "bbox": [328.23406982421875, 71.58056640625, 409.5125427246094, 208.76657104492188]}, {"class": "borsch", "confidence": 0.7971810102462769, "bbox": [108.22105407714844, 58.01157760620117, 227.20401000976562, 183.302001953125]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 44141
+[PYTHON STDERR] [Debug]: Read 44141 bytes of image data
+[12:17:55.061] Sent 44141 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:17:55.096] Received response: {"objects": [{"class": "borsch", "confidence": 0.9720321297645569, "bbox": [379.082275390625, 178.9049530029297, 528.738525390625, 348.1808776855469]}, {"class": "borsch", "confidence": 0.7446057796478271, "bbox": [201.85369873046875, 183.96969604492188, 329.9061279296875, 311.37896728515625]}, {"class": "circle_bun", "confidence": 0.6005526185035706, "bbox": [184.21347045898438, 366.6400146484375, 251.2469940185547, 451.9373779296875]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 44761
+[PYTHON STDERR] [Debug]: Read 44761 bytes of image data
+[12:17:56.064] Sent 44761 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:17:56.151] Received response: {"objects": [{"class": "borsch", "confidence": 0.9355061650276184, "bbox": [311.89093017578125, 166.441650390625, 461.25555419921875, 335.4744567871094]}, {"class": "borsch", "confidence": 0.7894785404205322, "bbox": [365.74609375, 172.57623291015625, 460.16015625, 331.7987060546875]}, {"class": "circle_bun", "confidence": 0.7657974362373352, "bbox": [115.8922348022461, 365.31982421875, 184.318603515625, 452.4060974121094]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 44055
+[PYTHON STDERR] [Debug]: Read 44055 bytes of image data
+[12:17:57.074] Sent 44055 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:17:57.256] Received response: {"objects": [{"class": "borsch", "confidence": 0.8627110719680786, "bbox": [298.69281005859375, 163.18441772460938, 450.8951110839844, 323.22119140625]}, {"class": "circle_bun", "confidence": 0.8379716873168945, "bbox": [105.22111511230469, 359.27667236328125, 174.06201171875, 446.9184265136719]}, {"class": "borsch", "confidence": 0.8154816031455994, "bbox": [362.66162109375, 172.6885986328125, 448.4954528808594, 321.93701171875]}, {"class": "borsch", "confidence": 0.3564754128456116, "bbox": [118.47756958007812, 166.26724243164062, 248.4116668701172, 303.7408752441406]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 44656
+[PYTHON STDERR] [Debug]: Read 44656 bytes of image data
+[12:17:58.075] Sent 44656 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:17:58.092] Received response: {"objects": [{"class": "borsch", "confidence": 0.9304850101470947, "bbox": [289.0929260253906, 155.7454071044922, 439.9886169433594, 313.2040710449219]}, {"class": "borsch", "confidence": 0.7914369702339172, "bbox": [353.11859130859375, 159.3485565185547, 438.204345703125, 309.81658935546875]}, {"class": "circle_bun", "confidence": 0.34804484248161316, "bbox": [93.69984436035156, 345.885986328125, 163.46351623535156, 432.32952880859375]}, {"class": "rassolnik", "confidence": 0.3403615951538086, "bbox": [108.47664642333984, 150.46627807617188, 237.95748901367188, 289.2674255371094]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 44232
+[PYTHON STDERR] [Debug]: Read 44232 bytes of image data
+[12:17:59.063] Sent 44232 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:17:59.153] Received response: {"objects": [{"class": "borsch", "confidence": 0.9394576549530029, "bbox": [348.1901550292969, 159.8785858154297, 433.3134460449219, 308.30010986328125]}, {"class": "borsch", "confidence": 0.8860536813735962, "bbox": [285.61749267578125, 145.4866485595703, 433.18475341796875, 311.1766052246094]}, {"class": "circle_bun", "confidence": 0.5004191398620605, "bbox": [92.47005462646484, 345.4214782714844, 159.8095703125, 430.2764587402344]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 44459
+[PYTHON STDERR] [Debug]: Read 44459 bytes of image data
+[12:18:00.069] Sent 44459 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:18:00.281] Received response: {"objects": [{"class": "borsch", "confidence": 0.9481704235076904, "bbox": [292.3982238769531, 154.08572387695312, 442.38812255859375, 318.09698486328125]}, {"class": "circle_bun", "confidence": 0.6589316725730896, "bbox": [98.80902099609375, 345.92864990234375, 167.48155212402344, 433.599853515625]}, {"class": "borsch", "confidence": 0.4039948880672455, "bbox": [348.5914306640625, 156.6375732421875, 442.51153564453125, 311.10528564453125]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 44579
+[PYTHON STDERR] [Debug]: Read 44579 bytes of image data
+[12:18:01.074] Sent 44579 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:18:01.090] Received response: {"objects": [{"class": "borsch", "confidence": 0.9653828144073486, "bbox": [286.5672607421875, 146.52749633789062, 439.80889892578125, 313.5075988769531]}, {"class": "circle_bun", "confidence": 0.789986252784729, "bbox": [92.81568908691406, 346.1526794433594, 162.0179443359375, 435.1270446777344]}, {"class": "borsch", "confidence": 0.5841199159622192, "bbox": [353.66864013671875, 156.42327880859375, 438.46337890625, 309.7046813964844]}, {"class": "rassolnik", "confidence": 0.3424419164657593, "bbox": [106.586669921875, 149.3697967529297, 236.52426147460938, 289.90484619140625]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 44206
+[PYTHON STDERR] [Debug]: Read 44206 bytes of image data
+[12:18:02.080] Sent 44206 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:18:02.151] Received response: {"objects": [{"class": "borsch", "confidence": 0.9490740299224854, "bbox": [345.54217529296875, 142.4034423828125, 431.14306640625, 296.2250671386719]}, {"class": "circle_bun", "confidence": 0.9193474650382996, "bbox": [86.89524841308594, 333.29364013671875, 153.892333984375, 419.92230224609375]}, {"class": "borsch", "confidence": 0.7750202417373657, "bbox": [281.25799560546875, 135.91018676757812, 423.96923828125, 304.2216491699219]}, {"class": "borsch", "confidence": 0.5528075695037842, "bbox": [281.2891540527344, 136.8124237060547, 362.559814453125, 305.3428649902344]}, {"class": "borsch", "confidence": 0.36515626311302185, "bbox": [101.3823471069336, 139.2966766357422, 230.40354919433594, 274.50811767578125]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 43926
+[PYTHON STDERR] [Debug]: Read 43926 bytes of image data
+[12:18:03.067] Sent 43926 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:18:03.236] Received response: {"objects": [{"class": "borsch", "confidence": 0.92011559009552, "bbox": [277.43963623046875, 150.9697265625, 429.9810485839844, 312.64178466796875]}, {"class": "borsch", "confidence": 0.826480507850647, "bbox": [342.40478515625, 157.9580078125, 428.92236328125, 307.11968994140625]}, {"class": "circle_bun", "confidence": 0.8262081742286682, "bbox": [81.63877868652344, 345.2928466796875, 151.1011962890625, 432.09478759765625]}, {"class": "rassolnik", "confidence": 0.35446983575820923, "bbox": [95.44384765625, 147.93148803710938, 227.83309936523438, 287.82025146484375]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 44318
+[PYTHON STDERR] [Debug]: Read 44318 bytes of image data
+[12:18:04.074] Sent 44318 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:18:04.113] Received response: {"objects": [{"class": "circle_bun", "confidence": 0.9156587719917297, "bbox": [91.8357162475586, 353.1250915527344, 162.18919372558594, 442.91131591796875]}, {"class": "borsch", "confidence": 0.8281340599060059, "bbox": [289.5810852050781, 151.36044311523438, 447.1795349121094, 324.4163513183594]}, {"class": "borsch", "confidence": 0.6349837779998779, "bbox": [358.185302734375, 167.64779663085938, 444.0557556152344, 318.2872009277344]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 44185
+[PYTHON STDERR] [Debug]: Read 44185 bytes of image data
+[12:18:05.073] Sent 44185 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:18:05.151] Received response: {"objects": [{"class": "borsch", "confidence": 0.9149201512336731, "bbox": [353.507080078125, 168.982421875, 441.2325134277344, 319.60003662109375]}, {"class": "circle_bun", "confidence": 0.8276737928390503, "bbox": [85.2761459350586, 354.81640625, 157.0968475341797, 444.4695739746094]}, {"class": "borsch", "confidence": 0.43936389684677124, "bbox": [284.7149353027344, 148.0826873779297, 472.29339599609375, 325.69207763671875]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 43988
+[PYTHON STDERR] [Debug]: Read 43988 bytes of image data
+[12:18:06.078] Sent 43988 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:18:06.258] Received response: {"objects": [{"class": "borsch", "confidence": 0.92112135887146, "bbox": [279.860107421875, 155.3265838623047, 432.9039001464844, 320.043701171875]}, {"class": "borsch", "confidence": 0.8020232319831848, "bbox": [344.51953125, 171.2034149169922, 432.67205810546875, 314.8399658203125]}, {"class": "circle_bun", "confidence": 0.5940222144126892, "bbox": [80.7816162109375, 350.70806884765625, 151.6699676513672, 440.89776611328125]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32947
+[PYTHON STDERR] [Debug]: Read 32947 bytes of image data
+[12:18:07.083] Sent 32947 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:18:07.100] Received response: {"objects": [{"class": "circle_bun", "confidence": 0.4506499767303467, "bbox": [137.92283630371094, 146.71499633789062, 282.32025146484375, 253.83065795898438]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33544
+[PYTHON STDERR] [Debug]: Read 33544 bytes of image data
+[12:18:08.054] Sent 33544 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:18:08.132] Received response: {"objects": [{"class": "red_compote", "confidence": 0.581987202167511, "bbox": [283.0904541015625, 130.3380584716797, 400.8243408203125, 241.4580535888672]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33206
+[PYTHON STDERR] [Debug]: Read 33206 bytes of image data
+[12:18:09.074] Sent 33206 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:18:09.256] Received response: {"objects": [{"class": "red_compote", "confidence": 0.7794430255889893, "bbox": [283.28759765625, 133.781982421875, 397.50738525390625, 245.3434295654297]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33307
+[PYTHON STDERR] [Debug]: Read 33307 bytes of image data
+[12:18:10.080] Sent 33307 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:18:10.095] Received response: {"objects": [{"class": "red_compote", "confidence": 0.3899005651473999, "bbox": [277.2322998046875, 131.49623107910156, 394.66143798828125, 246.6119384765625]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 37876
+[PYTHON STDERR] [Debug]: Read 37876 bytes of image data
+[12:18:11.056] Sent 37876 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:18:11.145] Received response: {"objects": [{"class": "red_compote", "confidence": 0.5819222331047058, "bbox": [163.617919921875, 122.34263610839844, 240.06552124023438, 202.70477294921875]}, {"class": "red_compote", "confidence": 0.3655121624469757, "bbox": [310.30047607421875, 113.8686752319336, 368.5234375, 209.6543426513672]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 42359
+[PYTHON STDERR] [Debug]: Read 42359 bytes of image data
+[12:18:12.065] Sent 42359 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:18:12.251] Received response: {"objects": [{"class": "borsch", "confidence": 0.8094209432601929, "bbox": [324.72314453125, 166.43075561523438, 471.46484375, 315.1600036621094]}, {"class": "circle_bun", "confidence": 0.5623264908790588, "bbox": [140.07615661621094, 322.3360595703125, 197.58726501464844, 405.1251220703125]}, {"class": "borsch", "confidence": 0.48841002583503723, "bbox": [161.36587524414062, 144.06112670898438, 278.7650146484375, 273.20941162109375]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 43877
+[PYTHON STDERR] [Debug]: Read 43877 bytes of image data
+[12:18:13.054] Sent 43877 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:18:13.080] Received response: {"objects": [{"class": "borsch", "confidence": 0.8499273061752319, "bbox": [324.883544921875, 161.53480529785156, 465.14031982421875, 317.3634948730469]}, {"class": "borsch", "confidence": 0.32329943776130676, "bbox": [174.07382202148438, 173.6477508544922, 282.21136474609375, 290.62481689453125]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 46701
+[PYTHON STDERR] [Debug]: Read 46701 bytes of image data
+[12:18:14.058] Sent 46701 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:18:14.138] Received response: {"objects": [{"class": "borsch", "confidence": 0.8817238807678223, "bbox": [342.3868408203125, 148.36106872558594, 471.5762939453125, 290.69219970703125]}, {"class": "borsch", "confidence": 0.6785922646522522, "bbox": [193.21311950683594, 152.09906005859375, 299.92205810546875, 268.126220703125]}, {"class": "circle_bun", "confidence": 0.5974780917167664, "bbox": [180.3477020263672, 313.9049987792969, 237.2424774169922, 387.2094421386719]}, {"class": "borsch", "confidence": 0.33444252610206604, "bbox": [391.1142578125, 154.72323608398438, 471.6298828125, 287.128662109375]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 46004
+[PYTHON STDERR] [Debug]: Read 46004 bytes of image data
+[12:18:15.063] Sent 46004 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:18:15.276] Received response: {"objects": [{"class": "borsch", "confidence": 0.9502216577529907, "bbox": [345.5835876464844, 123.45402526855469, 480.0087890625, 280.2929382324219]}, {"class": "borsch", "confidence": 0.5515912175178528, "bbox": [193.6671600341797, 143.00186157226562, 303.4168701171875, 256.888427734375]}, {"class": "circle_bun", "confidence": 0.5367504358291626, "bbox": [180.53643798828125, 305.78961181640625, 237.62547302246094, 380.08331298828125]}, {"class": "borsch", "confidence": 0.3754754364490509, "bbox": [402.0390319824219, 155.23587036132812, 476.93731689453125, 276.4937744140625]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 700.0, image_size: 38029
+[PYTHON STDERR] [Debug]: Read 38029 bytes of image data
+[12:18:17.279] Sent 38029 bytes with weight 700
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 700.0
+[PYTHON STDERR] [DEBUG] �������� 1: conf=0.500, pred_weight=550.00, error=0.2143
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 700.0
+[PYTHON STDERR] [DEBUG] �������� 2: conf=0.450, pred_weight=550.00, error=0.2143
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 700.0
+[PYTHON STDERR] [DEBUG] �������� 3: conf=0.400, pred_weight=550.00, error=0.2143
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 700.0
+[PYTHON STDERR] [DEBUG] �������� 4: conf=0.350, pred_weight=550.00, error=0.2143
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 700.0
+[PYTHON STDERR] [DEBUG] �������� 5: conf=0.300, pred_weight=800.00, error=0.1429
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 700.0
+[PYTHON STDERR] [DEBUG] �������� 6: conf=0.350, pred_weight=550.00, error=0.2143
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 700.0
+[PYTHON STDERR] [DEBUG] �������� 7: conf=0.305, pred_weight=800.00, error=0.1429
+[12:18:17.665] Received response: {"objects": [{"class": "borsch", "confidence": 0.9518786668777466, "bbox": [370.1072692871094, 141.7586669921875, 443.60028076171875, 258.5941162109375]}, {"class": "circle_bun", "confidence": 0.7835562825202942, "bbox": [150.75936889648438, 293.201171875, 208.3235321044922, 369.4368896484375]}, {"class": "borsch", "confidence": 0.7110687494277954, "bbox": [315.5469970703125, 107.65489959716797, 454.6297607421875, 262.82183837890625]}, {"class": "borsch", "confidence": 0.32035598158836365, "bbox": [162.2451934814453, 128.47732543945312, 272.1936950683594, 244.8957977294922]}], "real_weight": 700.0, "success": false, "predicted_weight": 800, "error": 0.1429, "confidence": 0.345}
+[12:18:17.665] Received response: {"objects": [{"class": "borsch", "confidence": 0.9518786668777466, "bbox": [370.1072692871094, 141.7586669921875, 443.60028076171875, 258.5941162109375]}, {"class": "circle_bun", "confidence": 0.7835562825202942, "bbox": [150.75936889648438, 293.201171875, 208.3235321044922, 369.4368896484375]}, {"class": "borsch", "confidence": 0.7110687494277954, "bbox": [315.5469970703125, 107.65489959716797, 454.6297607421875, 262.82183837890625]}, {"class": "borsch", "confidence": 0.32035598158836365, "bbox": [162.2451934814453, 128.47732543945312, 272.1936950683594, 244.8957977294922]}], "real_weight": 700.0, "success": false, "predicted_weight": 800, "error": 0.1429, "confidence": 0.345}
+[PYTHON STDERR] DEBUG: Result sent successfully
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 47448
+[PYTHON STDERR] [Debug]: Read 47448 bytes of image data
+[12:18:28.502] Sent 47448 bytes with weight 0
+[12:18:28.727] Received response: {"objects": [{"class": "borsch", "confidence": 0.9771109819412231, "bbox": [357.77130126953125, 123.0712890625, 489.5198974609375, 261.62249755859375]}, {"class": "borsch", "confidence": 0.8661119937896729, "bbox": [414.1356201171875, 129.68978881835938, 489.4296569824219, 256.70855712890625]}, {"class": "borsch", "confidence": 0.8164938688278198, "bbox": [203.66949462890625, 124.2608871459961, 315.60577392578125, 238.98208618164062]}, {"class": "circle_bun", "confidence": 0.7334477305412292, "bbox": [189.8726806640625, 289.3472595214844, 249.4443359375, 363.4122009277344]}], "real_weight": 0}
+[12:18:28.727] Received response: {"objects": [{"class": "borsch", "confidence": 0.9771109819412231, "bbox": [357.77130126953125, 123.0712890625, 489.5198974609375, 261.62249755859375]}, {"class": "borsch", "confidence": 0.8661119937896729, "bbox": [414.1356201171875, 129.68978881835938, 489.4296569824219, 256.70855712890625]}, {"class": "borsch", "confidence": 0.8164938688278198, "bbox": [203.66949462890625, 124.2608871459961, 315.60577392578125, 238.98208618164062]}, {"class": "circle_bun", "confidence": 0.7334477305412292, "bbox": [189.8726806640625, 289.3472595214844, 249.4443359375, 363.4122009277344]}], "real_weight": 0}
+[PYTHON STDERR] DEBUG: Result sent successfully
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 45978
+[PYTHON STDERR] [Debug]: Read 45978 bytes of image data
+[12:18:29.497] Sent 45978 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:18:29.664] Received response: {"objects": [{"class": "borsch", "confidence": 0.9532372355461121, "bbox": [335.97515869140625, 129.35365295410156, 464.87408447265625, 264.0212097167969]}, {"class": "borsch", "confidence": 0.8701443076133728, "bbox": [392.6214294433594, 134.49838256835938, 464.824462890625, 261.2281494140625]}, {"class": "circle_bun", "confidence": 0.6747583150863647, "bbox": [172.1988525390625, 293.6004333496094, 229.10531616210938, 369.3260498046875]}, {"class": "borsch", "confidence": 0.3725653886795044, "bbox": [182.5115203857422, 130.62403869628906, 292.6578369140625, 245.64584350585938]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 34011
+[PYTHON STDERR] [Debug]: Read 34011 bytes of image data
+[12:18:30.501] Sent 34011 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:18:30.590] Received response: {"objects": [{"class": "red_compote", "confidence": 0.4054156243801117, "bbox": [278.8961181640625, 158.5030517578125, 399.2442626953125, 266.2592468261719]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33804
+[PYTHON STDERR] [Debug]: Read 33804 bytes of image data
+[12:18:31.496] Sent 33804 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:18:31.678] Received response: {"objects": [{"class": "red_compote", "confidence": 0.42906373739242554, "bbox": [279.47509765625, 156.04031372070312, 398.23394775390625, 261.6182861328125]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 34000
+[PYTHON STDERR] [Debug]: Read 34000 bytes of image data
+[12:18:32.506] Sent 34000 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:18:32.570] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 34005
+[PYTHON STDERR] [Debug]: Read 34005 bytes of image data
+[12:18:33.512] Sent 34005 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:18:33.590] Received response: {"objects": [], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 33945
+[PYTHON STDERR] [Debug]: Read 33945 bytes of image data
+[12:18:34.534] Sent 33945 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:18:34.726] Received response: {"objects": [{"class": "red_compote", "confidence": 0.4679751396179199, "bbox": [279.60235595703125, 156.59197998046875, 399.7419128417969, 265.5997009277344]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 0.0, image_size: 32706
+[PYTHON STDERR] [Debug]: Read 32706 bytes of image data
+[12:18:35.517] Sent 32706 bytes with weight 0
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:18:35.605] Received response: {"objects": [{"class": "red_compote", "confidence": 0.5330755710601807, "bbox": [265.9316101074219, 142.0697021484375, 388.1542663574219, 250.2550048828125]}], "real_weight": 0}
+[PYTHON STDERR] [Debug]: Received weight: 100.0, image_size: 26176
+[PYTHON STDERR] [Debug]: Read 26176 bytes of image data
+[12:18:41.755] Sent 26176 bytes with weight 100
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 100.0
+[PYTHON STDERR] [DEBUG] �������� 1: conf=0.500, pred_weight=0.00, error=1.0000
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 100.0
+[PYTHON STDERR] [DEBUG] �������� 2: conf=0.450, pred_weight=0.00, error=1.0000
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 100.0
+[PYTHON STDERR] [DEBUG] �������� 3: conf=0.400, pred_weight=0.00, error=1.0000
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 100.0
+[PYTHON STDERR] [DEBUG] �������� 4: conf=0.350, pred_weight=0.00, error=1.0000
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 100.0
+[PYTHON STDERR] [DEBUG] �������� 5: conf=0.300, pred_weight=0.00, error=1.0000
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 100.0
+[PYTHON STDERR] [DEBUG] �������� 6: conf=0.250, pred_weight=0.00, error=1.0000
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 100.0
+[PYTHON STDERR] [DEBUG] �������� 7: conf=0.200, pred_weight=0.00, error=1.0000
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 100.0
+[PYTHON STDERR] [DEBUG] �������� 8: conf=0.150, pred_weight=250.00, error=1.5000
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 100.0
+[PYTHON STDERR] [DEBUG] �������� 9: conf=0.200, pred_weight=0.00, error=1.0000
+[PYTHON STDERR] DEBUG: Processing image shape: (480, 640, 3)
+[PYTHON STDERR] DEBUG: Real weight: 100.0
+[PYTHON STDERR] [DEBUG] �������� 10: conf=0.155, pred_weight=250.00, error=1.5000
+[PYTHON STDERR] DEBUG: Result sent successfully
+[12:18:42.153] Received response: {"objects": [{"class": "circle_bun", "confidence": 0.18443770706653595, "bbox": [382.5657653808594, 366.43017578125, 518.654296875, 476.67333984375]}, {"class": "red_compote", "confidence": 0.1636825054883957, "bbox": [260.1187438964844, 145.71890258789062, 391.24517822265625, 266.68499755859375]}], "real_weight": 100.0, "success": false, "predicted_weight": 250, "error": 1.5, "confidence": 0.195}

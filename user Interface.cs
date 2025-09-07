@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
+using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -36,11 +37,11 @@ namespace CVI
         private CancellationTokenSource _captureCts;
         private Task _captureTask;
         private bool _isVideoPaused = false;
-        private Bitmap _pausedFrame = null;
         private readonly object _pauseLock = new object();
         ConfigData configData;
         private readonly float zeroWeight = 0.0f;
         private bool _isInitializing = false;
+        private PythonResult _lastPythonResult; // Для хранения последнего результатаt
         public MainForm()
         {
             configData = ConfigData.Instance;
@@ -481,6 +482,7 @@ namespace CVI
                     // Возобновляем видео
                     ResumeVideo();
                     btn_createCheck.Text = "Создать чек";
+                    btn_refineDetection.Visible = false;
                 }
                 else
                 {
@@ -497,14 +499,164 @@ namespace CVI
                     PauseVideo();
                     LogDetectionResults();
                     btn_createCheck.Text = "Продолжить видео";
+                    
                 }
             }
+        }
+        private async void btn_refineDetection_Click(object sender, EventArgs e)
+        {
+            if (!_isVideoPaused || _currentDisplayBitmap == null)
+            {
+                ShowTemporaryMessage("Сначала приостановите видео и создайте чек");
+                return;
+            }
+
+            int weight = (int)nud_weight.Value;
+            if (weight <= 0)
+            {
+                ShowTemporaryMessage("Введите вес больше 0");
+                return;
+            }
+
+            await RefinePredictionWithWeight(weight);
+        }
+        private async Task RefinePredictionWithWeight(float weight)
+        {
+            try
+            {
+                // Показываем индикатор загрузки
+                ShowTemporaryMessage("Уточнение прогноза...");
+                btn_refineDetection.Enabled = false;
+
+                // Используем временный файл для конвертации - самый надежный способ
+                string tempFile = Path.GetTempFileName() + ".jpg";
+
+                try
+                {
+                    // Сохраняем Bitmap во временный файл
+                    _currentDisplayBitmap.Save(tempFile, System.Drawing.Imaging.ImageFormat.Jpeg);
+
+                    // Загружаем как Image<Bgr, byte> и затем в Mat
+                    using (var tempImg = new Image<Bgr, byte>(tempFile))
+                    using (var mat = tempImg.Mat.Clone())
+                    {
+                        var result = await _pythonProcessor.ProcessFrameWithWeightAsync(
+                            mat, weight, _processingCts.Token);
+
+                        //if (!string.IsNullOrEmpty(result.Error))
+                        //{
+                        //    ShowTemporaryMessage($"Ошибка: {result.Error}");
+                        //    return;
+                        //}
+
+                        // Сохраняем результат для сравнения
+                        _lastPythonResult = result;
+
+                        // Обновляем детекции только если они изменились
+                        bool detectionsChanged = !DetectionsAreEqual(_currentDetections, result.Objects);
+
+                        if (detectionsChanged)
+                        {
+                            lock (_detectionLock)
+                            {
+                                _currentDetections = result.Objects;
+                            }
+
+                            // Перерисовываем изображение с новыми детекциями
+                            UpdateDetectionDisplay();
+                        }
+
+                        // Показываем информацию о детекциях
+                        ShowDetectionInfo();
+                        LogDetectionResults();
+                        //    // Показываем дополнительную информацию для режима с весом
+                        //    if (result.Success.HasValue && result.PredictedWeight.HasValue)
+                        //    {
+                        //        string weightInfo = $"Режим с весом:\n";
+                        //        weightInfo += $"Предсказано: {result.PredictedWeight:F2}g\n";
+                        //        weightInfo += $"Введено: {weight:F2}g\n";
+
+                        //        if (result.ErrorRate.HasValue)
+                        //        {
+                        //            weightInfo += $"Ошибка: {(result.ErrorRate.Value * 100):F1}%\n";
+                        //        }
+
+                        //        if (result.Confidence.HasValue)
+                        //        {
+                        //            weightInfo += $"Уверенность: {result.Confidence.Value:P0}";
+                        //        }
+
+                        //        if (result.Success.Value)
+                        //        {
+                        //            weightInfo += "\n✓ Прогноз успешно уточнен";
+                        //        }
+                        //        else
+                        //        {
+                        //            weightInfo += "\n⚠ Не удалось достичь требуемой точности";
+                        //        }
+
+                        //        if (detectionsChanged)
+                        //        {
+                        //            weightInfo += "\n🔁 Обнаружение изменено";
+                        //        }
+                        //        else
+                        //        {
+                        //            weightInfo += "\n➡ Обнаружение не изменилось";
+                        //        }
+
+                        //        ShowTemporaryMessage(weightInfo);
+                        //    }
+
+                        //    // Обновляем лог с новыми данными
+                        //    LogDetectionResults();
+                        //}
+                    }
+                }
+                finally
+                {
+                    // Удаляем временный файл
+                    if (File.Exists(tempFile))
+                    {
+                        try { File.Delete(tempFile); } catch { }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ShowTemporaryMessage($"Ошибка уточнения: {ex.Message}");
+            }
+            finally
+            {
+                btn_refineDetection.Enabled = true;
+            }
+        }
+        private bool DetectionsAreEqual(List<DetectedObject> oldDetections, List<DetectedObject> newDetections)
+        {
+            if (oldDetections == null && newDetections == null) return true;
+            if (oldDetections == null || newDetections == null) return false;
+            if (oldDetections.Count != newDetections.Count) return false;
+
+            // Сравниваем по классам и количеству
+            var oldGroups = oldDetections.GroupBy(d => d.Class).ToDictionary(g => g.Key, g => g.Count());
+            var newGroups = newDetections.GroupBy(d => d.Class).ToDictionary(g => g.Key, g => g.Count());
+
+            if (oldGroups.Count != newGroups.Count) return false;
+
+            foreach (var kvp in oldGroups)
+            {
+                if (!newGroups.ContainsKey(kvp.Key) || newGroups[kvp.Key] != kvp.Value)
+                {
+                    return false;
+                }
+            }
+
+            return true;
         }
 
         private void PauseVideo()
         {
             if (_isVideoPaused) return;
-
+            btn_refineDetection.Visible = true;
             _isVideoPaused = true;
             _processingTimer?.Stop();
 
@@ -556,27 +708,30 @@ namespace CVI
             {
                 lock (_detectionLock)
                 {
-                    // Создаем словарь для подсчета объектов по классам
-                    Dictionary<string, int> detectionCounts = new Dictionary<string, int>();
+                    if (_currentDetections.Count == 0 && !configData.LogSettings.AppendEmpty)
+                        return;
 
+                    Dictionary<string, int> detectionCounts = new Dictionary<string, int>();
                     foreach (var obj in _currentDetections)
                     {
                         if (obj?.Class == null) continue;
-
-                        if (detectionCounts.ContainsKey(obj.Class))
-                        {
-                            detectionCounts[obj.Class]++;
-                        }
-                        else
-                        {
-                            detectionCounts[obj.Class] = 1;
-                        }
+                        detectionCounts[obj.Class] = detectionCounts.ContainsKey(obj.Class)
+                            ? detectionCounts[obj.Class] + 1 : 1;
                     }
-                    // Создаем объект для логирования
+
                     var logEntry = new
                     {
-                        model_name = configData.ModelName, 
-                        predict = detectionCounts.Count != 0  ? detectionCounts : null
+                        model_name = configData.ModelName,
+                        predict = detectionCounts.Count > 0 ? detectionCounts : null,
+                        weight_info = _lastPythonResult != null ? new
+                        {
+                            input_weight = (float)nud_weight.Value,
+                            predicted_weight = _lastPythonResult.PredictedWeight,
+                            error_rate = _lastPythonResult.ErrorRate,
+                            confidence = _lastPythonResult.Confidence,
+                            success = _lastPythonResult.Success
+                        } : null,
+                        timestamp = DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss.fff")
                     };
 
                     // Формируем запись с временной меткой
@@ -645,13 +800,12 @@ namespace CVI
             {
                 lock (_detectionLock)
                 {
-                    // Убрали проверку на Count == 0, так как вызываем только когда есть объекты
                     Dictionary<string, int> classCounter = new Dictionary<string, int>();
 
                     foreach (var obj in _currentDetections)
                     {
                         string className = foodDictionary.ContainsKey(obj.Class) ?
-                            foodDictionary[obj.Class] : $"неизвестный класс {obj.Class}";
+                            foodDictionary[obj.Class] : obj.Class;
 
                         if (classCounter.ContainsKey(className))
                         {
@@ -675,6 +829,33 @@ namespace CVI
 
                     result.AppendLine("----------------------------");
                     result.AppendLine($"Всего: {_currentDetections.Count} объектов");
+
+                    // ДОБАВЛЯЕМ ИНФОРМАЦИЮ О ВЕСЕ ЕСЛИ ЕСТЬ
+                    if (_lastPythonResult != null)
+                    {
+                        result.AppendLine("\n= РЕЗУЛЬТАТ УТОЧНЕНИЯ =");
+                        result.AppendLine($"Введенный вес: {nud_weight.Value:F2}g");
+
+                        if (_lastPythonResult.PredictedWeight.HasValue)
+                        {
+                            result.AppendLine($"Предсказанный вес: {_lastPythonResult.PredictedWeight:F2}g");
+                        }
+
+                        if (_lastPythonResult.ErrorRate.HasValue)
+                        {
+                            result.AppendLine($"Ошибка: {_lastPythonResult.ErrorRate.Value * 100:F1}%");
+                        }
+
+                        if (_lastPythonResult.Confidence.HasValue)
+                        {
+                            result.AppendLine($"Уверенность: {_lastPythonResult.Confidence.Value:P0}");
+                        }
+
+                        if (_lastPythonResult.Success.HasValue)
+                        {
+                            result.AppendLine($"Статус: {(_lastPythonResult.Success.Value ? "✓ Успешно" : "⚠ Неудачно")}");
+                        }
+                    }
 
                     tbox_check.Text = result.ToString();
                 }
@@ -744,11 +925,12 @@ namespace CVI
         {
 
         }
+
     }
 
 
 
-    
+
     public static class TaskExtensions
     {
         public static async Task<T> WithCancellation<T>(this Task<T> task, CancellationToken cancellationToken)

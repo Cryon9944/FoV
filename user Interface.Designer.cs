@@ -33,6 +33,7 @@
             this.tbox_check = new System.Windows.Forms.TextBox();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.btn_refineDetection = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
             this.nud_weight = new System.Windows.Forms.NumericUpDown();
             this.btn_createCheck = new System.Windows.Forms.Button();
@@ -58,7 +59,7 @@
             this.adminButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(49)))), ((int)(((byte)(49)))));
             this.adminButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.adminButton.ForeColor = System.Drawing.Color.White;
-            this.adminButton.Location = new System.Drawing.Point(66, 798);
+            this.adminButton.Location = new System.Drawing.Point(66, 737);
             this.adminButton.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.adminButton.Name = "adminButton";
             this.adminButton.Size = new System.Drawing.Size(365, 55);
@@ -104,6 +105,7 @@
             // 
             // panel1
             // 
+            this.panel1.Controls.Add(this.btn_refineDetection);
             this.panel1.Controls.Add(this.label1);
             this.panel1.Controls.Add(this.nud_weight);
             this.panel1.Controls.Add(this.adminButton);
@@ -114,11 +116,24 @@
             this.panel1.Size = new System.Drawing.Size(572, 1003);
             this.panel1.TabIndex = 8;
             // 
+            // btn_refineDetection
+            // 
+            this.btn_refineDetection.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(49)))), ((int)(((byte)(49)))));
+            this.btn_refineDetection.Font = new System.Drawing.Font("Microsoft Sans Serif", 24F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.btn_refineDetection.Location = new System.Drawing.Point(110, 894);
+            this.btn_refineDetection.Name = "btn_refineDetection";
+            this.btn_refineDetection.Size = new System.Drawing.Size(255, 58);
+            this.btn_refineDetection.TabIndex = 10;
+            this.btn_refineDetection.Text = "Уточнить";
+            this.btn_refineDetection.UseVisualStyleBackColor = false;
+            this.btn_refineDetection.Visible = false;
+            this.btn_refineDetection.Click += new System.EventHandler(this.btn_refineDetection_Click);
+            // 
             // label1
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 19.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label1.Location = new System.Drawing.Point(84, 730);
+            this.label1.Location = new System.Drawing.Point(59, 674);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(136, 38);
             this.label1.TabIndex = 9;
@@ -134,7 +149,7 @@
             0,
             0,
             0});
-            this.nud_weight.Location = new System.Drawing.Point(226, 724);
+            this.nud_weight.Location = new System.Drawing.Point(201, 674);
             this.nud_weight.Maximum = new decimal(new int[] {
             5000,
             0,
@@ -150,7 +165,7 @@
             this.btn_createCheck.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(49)))), ((int)(((byte)(49)))));
             this.btn_createCheck.Font = new System.Drawing.Font("Microsoft Sans Serif", 24F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.btn_createCheck.ForeColor = System.Drawing.Color.White;
-            this.btn_createCheck.Location = new System.Drawing.Point(66, 870);
+            this.btn_createCheck.Location = new System.Drawing.Point(74, 808);
             this.btn_createCheck.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btn_createCheck.Name = "btn_createCheck";
             this.btn_createCheck.Size = new System.Drawing.Size(357, 71);
@@ -189,6 +204,7 @@
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.NumericUpDown nud_weight;
         private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Button btn_refineDetection;
     }
 }
 
