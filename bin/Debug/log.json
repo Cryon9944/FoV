@@ -112,5 +112,71 @@
       "success": false
     },
     "timestamp": "2025-09-07T12:18:42.154"
+  },
+  "2025-09-09T17:22:14.70": {
+    "model_name": "yoloLAST.pt",
+    "predict": {
+      "borsch": 2,
+      "red_compote": 1,
+      "yellow_compote": 1
+    },
+    "weight_info": null,
+    "timestamp": "2025-09-09T17:22:14.701"
+  },
+  "2025-09-09T17:22:22.59": {
+    "model_name": "yoloLAST.pt",
+    "predict": {
+      "borsch": 2
+    },
+    "weight_info": {
+      "input_weight": 100.0,
+      "predicted_weight": 500.0,
+      "error_rate": null,
+      "confidence": 0.9,
+      "success": false
+    },
+    "timestamp": "2025-09-09T17:22:22.592"
+  },
+  "2025-09-09T17:22:38.38": {
+    "model_name": "yoloLAST.pt",
+    "predict": {
+      "borsch": 2
+    },
+    "weight_info": {
+      "input_weight": 100.0,
+      "predicted_weight": 500.0,
+      "error_rate": null,
+      "confidence": 0.9,
+      "success": false
+    },
+    "timestamp": "2025-09-09T17:22:38.382"
+  },
+  "2025-09-09T17:22:44.10": {
+    "model_name": "yoloLAST.pt",
+    "predict": {
+      "borsch": 2
+    },
+    "weight_info": {
+      "input_weight": 500.0,
+      "predicted_weight": 500.0,
+      "error_rate": null,
+      "confidence": 0.55,
+      "success": true
+    },
+    "timestamp": "2025-09-09T17:22:44.102"
+  },
+  "2025-09-09T17:22:50.32": {
+    "model_name": "yoloLAST.pt",
+    "predict": {
+      "borsch": 2
+    },
+    "weight_info": {
+      "input_weight": 600.0,
+      "predicted_weight": 500.0,
+      "error_rate": null,
+      "confidence": 0.505,
+      "success": false
+    },
+    "timestamp": "2025-09-09T17:22:50.322"
   }
 }

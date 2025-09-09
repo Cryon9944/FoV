@@ -542,13 +542,6 @@ namespace CVI
                     {
                         var result = await _pythonProcessor.ProcessFrameWithWeightAsync(
                             mat, weight, _processingCts.Token);
-
-                        //if (!string.IsNullOrEmpty(result.Error))
-                        //{
-                        //    ShowTemporaryMessage($"Ошибка: {result.Error}");
-                        //    return;
-                        //}
-
                         // Сохраняем результат для сравнения
                         _lastPythonResult = result;
 

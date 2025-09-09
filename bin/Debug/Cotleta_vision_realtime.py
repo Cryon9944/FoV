@@ -69,7 +69,7 @@ def write_debug(text):
     print(f"[Debug]: {text}", file=sys.stderr)
 
 
-def read_binary_data():
+def read_binary_data(config: AppState):
     """
     Читает бинарные данные из stdin:
     - weight (4 bytes, float)
@@ -90,7 +90,7 @@ def read_binary_data():
         write_debug(f'Received weight: {weight}, image_size: {image_size}')
 
         # Проверяем размер изображения
-        if image_size <= 0 or image_size > config_info.model_config["max_img_size"]:  # 50MB max
+        if image_size <= 0 or image_size > config.model_config["max_img_size"]:  # 50MB max
             write_err(f"Invalid image size: {image_size}")
             return None, None
 
@@ -117,13 +117,13 @@ def read_binary_data():
         return None, None
 
 
-def make_detection_verdict(yolo_result, real_weight: int, success: bool = None, predicted_weight: int = None,
+def make_detection_verdict(yolo_result, real_weight: int,config: AppState, success: bool = None, predicted_weight: int = None,
                            error: float = None, confidence: float = None):
     detection_dict = {
         "objects": [
             {
 
-                "class": config_info.model.names[int(box.cls)],
+                "class": config.model.names[int(box.cls)],
                 "confidence": float(box.conf),
                 "bbox": box.xyxy[0].tolist()
             }
@@ -143,7 +143,7 @@ def make_detection_verdict(yolo_result, real_weight: int, success: bool = None, 
     return detection_dict
 
 
-def calculate_predicted_weight(results):
+def calculate_predicted_weight(results, config:AppState):
     boxes = results[0].boxes
     names = results[0].names
     class_ids = boxes.cls.int().tolist()
@@ -154,24 +154,24 @@ def calculate_predicted_weight(results):
         if class_name is None:
             write_err(f'Класс с ID {cls_id} не найден')
             continue
-        weight = config_info.weights_dict[class_name]
+        weight = config.weights_dict[class_name]
         total += weight
     return total
 
 
-def process_image(img, real_weight):
-    config_info.check_exmodel()
+def process_image(img, real_weight, config:AppState):
+    config.check_exmodel()
     if not real_weight:
-        results = config_info.model(img, verbose=False, deterministic=False)
-        return make_detection_verdict(results, 0)
+        results = config.model(img, verbose=False, deterministic=False)
+        return make_detection_verdict(results, 0, config)
 
-    confidence = config_info.model_config['start_confidence']
-    confidence_step = config_info.model_config['confidence_step']
-    min_confidence = config_info.model_config['min_confidence']
-    max_confidence = config_info.model_config['max_confidence']
-    allowed_deviation = config_info.model_config['allowed_err_rate']
-    confidence_step_step = config_info.model_config['confidence_step_step']
-    max_iterations = config_info.model_config['max_iterations']
+    confidence = config.model_config['start_confidence']
+    confidence_step = config.model_config['confidence_step']
+    min_confidence = config.model_config['min_confidence']
+    max_confidence = config.model_config['max_confidence']
+    allowed_deviation = config.model_config['allowed_err_rate']
+    confidence_step_step = config.model_config['confidence_step_step']
+    max_iterations = config.model_config['max_iterations']
     predicted_weight = None
     direction = 0
     iterations = 0
@@ -182,11 +182,11 @@ def process_image(img, real_weight):
         try:
             print(f"DEBUG: Processing image shape: {img.shape}", file=sys.stderr)
             print(f"DEBUG: Real weight: {real_weight}", file=sys.stderr)
-            results = config_info.model(img, conf=confidence, verbose=False, deterministic=False)
+            results = config.model(img, conf=confidence, verbose=False, deterministic=False)
         except Exception as e:
             print(f"[ERROR] Ошибка предсказания: {e}", file=sys.stderr)
             break
-        predicted_weight = calculate_predicted_weight(results)
+        predicted_weight = calculate_predicted_weight(results, config)
         error = abs(predicted_weight - real_weight) / real_weight
 
         print(f"[DEBUG] Итерация {iterations + 1}: conf={confidence:.3f}, "
@@ -209,10 +209,10 @@ def process_image(img, real_weight):
             direction = 1
 
         iterations += 1
-    return make_detection_verdict(results, real_weight, success, predicted_weight, error, confidence)
+    return make_detection_verdict(results, real_weight, config, success, predicted_weight, error, confidence)
 
 
-def main_loop():
+def main_loop(config:AppState):
     """Бесконечный цикл обработки"""
 
     # Отправляем сигнал готовности
@@ -222,7 +222,7 @@ def main_loop():
     while True:
         try:
             # Читаем бинарные данные
-            image_data, weight = read_binary_data()
+            image_data, weight = read_binary_data(config)
 
             if image_data is None or weight is None:
                 # Если данные некорректны, отправляем ошибку и продолжаем
@@ -235,7 +235,7 @@ def main_loop():
             img = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
             if img is None:
                 return {"error": "Failed to decode image"}
-            result = process_image(img, weight)
+            result = process_image(img, weight, config)
 
             # Отправляем результат
             print(json.dumps(result))
@@ -260,5 +260,5 @@ if __name__ == "__main__":
     # Настраиваем unbuffered output для немедленной отправки
     sys.stdout.reconfigure(line_buffering=True)
     sys.stderr.reconfigure(line_buffering=True)
-    config_info = AppState()
-    main_loop()
+    program_config = AppState()
+    main_loop(program_config)
