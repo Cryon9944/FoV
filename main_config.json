@@ -5,11 +5,14 @@
     "filename": "log.json",
     "append_empty": false
   },
-  "weights_filename": "classes_weights.json",
+  "detailed_python_logging": true,
+  "filenames": {
+    "weights": "classes_weights.json",
+    "python_main": "Cotleta_vision_realtime.py",
+    "translate": "russian_names.json",
+    "color": "classes_colors.json",
+    "model_config": "model_config.json"
+  },
   "models_extension": "*.pt",
-  "python_filename": "Cotleta_vision_realtime.py",
-  "frame_rate_detection_ms": 1000,
-  "translate_filename": "russian_names.json",
-  "color_filename": "classes_colors.json",
-  "model_config_name": "model_config.json"
+  "frame_rate_detection_ms": 1000
 }

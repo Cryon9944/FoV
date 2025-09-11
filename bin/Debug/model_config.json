@@ -1,4 +1,5 @@
 {
+
   "min_confidence": 0.1,
   "max_confidence": 0.9,
   "allowed_err_rate": 0.1,

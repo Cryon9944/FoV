@@ -42,15 +42,17 @@ namespace CVI
         private readonly float zeroWeight = 0.0f;
         private bool _isInitializing = false;
         private PythonResult _lastPythonResult; // Для хранения последнего результатаt
+        private Mat _lastCapturedMat;
+        private readonly object _matLock = new object();
         public MainForm()
         {
             configData = ConfigData.Instance;
-            scriptPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, configData.PythonFilename);
+            scriptPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, configData.Filenames.Python);
 
             // Чтение JSON файлов
-            string json_food_translate = File.ReadAllText(configData.TranslateFilename);
+            string json_food_translate = File.ReadAllText(configData.Filenames.Translate);
             foodDictionary = JsonConvert.DeserializeObject<Dictionary<string, string>>(json_food_translate);
-            colorDictionary = new DishColorDict(configData.ColorFilename);
+            colorDictionary = new DishColorDict(configData.Filenames.Colors);
 
             //Таймер вызова Модели Питон
             _processingTimer = new System.Windows.Forms.Timer();
@@ -212,6 +214,12 @@ namespace CVI
 
             try
             {
+                // Сохраняем Mat для будущего использования
+                lock (_matLock)
+                {
+                    _lastCapturedMat?.Dispose();
+                    _lastCapturedMat = frame.Clone();
+                }
                 Debug.WriteLine($"Frame captured: {frame.Width}x{frame.Height}");
                 // Конвертируем Mat в Bitmap для отображения
                 using (Image<Bgr, byte> img = frame.ToImage<Bgr, byte>())
@@ -237,7 +245,6 @@ namespace CVI
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"Error processing camera frame: {ex}");
                 Debug.WriteLine($"Error processing camera frame: {ex}");
             }
         }
@@ -307,7 +314,7 @@ namespace CVI
         }
         private void UpdateDetectionDisplay()
         {
-            if (IsDisposed || winvid.IsDisposed || _currentDisplayBitmap == null || _isVideoPaused)
+            if (IsDisposed || winvid.IsDisposed || _currentDisplayBitmap == null)
                 return;
 
             try
@@ -332,13 +339,15 @@ namespace CVI
 
         private void UpdatePictureBoxWithDetections()
         {
-            if (IsDisposed || winvid.IsDisposed || _currentDisplayBitmap == null || _isVideoPaused)
+            if (IsDisposed || winvid.IsDisposed || _currentDisplayBitmap == null)
                 return;
 
             try
             {
+                // Всегда используем текущий Bitmap для отображения
                 using (Bitmap tempBitmap = (Bitmap)_currentDisplayBitmap.Clone())
                 {
+                    // Рисуем детекции если они есть (даже при паузе!)
                     lock (_detectionLock)
                     {
                         if (_currentDetections.Count > 0)
@@ -347,6 +356,7 @@ namespace CVI
                         }
                     }
 
+                    // Обновляем PictureBox
                     var oldImage = winvid.Image;
                     winvid.Image = (Bitmap)tempBitmap.Clone();
                     oldImage?.Dispose();
@@ -399,9 +409,6 @@ namespace CVI
                     using (Brush textBrush = new SolidBrush(Color.Yellow))
                     using (Brush bgBrush = new SolidBrush(Color.FromArgb(128, 0, 0, 0)))
                     {
-                        Color boxColor;
-                        Color textColor;
-                            
                         foreach (var obj in _currentDetections)
                         {
                             if (obj?.Bbox == null || obj.Bbox.Count < 4) continue;
@@ -420,10 +427,12 @@ namespace CVI
                             }
 
                             Rectangle rect = new Rectangle(x, y, width, height);
-                            boxColor = colorDictionary[obj.Class];
-                            textColor = GetContrastColor(boxColor);
+                            Color boxColor = colorDictionary[obj.Class];
+                            Color textColor = GetContrastColor(boxColor);
+
                             using (Pen pen = new Pen(boxColor, 3))
-                            {      // Рисуем bounding box
+                            {
+                                // Рисуем bounding box
                                 g.DrawRectangle(pen, rect);
 
                                 // Рисуем фон для текста
@@ -438,7 +447,10 @@ namespace CVI
                                 g.FillRectangle(bgBrush, textBg);
 
                                 // Рисуем текст
-                                g.DrawString(label, font, textBrush, textX, textY);
+                                using (Brush contrastTextBrush = new SolidBrush(textColor))
+                                {
+                                    g.DrawString(label, font, contrastTextBrush, textX, textY);
+                                }
                             }
                         }
                     }
@@ -482,180 +494,94 @@ namespace CVI
                     // Возобновляем видео
                     ResumeVideo();
                     btn_createCheck.Text = "Создать чек";
-                    btn_refineDetection.Visible = false;
                 }
                 else
                 {
-                    // Проверяем, есть ли обнаруженные объекты
-                    lock (_detectionLock)
-                    {
-                        if (_currentDetections.Count == 0|| _currentDetections == null) {
-                            ShowTemporaryMessage("Ничего не обнаружено");
-                            if (configData.LogSettings.AppendEmpty) LogDetectionResults();
-                            return;     
-                        }
-                    }
-                    // Если есть объекты - приостанавливаем видео
-                    PauseVideo();
-                    LogDetectionResults();
-                    btn_createCheck.Text = "Продолжить видео";
-                    
+                    // Немедленно приостанавливаем видео и отправляем в Python
+                    PauseVideoAndProcessWithWeight();
                 }
             }
         }
-        private async void btn_refineDetection_Click(object sender, EventArgs e)
-        {
-            if (!_isVideoPaused || _currentDisplayBitmap == null)
-            {
-                ShowTemporaryMessage("Сначала приостановите видео и создайте чек");
-                return;
-            }
-
-            int weight = (int)nud_weight.Value;
-            if (weight <= 0)
-            {
-                ShowTemporaryMessage("Введите вес больше 0");
-                return;
-            }
-
-            await RefinePredictionWithWeight(weight);
-        }
-        private async Task RefinePredictionWithWeight(float weight)
+        private async void PauseVideoAndProcessWithWeight()
         {
             try
             {
-                // Показываем индикатор загрузки
-                ShowTemporaryMessage("Уточнение прогноза...");
-                btn_refineDetection.Enabled = false;
+                // Приостанавливаем видео
+                PauseVideo();
+                btn_createCheck.Text = "Продолжить видео";
+                btn_createCheck.Enabled = false;
 
-                // Используем временный файл для конвертации - самый надежный способ
-                string tempFile = Path.GetTempFileName() + ".jpg";
+                // Получаем вес из NumericUpDown
+                float weight = (int)nud_weight.Value;
 
-                try
+                // Используем сохраненный Mat из камеры (БЕЗ временного файла!)
+                Mat frameToProcess = null;
+                lock (_matLock)
                 {
-                    // Сохраняем Bitmap во временный файл
-                    _currentDisplayBitmap.Save(tempFile, System.Drawing.Imaging.ImageFormat.Jpeg);
-
-                    // Загружаем как Image<Bgr, byte> и затем в Mat
-                    using (var tempImg = new Image<Bgr, byte>(tempFile))
-                    using (var mat = tempImg.Mat.Clone())
+                    if (_lastCapturedMat != null && !_lastCapturedMat.IsEmpty)
                     {
-                        var result = await _pythonProcessor.ProcessFrameWithWeightAsync(
-                            mat, weight, _processingCts.Token);
-                        // Сохраняем результат для сравнения
-                        _lastPythonResult = result;
-
-                        // Обновляем детекции только если они изменились
-                        bool detectionsChanged = !DetectionsAreEqual(_currentDetections, result.Objects);
-
-                        if (detectionsChanged)
-                        {
-                            lock (_detectionLock)
-                            {
-                                _currentDetections = result.Objects;
-                            }
-
-                            // Перерисовываем изображение с новыми детекциями
-                            UpdateDetectionDisplay();
-                        }
-
-                        // Показываем информацию о детекциях
-                        ShowDetectionInfo();
-                        LogDetectionResults();
-                        //    // Показываем дополнительную информацию для режима с весом
-                        //    if (result.Success.HasValue && result.PredictedWeight.HasValue)
-                        //    {
-                        //        string weightInfo = $"Режим с весом:\n";
-                        //        weightInfo += $"Предсказано: {result.PredictedWeight:F2}g\n";
-                        //        weightInfo += $"Введено: {weight:F2}g\n";
-
-                        //        if (result.ErrorRate.HasValue)
-                        //        {
-                        //            weightInfo += $"Ошибка: {(result.ErrorRate.Value * 100):F1}%\n";
-                        //        }
-
-                        //        if (result.Confidence.HasValue)
-                        //        {
-                        //            weightInfo += $"Уверенность: {result.Confidence.Value:P0}";
-                        //        }
-
-                        //        if (result.Success.Value)
-                        //        {
-                        //            weightInfo += "\n✓ Прогноз успешно уточнен";
-                        //        }
-                        //        else
-                        //        {
-                        //            weightInfo += "\n⚠ Не удалось достичь требуемой точности";
-                        //        }
-
-                        //        if (detectionsChanged)
-                        //        {
-                        //            weightInfo += "\n🔁 Обнаружение изменено";
-                        //        }
-                        //        else
-                        //        {
-                        //            weightInfo += "\n➡ Обнаружение не изменилось";
-                        //        }
-
-                        //        ShowTemporaryMessage(weightInfo);
-                        //    }
-
-                        //    // Обновляем лог с новыми данными
-                        //    LogDetectionResults();
-                        //}
+                        frameToProcess = _lastCapturedMat.Clone();
                     }
                 }
-                finally
+
+                if (frameToProcess == null)
                 {
-                    // Удаляем временный файл
-                    if (File.Exists(tempFile))
+                    ShowTemporaryMessage("Нет доступных кадров для обработки");
+                    return;
+                }
+
+                using (frameToProcess)
+                {
+                    // Отправляем в Python процессор С ВЕСОМ (как в realtime)
+                    var result = await _pythonProcessor.ProcessFrameWithWeightAsync(
+                        frameToProcess, weight, _processingCts.Token);
+                    lock (_detectionLock)
                     {
-                        try { File.Delete(tempFile); } catch { }
+                        _currentDetections = result.Objects;
                     }
+
+                    // Принудительно обновляем отображение
+                    UpdateDetectionDisplay(); // ← Теперь будет работать даже при паузе
+
+                    // Сохраняем результат
+                    _lastPythonResult = result;
+
+                    // Обновляем детекции
+                    lock (_detectionLock)
+                    {
+                        _currentDetections = result.Objects;
+                    }
+
+                    // Перерисовываем изображение с новыми детекциями
+                    UpdateDetectionDisplay();
+
+                    // Показываем информацию о детекциях и весе
+                    ShowDetectionInfo();
+
+                    // Логируем результат
+                    LogDetectionResults();
+
                 }
             }
             catch (Exception ex)
             {
-                ShowTemporaryMessage($"Ошибка уточнения: {ex.Message}");
+                ShowTemporaryMessage($"Ошибка обработки: {ex.Message}");
             }
             finally
             {
-                btn_refineDetection.Enabled = true;
+                btn_createCheck.Enabled = true;
             }
-        }
-        private bool DetectionsAreEqual(List<DetectedObject> oldDetections, List<DetectedObject> newDetections)
-        {
-            if (oldDetections == null && newDetections == null) return true;
-            if (oldDetections == null || newDetections == null) return false;
-            if (oldDetections.Count != newDetections.Count) return false;
-
-            // Сравниваем по классам и количеству
-            var oldGroups = oldDetections.GroupBy(d => d.Class).ToDictionary(g => g.Key, g => g.Count());
-            var newGroups = newDetections.GroupBy(d => d.Class).ToDictionary(g => g.Key, g => g.Count());
-
-            if (oldGroups.Count != newGroups.Count) return false;
-
-            foreach (var kvp in oldGroups)
-            {
-                if (!newGroups.ContainsKey(kvp.Key) || newGroups[kvp.Key] != kvp.Value)
-                {
-                    return false;
-                }
-            }
-
-            return true;
         }
 
         private void PauseVideo()
         {
             if (_isVideoPaused) return;
-            btn_refineDetection.Visible = true;
+
             _isVideoPaused = true;
             _processingTimer?.Stop();
-
-            // Останавливаем непрерывный захват
             StopContinuousCapture();
 
+            // НЕМЕДЛЕННО рисуем разметку при паузе
             winvid.Invoke((MethodInvoker)delegate
             {
                 if (_currentDisplayBitmap != null)
@@ -672,20 +598,14 @@ namespace CVI
 
             ShowDetectionInfo();
         }
-
         private void ResumeVideo()
         {
             if (!_isVideoPaused) return;
 
             _isVideoPaused = false;
-
-            // Возобновляем захват кадров
             StartContinuousCapture();
-
-            // Возобновляем таймер обработки
             _processingTimer?.Start();
 
-            // Возвращаем live видео
             winvid.Invoke((MethodInvoker)delegate
             {
                 if (_currentDisplayBitmap != null)
@@ -694,6 +614,9 @@ namespace CVI
                     winvid.Image = (Bitmap)_currentDisplayBitmap.Clone();
                 }
             });
+
+            // Очищаем предыдущий результат
+            _lastPythonResult = null;
         }
         private void LogDetectionResults()
         {
@@ -787,78 +710,73 @@ namespace CVI
                 }
             });
         }
-        private void ShowDetectionInfo()
+      private void ShowDetectionInfo()
+    {
+        try
         {
-            try
+            lock (_detectionLock)
             {
-                lock (_detectionLock)
+                Dictionary<string, int> classCounter = new Dictionary<string, int>();
+
+                foreach (var obj in _currentDetections)
                 {
-                    Dictionary<string, int> classCounter = new Dictionary<string, int>();
+                    string className = foodDictionary.ContainsKey(obj.Class) ?
+                        foodDictionary[obj.Class] : obj.Class;
 
-                    foreach (var obj in _currentDetections)
+                    if (classCounter.ContainsKey(className))
                     {
-                        string className = foodDictionary.ContainsKey(obj.Class) ?
-                            foodDictionary[obj.Class] : obj.Class;
-
-                        if (classCounter.ContainsKey(className))
-                        {
-                            classCounter[className]++;
-                        }
-                        else
-                        {
-                            classCounter[className] = 1;
-                        }
+                        classCounter[className]++;
                     }
-
-                    StringBuilder result = new StringBuilder();
-                    result.AppendLine("= ОБНАРУЖЕННЫЕ ОБЪЕКТЫ =");
-                    result.AppendLine($"Время: {DateTime.Now:HH:mm:ss}");
-                    result.AppendLine("----------------------------");
-
-                    foreach (var entry in classCounter)
+                    else
                     {
-                        result.AppendLine($"{entry.Key}: {entry.Value} шт.");
+                        classCounter[className] = 1;
                     }
-
-                    result.AppendLine("----------------------------");
-                    result.AppendLine($"Всего: {_currentDetections.Count} объектов");
-
-                    // ДОБАВЛЯЕМ ИНФОРМАЦИЮ О ВЕСЕ ЕСЛИ ЕСТЬ
-                    if (_lastPythonResult != null)
-                    {
-                        result.AppendLine("\n= РЕЗУЛЬТАТ УТОЧНЕНИЯ =");
-                        result.AppendLine($"Введенный вес: {nud_weight.Value:F2}g");
-
-                        if (_lastPythonResult.PredictedWeight.HasValue)
-                        {
-                            result.AppendLine($"Предсказанный вес: {_lastPythonResult.PredictedWeight:F2}g");
-                        }
-
-                        if (_lastPythonResult.ErrorRate.HasValue)
-                        {
-                            result.AppendLine($"Ошибка: {_lastPythonResult.ErrorRate.Value * 100:F1}%");
-                        }
-
-                        if (_lastPythonResult.Confidence.HasValue)
-                        {
-                            result.AppendLine($"Уверенность: {_lastPythonResult.Confidence.Value:P0}");
-                        }
-
-                        if (_lastPythonResult.Success.HasValue)
-                        {
-                            result.AppendLine($"Статус: {(_lastPythonResult.Success.Value ? "✓ Успешно" : "⚠ Неудачно")}");
-                        }
-                    }
-
-                    tbox_check.Text = result.ToString();
                 }
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine($"Markup error: {ex}");
-                tbox_check.Text = $"Ошибка: {ex.Message}";
+
+                StringBuilder result = new StringBuilder();
+                result.AppendLine("= ОБНАРУЖЕННЫЕ ОБЪЕКТЫ =");
+                result.AppendLine($"Время: {DateTime.Now:HH:mm:ss}");
+                result.AppendLine("----------------------------");
+
+                foreach (var entry in classCounter)
+                {
+                    result.AppendLine($"{entry.Key}: {entry.Value} шт.");
+                }
+
+                result.AppendLine("----------------------------");
+                result.AppendLine($"Всего: {_currentDetections.Count} объектов");
+
+                // Добавляем информацию о весе если есть
+                if (_lastPythonResult != null)
+                {
+                    result.AppendLine("\n= ИНФОРМАЦИЯ О ВЕСЕ =");
+                    result.AppendLine($"Введенный вес: {nud_weight.Value:F2}g");
+                    
+                    if (_lastPythonResult.PredictedWeight.HasValue)
+                    {
+                        result.AppendLine($"Предсказанный вес: {_lastPythonResult.PredictedWeight:F2}g");
+                    }
+                    
+                    if (_lastPythonResult.ErrorRate.HasValue)
+                    {
+                        result.AppendLine($"Ошибка: {_lastPythonResult.ErrorRate.Value * 100:F1}%");
+                    }
+                    
+                    if (_lastPythonResult.Success.HasValue)
+                    {
+                        result.AppendLine($"Статус: {(_lastPythonResult.Success.Value ? "Успешно" : "Неудачно")}");
+                    }
+                }
+
+                tbox_check.Text = result.ToString();
             }
         }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"Markup error: {ex}");
+            tbox_check.Text = $"Ошибка: {ex.Message}";
+        }
+    }
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
             try
@@ -875,7 +793,11 @@ namespace CVI
                     _cameraController.ErrorOccurred -= OnCameraError;
                     _cameraController.CameraStatusChanged -= OnCameraStatusChanged;
                 }
-
+                lock (_matLock)
+                {
+                    _lastCapturedMat?.Dispose();
+                    _lastCapturedMat = null;
+                }
                 lock (_queueLock)
                 {
                     foreach (var frame in _frameQueue)

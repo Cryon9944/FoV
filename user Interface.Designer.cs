@@ -33,7 +33,6 @@
             this.tbox_check = new System.Windows.Forms.TextBox();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.btn_refineDetection = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
             this.nud_weight = new System.Windows.Forms.NumericUpDown();
             this.btn_createCheck = new System.Windows.Forms.Button();
@@ -105,7 +104,6 @@
             // 
             // panel1
             // 
-            this.panel1.Controls.Add(this.btn_refineDetection);
             this.panel1.Controls.Add(this.label1);
             this.panel1.Controls.Add(this.nud_weight);
             this.panel1.Controls.Add(this.adminButton);
@@ -115,19 +113,6 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(572, 1003);
             this.panel1.TabIndex = 8;
-            // 
-            // btn_refineDetection
-            // 
-            this.btn_refineDetection.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(49)))), ((int)(((byte)(49)))));
-            this.btn_refineDetection.Font = new System.Drawing.Font("Microsoft Sans Serif", 24F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.btn_refineDetection.Location = new System.Drawing.Point(110, 894);
-            this.btn_refineDetection.Name = "btn_refineDetection";
-            this.btn_refineDetection.Size = new System.Drawing.Size(255, 58);
-            this.btn_refineDetection.TabIndex = 10;
-            this.btn_refineDetection.Text = "Уточнить";
-            this.btn_refineDetection.UseVisualStyleBackColor = false;
-            this.btn_refineDetection.Visible = false;
-            this.btn_refineDetection.Click += new System.EventHandler(this.btn_refineDetection_Click);
             // 
             // label1
             // 
@@ -204,7 +189,6 @@
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.NumericUpDown nud_weight;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Button btn_refineDetection;
     }
 }
 

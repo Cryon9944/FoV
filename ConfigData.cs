@@ -1,5 +1,7 @@
-﻿using Newtonsoft.Json.Linq;
+﻿using IronPython.Hosting;
+using Newtonsoft.Json.Linq;
 using System;
+using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
 
@@ -11,6 +13,15 @@ namespace CVI
         public string Filename { get; set; }
         public bool AppendEmpty { get; set; }
     }
+    public class Filenames
+    {
+        public string Weights { get; set; }
+        public string Python { get; set; }
+        public string Translate { get; set; }
+        public string Colors { get; set; }
+        public string ModelConfig { get; set; }
+
+    }
     public sealed class ConfigData
     {
         // Статический экземпляр, инициализируемый сразу
@@ -20,14 +31,11 @@ namespace CVI
         // Свойства конфига
         public string ModelName { get; private set; }
         public string ModelsDirectory { get; private set; }
+        public Filenames Filenames { get; private set; }
         public LogSettings LogSettings { get; private set; }
         public string ModelsExtension { get; private set; }
-        public string PythonFilename { get; private set; }
-        public string WeightsFilename { get; private set; }
-        public string TranslateFilename { get; private set; }
-        public string ColorFilename { get; private set; }
         public string GetConfigName { get; private set; }
-
+        public bool DetailedLogging { get; private set; }
         public string WeightsFilePath { get; private set; }
         public  string ModelsDirectoryPath { get; private set; }
         public  string LogFilePath { get; private set; }
@@ -80,21 +88,24 @@ namespace CVI
                     AppendEmpty = config["log_settings"]?["append_empty"]?.ToObject<bool>() ?? false
                 };
                 ModelsDirectory = config["model_folder"]?.ToString();
-
                 ModelsExtension = config["models_extension"]?.ToString();
-                WeightsFilename = config["weights_filename"]?.ToString();
-                PythonFilename = config["python_filename"]?.ToString();
-                TranslateFilename = config["translate_filename"]?.ToString();
-                ColorFilename = config["color_filename"]?.ToString();
+                DetailedLogging = config["detailed_python_logging"]?.ToObject<bool>() ?? false;
+                Filenames = new Filenames
+                {
+                    Weights = config["filenames"]["weights"]?.ToString(),
+                    Python = config["filenames"]["python_main"]?.ToString(),
+                    Translate = config["filenames"]["translate"]?.ToString(),
+                    Colors = config["filenames"]["color"]?.ToString(),
+                    ModelConfig = config["filenames"]["model_config"]?.ToString(),
+                };
 
-
-                WeightsFilePath = Path.Combine(Application.StartupPath, WeightsFilename);
+                WeightsFilePath = Path.Combine(Application.StartupPath, Filenames.Weights);
                 ModelsDirectoryPath = Path.Combine(Application.StartupPath, ModelsDirectory);
                 LogFilePath = Path.Combine(Application.StartupPath, LogSettings.Filename);
                 ConfigFilePath = Path.Combine(Application.StartupPath, CONFIG_NAME);
-                TranslateFilePath = Path.Combine(Application.StartupPath, TranslateFilename);
-                ColorsFilePath = Path.Combine(Application.StartupPath, ColorFilename);
-                PythonFilePath = Path.Combine(Application.StartupPath, PythonFilename);
+                TranslateFilePath = Path.Combine(Application.StartupPath, Filenames.Translate);
+                ColorsFilePath = Path.Combine(Application.StartupPath, Filenames.Colors);
+                PythonFilePath = Path.Combine(Application.StartupPath, Filenames.Python);
 
             }
             catch (Exception ex)
@@ -148,6 +159,10 @@ namespace CVI
             UpdateConfigValue("log_settings.append_empty", newAppendEmptyValue,
                              value => LogSettings.AppendEmpty = value);
         }
-
+        public void UpdateDetailedLogging(bool newDetailedLogging)
+        {
+            UpdateConfigValue("detailed_python_logging", newDetailedLogging,
+                             value => DetailedLogging = value);
+        }
     }
 }

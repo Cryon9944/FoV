@@ -26,12 +26,13 @@ namespace CVI
 
             //Вывод действительных значений с конфига
             chkAppendEmpty.Checked = config.LogSettings.AppendEmpty;
+            chBox_detailedLogging.Checked = config.DetailedLogging;
             chooseModelCall.Value = config.ModelCalling_ms;
-            lbl_filenameweights.Text = config.WeightsFilename;
+            lbl_filenameweights.Text = config.Filenames.Weights;
             lbl_logname.Text = config.LogSettings.Filename;
             lbl_config.Text = config.GetConfigName;
-            lbl_translate.Text = config.TranslateFilename;
-            lbl_colorFilename.Text = config.ColorFilename;
+            lbl_translate.Text = config.Filenames.Translate;
+            lbl_colorFilename.Text = config.Filenames.Colors;
 
             InitializeComponents();
             InitializeTimer();
@@ -160,7 +161,7 @@ namespace CVI
         }
         private void labelweights_Click(object sender, EventArgs e)
         {
-            OpenFile(config.WeightsFilePath, config.WeightsFilename);            
+            OpenFile(config.WeightsFilePath, config.Filenames.Weights);            
         }
 
         private void labellog_Click(object sender, EventArgs e)
@@ -173,11 +174,11 @@ namespace CVI
         }
         private void lbl_colorFilename_Click(object sender, EventArgs e)
         {
-            OpenFile(config.ColorsFilePath, config.ColorFilename);
+            OpenFile(config.ColorsFilePath, config.Filenames.Colors);
         }
         private void lbl_translate_Click(object sender, EventArgs e)
         {
-            OpenFile(config.TranslateFilePath, config.TranslateFilename);            
+            OpenFile(config.TranslateFilePath, config.Filenames.Translate);            
         }
         private void chkAppendEmpty_CheckedChanged(object sender, EventArgs e)
         {
@@ -188,6 +189,10 @@ namespace CVI
             ConfigData.Instance.UpdateModelCallingRate((int)chooseModelCall.Value);
         }
 
-        
+        private void chBox_detailedLogging_CheckedChanged(object sender, EventArgs e)
+        {
+            ConfigData.Instance.UpdateDetailedLogging(chBox_detailedLogging.Checked);
+
+        }
     }
 }

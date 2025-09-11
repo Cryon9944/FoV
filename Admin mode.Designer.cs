@@ -49,6 +49,7 @@
             this.lbl_translate = new System.Windows.Forms.Label();
             this.lbl_helpColorFileName = new System.Windows.Forms.Label();
             this.lbl_colorFilename = new System.Windows.Forms.Label();
+            this.chBox_detailedLogging = new System.Windows.Forms.CheckBox();
             ((System.ComponentModel.ISupportInitialize)(this.chooseModelCall)).BeginInit();
             this.SuspendLayout();
             // 
@@ -321,12 +322,26 @@
             this.lbl_colorFilename.Text = "файл цветов разметки";
             this.lbl_colorFilename.Click += new System.EventHandler(this.lbl_colorFilename_Click);
             // 
+            // chBox_detailedLogging
+            // 
+            this.chBox_detailedLogging.AutoSize = true;
+            this.chBox_detailedLogging.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.chBox_detailedLogging.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.chBox_detailedLogging.Location = new System.Drawing.Point(668, 364);
+            this.chBox_detailedLogging.Name = "chBox_detailedLogging";
+            this.chBox_detailedLogging.Size = new System.Drawing.Size(529, 36);
+            this.chBox_detailedLogging.TabIndex = 28;
+            this.chBox_detailedLogging.Text = "Детализированный отчёт по пайтону";
+            this.chBox_detailedLogging.UseVisualStyleBackColor = true;
+            this.chBox_detailedLogging.CheckedChanged += new System.EventHandler(this.chBox_detailedLogging_CheckedChanged);
+            // 
             // AdminPanelForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(36)))), ((int)(((byte)(36)))), ((int)(((byte)(36)))));
             this.ClientSize = new System.Drawing.Size(1247, 442);
+            this.Controls.Add(this.chBox_detailedLogging);
             this.Controls.Add(this.lbl_colorFilename);
             this.Controls.Add(this.lbl_translate);
             this.Controls.Add(this.lbl_config);
@@ -381,5 +396,6 @@
         private System.Windows.Forms.Label lbl_translate;
         private System.Windows.Forms.Label lbl_helpColorFileName;
         private System.Windows.Forms.Label lbl_colorFilename;
+        private System.Windows.Forms.CheckBox chBox_detailedLogging;
     }
 }

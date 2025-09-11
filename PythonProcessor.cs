@@ -80,7 +80,7 @@ public sealed class PythonProcessor : IDisposable
                     if (!string.IsNullOrEmpty(e.Data))
                     {
                         _stderrBuilder.AppendLine(e.Data);
-                        _logWriter.WriteLine($"[PYTHON STDERR] {e.Data}");
+                        _logWriter.WriteLine($"[FROM PYTHON] {e.Data}");
                     }
                 };
 

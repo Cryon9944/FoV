@@ -6,7 +6,6 @@ import time
 
 import cv2
 import numpy as np
-import torch
 from ultralytics import YOLO
 
 
@@ -29,13 +28,13 @@ class AppState:
             return json.load(f)
 
     def _load_model_config(self):
-        model_config_path = os.path.join(self.program_locate, self.main_config['model_config_name'])
+        model_config_path = os.path.join(self.program_locate, self.main_config['filenames']['model_config'])
         with open(model_config_path, 'r', encoding='utf-8') as f:
             return json.load(f)  # настройки для модели
 
     def _load_food_weights(self):
         '''Загрузка словаря весов'''
-        weights_path = os.path.join(self.program_locate, self.main_config['weights_filename'])
+        weights_path = os.path.join(self.program_locate, self.main_config['filenames']['weights'])
         with open(weights_path, 'r', encoding='utf-8') as f:
             return json.load(f)
 
@@ -50,13 +49,16 @@ class AppState:
         )
         self.model = YOLO(model_path)
         self.saved_model_name = self.main_config['model_name']
+        self.is_detail_logging = self.main_config['detailed_python_logging']
 
-    def check_exmodel(self):
+    def check_changes(self):
         """Перезагрузка если конфиг изменился"""
         new_config = self._load_main_config()
 
         # Проверяем, изменилась ли модель
-        if new_config['model_name'] != self.saved_model_name:
+        if (new_config['model_name'] != self.saved_model_name or
+                    new_config['detailed_python_logging'] != self.is_detail_logging):
+
             self.main_config = new_config
             self._initialize_components()  # Полная переинициализация
 
@@ -65,8 +67,9 @@ def write_err(text):
     print(f"[ERROR]: {text}", file=sys.stderr)
 
 
-def write_debug(text):
-    print(f"[Debug]: {text}", file=sys.stderr)
+def write_debug(text, config: AppState):
+    if config.is_detail_logging:
+        print(f"[Debug]: {text}", file=sys.stderr)
 
 
 def read_binary_data(config: AppState):
@@ -87,7 +90,7 @@ def read_binary_data(config: AppState):
         weight = struct.unpack('<f', header[0:4])[0]  # float (4 bytes)
         image_size = struct.unpack('<i', header[4:8])[0]  # int (4 bytes)
 
-        write_debug(f'Received weight: {weight}, image_size: {image_size}')
+        write_debug(f'Received weight: {weight}, image_size: {image_size}', config)
 
         # Проверяем размер изображения
         if image_size <= 0 or image_size > config.model_config["max_img_size"]:  # 50MB max
@@ -104,7 +107,7 @@ def read_binary_data(config: AppState):
                 break
             image_data += chunk
             bytes_read += len(chunk)
-        write_debug(f'Read {len(image_data)} bytes of image data')
+        write_debug(f'Read {len(image_data)} bytes of image data', config)
 
         if len(image_data) != image_size:
             write_err(f'Incomplete image data. Expected {image_size}, got {len(image_data)}')
@@ -117,7 +120,8 @@ def read_binary_data(config: AppState):
         return None, None
 
 
-def make_detection_verdict(yolo_result, real_weight: int,config: AppState, success: bool = None, predicted_weight: int = None,
+def make_detection_verdict(yolo_result, real_weight: int, config: AppState, success: bool = None,
+                           predicted_weight: int = None,
                            error: float = None, confidence: float = None):
     detection_dict = {
         "objects": [
@@ -143,7 +147,7 @@ def make_detection_verdict(yolo_result, real_weight: int,config: AppState, succe
     return detection_dict
 
 
-def calculate_predicted_weight(results, config:AppState):
+def calculate_predicted_weight(results, config: AppState):
     boxes = results[0].boxes
     names = results[0].names
     class_ids = boxes.cls.int().tolist()
@@ -159,8 +163,8 @@ def calculate_predicted_weight(results, config:AppState):
     return total
 
 
-def process_image(img, real_weight, config:AppState):
-    config.check_exmodel()
+def process_image(img, real_weight, config: AppState):
+    config.check_changes()
     if not real_weight:
         results = config.model(img, verbose=False, deterministic=False)
         return make_detection_verdict(results, 0, config)
@@ -180,17 +184,17 @@ def process_image(img, real_weight, config:AppState):
 
     while min_confidence <= confidence <= max_confidence and confidence_step > 0.04 and iterations < max_iterations:
         try:
-            print(f"DEBUG: Processing image shape: {img.shape}", file=sys.stderr)
-            print(f"DEBUG: Real weight: {real_weight}", file=sys.stderr)
+            write_debug(f'Processing image shape: {img.shape}', config)
+            write_debug(f'Real weight: {real_weight}', config)
+
             results = config.model(img, conf=confidence, verbose=False, deterministic=False)
         except Exception as e:
-            print(f"[ERROR] Ошибка предсказания: {e}", file=sys.stderr)
+            write_err(f"Ошибка предсказания: {e}")
             break
         predicted_weight = calculate_predicted_weight(results, config)
         error = abs(predicted_weight - real_weight) / real_weight
-
-        print(f"[DEBUG] Итерация {iterations + 1}: conf={confidence:.3f}, "
-              f"pred_weight={predicted_weight:.2f}, error={error:.4f}", file=sys.stderr)
+        write_debug(f"iteration {iterations + 1}: conf={confidence:.3f}, "
+                    f"pred_weight={predicted_weight:.2f}, error={error:.4f}", config)
 
         if error <= allowed_deviation:
             success = True
@@ -212,12 +216,12 @@ def process_image(img, real_weight, config:AppState):
     return make_detection_verdict(results, real_weight, config, success, predicted_weight, error, confidence)
 
 
-def main_loop(config:AppState):
+def main_loop(config: AppState):
     """Бесконечный цикл обработки"""
 
     # Отправляем сигнал готовности
     print("READY")
-    print("DEBUG: Python processor started. Waiting for binary data...", file=sys.stderr)
+    write_debug("Python processor started. Waiting for binary data...", config)
 
     while True:
         try:
@@ -226,22 +230,24 @@ def main_loop(config:AppState):
 
             if image_data is None or weight is None:
                 # Если данные некорректны, отправляем ошибку и продолжаем
-                error_result = {"error": "Invalid binary data received"}
-                print(json.dumps(error_result))
+                write_err("Invalid binary data received")
+                print(json.dumps({'error': 'Invalid binary data received'}))
                 continue
 
             # Обрабатываем данные
             nparr = np.frombuffer(image_data, np.uint8)
             img = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
             if img is None:
-                return {"error": "Failed to decode image"}
+                write_err("Failed to decode image")
+                print(json.dumps({"error": "Failed to decode image"}))
+                continue
             result = process_image(img, weight, config)
 
             # Отправляем результат
             print(json.dumps(result))
-            print("DEBUG: Result sent successfully", file=sys.stderr)
+            write_debug("Result sent successfully", config)
         except KeyboardInterrupt:
-            print("DEBUG: Python processor stopped by user", file=sys.stderr)
+            write_debug("Python processor stopped by user", config)
             break
         except Exception as e:
             # В случае неожиданной ошибки
@@ -250,8 +256,7 @@ def main_loop(config:AppState):
                 "objects": []
             }
             print(json.dumps(error_result))
-            print(f"DEBUG: Unexpected error: {str(e)}", file=sys.stderr)
-
+            write_err(f"Unexpected error: {str(e)}")
             # Небольшая пауза перед следующей итерацией
             time.sleep(0.1)
 
