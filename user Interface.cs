@@ -97,7 +97,7 @@ namespace CVI
         {
             try
             {
-                _cameraController = new CameraController(0, VideoCapture.API.Any);
+                _cameraController = new CameraController(0 , VideoCapture.API.Any);
 
                 // Подписываемся на события камеры - УБИРАЕМ OnFrameCaptured ЕСЛИ ОН ЕСТЬ
                 _cameraController.FrameCaptured += OnCameraFrameCaptured;
@@ -428,7 +428,7 @@ namespace CVI
 
                             Rectangle rect = new Rectangle(x, y, width, height);
                             Color boxColor = colorDictionary[obj.Class];
-                            Color textColor = GetContrastColor(boxColor);
+                            Color textColor =  Color.GhostWhite;
 
                             using (Pen pen = new Pen(boxColor, 3))
                             {
@@ -461,14 +461,7 @@ namespace CVI
                 Debug.WriteLine($"Draw error: {ex}");
             }
         }
-        private Color GetContrastColor(Color backgroundColor)
-        {
-            // Вычисляем яркость цвета по формуле восприятия
-            double luminance = (0.299 * backgroundColor.R + 0.587 * backgroundColor.G + 0.114 * backgroundColor.B) / 255;
-
-            // Возвращаем белый или черный в зависимости от яркости фона
-            return luminance > 0.5 ? Color.Black : Color.White;
-        }
+        
         
 
         private void adminButton_Click(object sender, EventArgs e)

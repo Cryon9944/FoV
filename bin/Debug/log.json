@@ -900,5 +900,141 @@
       "success": null
     },
     "timestamp": "2025-09-10T19:58:50.819"
+  },
+  "2025-09-11T21:01:59.32": {
+    "model_name": "yoloLAST.pt",
+    "predict": {
+      "borsch": 2,
+      "circle_bun": 1,
+      "red_compote": 1
+    },
+    "weight_info": {
+      "input_weight": 0.0,
+      "predicted_weight": null,
+      "error_rate": null,
+      "confidence": null,
+      "success": null
+    },
+    "timestamp": "2025-09-11T21:01:59.325"
+  },
+  "2025-09-11T21:02:08.35": {
+    "model_name": "yoloLAST.pt",
+    "predict": {
+      "borsch": 2
+    },
+    "weight_info": {
+      "input_weight": 100.0,
+      "predicted_weight": 500.0,
+      "error_rate": null,
+      "confidence": 0.9,
+      "success": false
+    },
+    "timestamp": "2025-09-11T21:02:08.358"
+  },
+  "2025-09-12T12:47:48.77": {
+    "model_name": "yoloLAST.pt",
+    "predict": {
+      "red_compote": 1
+    },
+    "weight_info": {
+      "input_weight": 0.0,
+      "predicted_weight": null,
+      "error_rate": null,
+      "confidence": null,
+      "success": null
+    },
+    "timestamp": "2025-09-12T12:47:48.779"
+  },
+  "2025-09-12T15:17:18.91": {
+    "model_name": "yoloLAST.pt",
+    "predict": {
+      "rassolnik": 1,
+      "red_compote": 1,
+      "circle_bun": 1,
+      "vegetable_salad": 1,
+      "black_bread": 1,
+      "boiled_potato": 1
+    },
+    "weight_info": {
+      "input_weight": 1000.0,
+      "predicted_weight": 800.0,
+      "error_rate": null,
+      "confidence": 0.05,
+      "success": false
+    },
+    "timestamp": "2025-09-12T15:17:18.917"
+  },
+  "2025-09-12T15:17:43.56": {
+    "model_name": "yoloLAST.pt",
+    "predict": {
+      "rassolnik": 1,
+      "red_compote": 1,
+      "black_bread": 1,
+      "vegetable_salad": 1,
+      "circle_bun": 1,
+      "boiled_potato": 1
+    },
+    "weight_info": {
+      "input_weight": 800.0,
+      "predicted_weight": 800.0,
+      "error_rate": null,
+      "confidence": 0.5,
+      "success": true
+    },
+    "timestamp": "2025-09-12T15:17:43.566"
+  },
+  "2025-09-12T15:39:44.38": {
+    "model_name": "yoloLAST.pt",
+    "predict": {
+      "grilled_sausage": 2,
+      "borsch": 1,
+      "circle_black_cutlet": 1,
+      "black_cutlet": 1
+    },
+    "weight_info": {
+      "input_weight": 0.0,
+      "predicted_weight": null,
+      "error_rate": null,
+      "confidence": null,
+      "success": null
+    },
+    "timestamp": "2025-09-12T15:39:44.38"
+  },
+  "2025-09-12T16:04:23.90": {
+    "model_name": "yoloLAST.pt",
+    "predict": {
+      "korean_carrot": 1,
+      "rassolnik": 1,
+      "white_bread": 1,
+      "yellow_compote": 1,
+      "french-style_pork": 1
+    },
+    "weight_info": {
+      "input_weight": 0.0,
+      "predicted_weight": null,
+      "error_rate": null,
+      "confidence": null,
+      "success": null
+    },
+    "timestamp": "2025-09-12T16:04:23.903"
+  },
+  "2025-09-12T16:05:06.71": {
+    "model_name": "yoloLAST.pt",
+    "predict": {
+      "korean_carrot": 1,
+      "yellow_compote": 1,
+      "rassolnik": 1,
+      "black_cutlet": 1,
+      "french-style_pork": 1,
+      "borsch": 1
+    },
+    "weight_info": {
+      "input_weight": 0.0,
+      "predicted_weight": null,
+      "error_rate": null,
+      "confidence": null,
+      "success": null
+    },
+    "timestamp": "2025-09-12T16:05:06.710"
   }
 }
