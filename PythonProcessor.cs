@@ -45,15 +45,17 @@ public sealed class PythonProcessor : IDisposable
                     _process.WaitForExit(1000);
                 }
 
-                _logWriter.WriteLine($"[{DateTime.Now:HH:mm:ss.fff}] Starting Python process...");
                 _readyEvent.Reset();
                 _stderrBuilder.Clear();
+
+                string pythonExecutable = FindPythonExecutable();
+                _logWriter.WriteLine($"[{DateTime.Now:HH:mm:ss.fff}] Starting Python process ({pythonExecutable})...");
 
                 _process = new Process
                 {
                     StartInfo = new ProcessStartInfo
                     {
-                        FileName = "python",
+                        FileName = pythonExecutable,
                         Arguments = $"\"{_scriptPath}\"",
                         UseShellExecute = false,
                         RedirectStandardInput = true,
@@ -79,7 +81,8 @@ public sealed class PythonProcessor : IDisposable
                 {
                     if (!string.IsNullOrEmpty(e.Data))
                     {
-                        _stderrBuilder.AppendLine(e.Data);
+                        lock (_stderrBuilder)
+                            _stderrBuilder.AppendLine(e.Data);
                         _logWriter.WriteLine($"[FROM PYTHON] {e.Data}");
                     }
                 };
@@ -99,7 +102,14 @@ public sealed class PythonProcessor : IDisposable
                 // Ждем готовности с таймаутом
                 if (!_readyEvent.Wait(TimeSpan.FromSeconds(10)))
                 {
-                    throw new TimeoutException("Python process initialization timeout");
+                    throw new TimeoutException(WithStderrTail("Python process initialization timeout"));
+                }
+
+                if (_process.HasExited)
+                {
+                    _process.WaitForExit();
+                    throw new InvalidOperationException(WithStderrTail(
+                        $"Python process exited before READY (exit code {_process.ExitCode})."));
                 }
 
                 _logWriter.WriteLine($"[{DateTime.Now:HH:mm:ss.fff}] Python process ready");
@@ -109,6 +119,28 @@ public sealed class PythonProcessor : IDisposable
                 _logWriter.WriteLine($"[CRITICAL] {DateTime.Now:HH:mm:ss.fff} - Start failed: {ex}");
                 throw;
             }
+        }
+    }
+
+    private string FindPythonExecutable()
+    {
+        for (string dir = Path.GetDirectoryName(_scriptPath); dir != null; dir = Path.GetDirectoryName(dir))
+        {
+            string python = Path.Combine(dir, ".venv", "Scripts", "python.exe");
+            if (File.Exists(python))
+                return python;
+        }
+
+        return "python";
+    }
+
+    private string WithStderrTail(string message)
+    {
+        lock (_stderrBuilder)
+        {
+            return _stderrBuilder.Length == 0
+                ? message
+                : $"{message}{Environment.NewLine}stderr:{Environment.NewLine}{_stderrBuilder}";
         }
     }
 
@@ -123,9 +155,12 @@ public sealed class PythonProcessor : IDisposable
                 if (line.Trim() == "READY")
                 {
                     _readyEvent.Set();
-                    break;
+                    return;
                 }
             }
+
+            _process.WaitForExit();
+            _readyEvent.Set();
         }
         catch (Exception ex)
         {
