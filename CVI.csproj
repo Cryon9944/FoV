@@ -48,52 +48,18 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Admin mode.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Admin mode.Designer.cs">
-      <DependentUpon>Admin mode.cs</DependentUpon>
-    </Compile>
+    <Compile Include="Admin mode.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Admin mode.Designer.cs"><DependentUpon>Admin mode.cs</DependentUpon></Compile>
     <Compile Include="CameraController.cs" />
     <Compile Include="ConfigData.cs" />
-    <Compile Include="DishColorDict.cs" />
     <Compile Include="PythonProcessor.cs" />
-    <Compile Include="user Interface.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="user Interface.Designer.cs">
-      <DependentUpon>user Interface.cs</DependentUpon>
-    </Compile>
-    <Compile Include="AdminLoginForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="AdminLoginForm.Designer.cs">
-      <DependentUpon>AdminLoginForm.cs</DependentUpon>
-    </Compile>
+    <Compile Include="user Interface.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="user Interface.Designer.cs"><DependentUpon>user Interface.cs</DependentUpon></Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Content Include="Cotleta_vision_realtime.py">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <EmbeddedResource Include="Admin mode.resx">
-      <DependentUpon>Admin mode.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="user Interface.resx">
-      <DependentUpon>user Interface.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="AdminLoginForm.resx">
-      <DependentUpon>AdminLoginForm.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Properties\Resources.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <Compile Include="Properties\Resources.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Resources.resx</DependentUpon>
-      <DesignTime>True</DesignTime>
-    </Compile>
+    <Content Include="Cotleta_vision_realtime.py"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+    <EmbeddedResource Include="Admin mode.resx"><DependentUpon>Admin mode.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="user Interface.resx"><DependentUpon>user Interface.cs</DependentUpon></EmbeddedResource>
     <None Include="classes_colors.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
@@ -109,15 +75,6 @@
     <None Include="model_config.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Include="Properties\Settings.settings">
-      <Generator>SettingsSingleFileGenerator</Generator>
-      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
-    </None>
-    <Compile Include="Properties\Settings.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Settings.settings</DependentUpon>
-      <DesignTimeSharedInput>True</DesignTimeSharedInput>
-    </Compile>
     <None Include="russian_names.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

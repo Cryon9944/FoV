@@ -14,5 +14,5 @@
     "model_config": "model_config.json"
   },
   "models_extension": "*.pt",
-  "frame_rate_detection_ms": 900
+  "frame_rate_detection_ms": 100
 }

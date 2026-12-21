@@ -58,10 +58,10 @@
             this.adminButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(49)))), ((int)(((byte)(49)))));
             this.adminButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.adminButton.ForeColor = System.Drawing.Color.White;
-            this.adminButton.Location = new System.Drawing.Point(66, 737);
+            this.adminButton.Location = new System.Drawing.Point(91, 815);
             this.adminButton.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.adminButton.Name = "adminButton";
-            this.adminButton.Size = new System.Drawing.Size(365, 55);
+            this.adminButton.Size = new System.Drawing.Size(357, 55);
             this.adminButton.TabIndex = 3;
             this.adminButton.Tag = "false";
             this.adminButton.Text = "Панель администратора";
@@ -75,15 +75,16 @@
             this.tbox_check.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.tbox_check.Font = new System.Drawing.Font("Microsoft Sans Serif", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.tbox_check.ForeColor = System.Drawing.Color.White;
-            this.tbox_check.Location = new System.Drawing.Point(3, 73);
+            this.tbox_check.Location = new System.Drawing.Point(3, 33);
             this.tbox_check.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.tbox_check.Multiline = true;
             this.tbox_check.Name = "tbox_check";
             this.tbox_check.ReadOnly = true;
             this.tbox_check.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.tbox_check.Size = new System.Drawing.Size(532, 535);
+            this.tbox_check.Size = new System.Drawing.Size(566, 655);
             this.tbox_check.TabIndex = 6;
             this.tbox_check.Text = "Нажмите кнопку составления чека!";
+            this.tbox_check.TextChanged += new System.EventHandler(this.tbox_check_TextChanged);
             // 
             // tableLayoutPanel1
             // 
@@ -118,11 +119,12 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 19.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label1.Location = new System.Drawing.Point(59, 674);
+            this.label1.Location = new System.Drawing.Point(139, 754);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(136, 38);
             this.label1.TabIndex = 9;
             this.label1.Text = "Вес (г): ";
+            this.label1.Click += new System.EventHandler(this.label1_Click);
             // 
             // nud_weight
             // 
@@ -134,7 +136,7 @@
             0,
             0,
             0});
-            this.nud_weight.Location = new System.Drawing.Point(201, 674);
+            this.nud_weight.Location = new System.Drawing.Point(281, 748);
             this.nud_weight.Maximum = new decimal(new int[] {
             5000,
             0,
@@ -150,7 +152,7 @@
             this.btn_createCheck.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(49)))), ((int)(((byte)(49)))));
             this.btn_createCheck.Font = new System.Drawing.Font("Microsoft Sans Serif", 24F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.btn_createCheck.ForeColor = System.Drawing.Color.White;
-            this.btn_createCheck.Location = new System.Drawing.Point(74, 808);
+            this.btn_createCheck.Location = new System.Drawing.Point(91, 874);
             this.btn_createCheck.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btn_createCheck.Name = "btn_createCheck";
             this.btn_createCheck.Size = new System.Drawing.Size(357, 71);

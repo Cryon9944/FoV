@@ -1,4 +1,4 @@
-﻿using CVI.CVI;
+using CVI.CVI;
 using Emgu.CV;
 using Emgu.CV.Structure;
 using Newtonsoft.Json;
@@ -18,185 +18,80 @@ namespace CVI
 {
     public partial class MainForm : Form
     {
-        private CameraController _cameraController;        
+        private readonly ConfigData configData;
+        private readonly Dictionary<string, string> foodDictionary;
+        private readonly Dictionary<string, Color> colorDictionary;
+        private readonly System.Windows.Forms.Timer _processingTimer;
+        private readonly CancellationTokenSource _processingCts = new CancellationTokenSource();
+        private readonly object _frameLock = new object();
+        private readonly object _detectionLock = new object();
+        private readonly Queue<Mat> _frameQueue = new Queue<Mat>();
+        private readonly List<DetectedObject> _currentDetections = new List<DetectedObject>();
+        private Bitmap _currentDisplayBitmap;
+        private Mat _lastCapturedMat;
+        private PythonResult _lastPythonResult;
+        private CameraController _cameraController;
         private AdminPanelForm _adminForm;
         private PythonProcessor _pythonProcessor;
-        string scriptPath;
-        private readonly CancellationTokenSource _processingCts = new CancellationTokenSource();
-        private System.Windows.Forms.Timer _processingTimer;
-        private int _currentModelCallingInterval;
-        private readonly object _timerLock = new object();
-        private volatile bool _isFrameProcessing = false;
-        private readonly Queue<Mat> _frameQueue = new Queue<Mat>();
-        private readonly object _queueLock = new object();
-        private Bitmap _currentDisplayBitmap;
-        private List<DetectedObject> _currentDetections = new List<DetectedObject>();
-        private readonly object _detectionLock = new object();
-        private Dictionary<string, string> foodDictionary;
-        private DishColorDict colorDictionary;
         private CancellationTokenSource _captureCts;
         private Task _captureTask;
-        private bool _isVideoPaused = false;
-        private readonly object _pauseLock = new object();
-        ConfigData configData;
-        private readonly float zeroWeight = 0.0f;
-        private bool _isInitializing = false;
-        private PythonResult _lastPythonResult; // Для хранения последнего результатаt
-        private Mat _lastCapturedMat;
-        private readonly object _matLock = new object();
+        private volatile bool _isVideoPaused;
+        private bool _isFrameProcessing;
+
         public MainForm()
         {
             configData = ConfigData.Instance;
-            scriptPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, configData.Filenames.Python);
-
-            // Чтение JSON файлов
-            string json_food_translate = File.ReadAllText(configData.Filenames.Translate);
-            foodDictionary = JsonConvert.DeserializeObject<Dictionary<string, string>>(json_food_translate);
-            colorDictionary = new DishColorDict(configData.Filenames.Colors);
-
-            //Таймер вызова Модели Питон
-            _processingTimer = new System.Windows.Forms.Timer();
-            _currentModelCallingInterval = configData.ModelCalling_ms;
-            _processingTimer.Interval = _currentModelCallingInterval;
-            _processingTimer.Tick += ProcessFrameQueue;
-
-            ConfigData.Instance.ConfigChanged += OnConfigChanged;
+            foodDictionary = JsonConvert.DeserializeObject<Dictionary<string, string>>(
+                File.ReadAllText(configData.TranslateFilePath));
+            colorDictionary = JsonConvert.DeserializeObject<Dictionary<string, string>>(
+                File.ReadAllText(configData.ColorsFilePath)).ToDictionary(
+                    pair => pair.Key, pair => ColorTranslator.FromHtml(pair.Value), StringComparer.OrdinalIgnoreCase);
             InitializeComponent();
 
-            // ЗАПУСКАЕМ ИНИЦИАЛИЗАЦИЮ В ОТДЕЛЬНОМ ПОТОКЕ
-            Task.Run(async () => await InitializeAsync());
+            _processingTimer = new System.Windows.Forms.Timer { Interval = configData.ModelCalling_ms };
+            _processingTimer.Tick += ProcessFrameQueue;
+            configData.ConfigChanged += OnConfigChanged;
+            Shown += async (sender, e) =>
+            {
+                await Task.Delay(100);
+                if (IsDisposed || !InitializeCameraController()) return;
+                InitializePythonProcessor();
+                if (!IsDisposed) _processingTimer.Start();
+            };
         }
 
-        // ДОБАВЛЯЕМ АСИНХРОННУЮ ИНИЦИАЛИЗАЦИЮ
-        private async Task InitializeAsync()
-        {
-            if (_isInitializing) return;
-            _isInitializing = true;
-
-            try
-            {
-                await Task.Delay(100); // Даем форме полностью инициализироваться
-
-                this.Invoke((MethodInvoker)delegate
-                {
-                    InitializeCameraController();
-                    InitializePythonProcessor();
-                    _processingTimer.Start();
-                });
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine($"Async initialization error: {ex}");
-            }
-            finally
-            {
-                _isInitializing = false;
-            }
-        }
-        private void InitializeCameraController()
+        private bool InitializeCameraController()
         {
             try
             {
-                _cameraController = new CameraController(0 , VideoCapture.API.Any);
-
-                // Подписываемся на события камеры - УБИРАЕМ OnFrameCaptured ЕСЛИ ОН ЕСТЬ
+                _cameraController = new CameraController();
                 _cameraController.FrameCaptured += OnCameraFrameCaptured;
                 _cameraController.ErrorOccurred += OnCameraError;
-                _cameraController.CameraStatusChanged += OnCameraStatusChanged;
-
                 if (!_cameraController.Initialize())
                 {
                     MessageBox.Show("Не удалось инициализировать камеру", "Error",
                         MessageBoxButtons.OK, MessageBoxIcon.Error);
                     Close();
-                    return;
+                    return false;
                 }
-
-                // Запускаем непрерывный захват кадров
                 StartContinuousCapture();
+                return true;
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"Camera error: {ex.Message}", "Error",
-                            MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
                 Close();
+                return false;
             }
         }
-
-        private void OnCameraError(string errorMessage)
-        {
-            Debug.WriteLine($"Camera error: {errorMessage}");
-            this.Invoke((MethodInvoker)delegate
-            {
-                ShowTemporaryMessage($"Ошибка камеры: {errorMessage}");
-            });
-        }
-
-        private void OnCameraStatusChanged(bool isActive)
-        {
-            // Обновляем UI в зависимости от статуса камеры
-            //this.Invoke((MethodInvoker)delegate
-            //{
-            //    statusLabel.Text = isActive ? "Камера активна" : "Камера неактивна";
-            //    statusLabel.ForeColor = isActive ? Color.Green : Color.Red;
-            //});
-        }
-
-        private void StartContinuousCapture()
-        {
-            _captureCts = new CancellationTokenSource();
-            _captureTask = Task.Run(async () =>
-            {
-                while (!_captureCts.Token.IsCancellationRequested)
-                {
-                    if (_isVideoPaused)
-                    {
-                        await Task.Delay(100, _captureCts.Token);
-                        continue;
-                    }
-
-                    try
-                    {
-                        // Захватываем кадр (автоматически вызовет OnCameraFrameCaptured)
-                        await _cameraController.GrabFrameAsync();
-
-                        // Небольшая пауза для контроля FPS
-                        await Task.Delay(33, _captureCts.Token); // ~30 FPS
-                    }
-                    catch (OperationCanceledException)
-                    {
-                        break;
-                    }
-                    catch (Exception ex)
-                    {
-                        Debug.WriteLine($"Continuous capture error: {ex}");
-                        await Task.Delay(100, _captureCts.Token);
-                    }
-                }
-            }, _captureCts.Token);
-        }
-
-        private void StopContinuousCapture()
-        {
-            _captureCts?.Cancel();
-            try
-            {
-                _captureTask?.Wait(1000);
-            }
-            catch (AggregateException)
-            {
-            }
-            _captureCts?.Dispose();
-            _captureTask?.Dispose();
-        }
-
-
 
         private void InitializePythonProcessor()
         {
             try
             {
-                _pythonProcessor = new PythonProcessor(scriptPath);
+                _pythonProcessor = new PythonProcessor(
+                    Path.Combine(AppDomain.CurrentDomain.BaseDirectory, configData.Filenames.Python));
             }
             catch (Exception ex)
             {
@@ -205,43 +100,70 @@ namespace CVI
             }
         }
 
+        private void OnCameraError(string errorMessage)
+        {
+            Debug.WriteLine($"Camera error: {errorMessage}");
+            if (IsDisposed) return;
+            Action show = () => ShowTemporaryMessage($"Ошибка камеры: {errorMessage}");
+            if (InvokeRequired) BeginInvoke(show);
+            else show();
+        }
+
+        private void StartContinuousCapture()
+        {
+            var cts = new CancellationTokenSource();
+            _captureCts = cts;
+            _captureTask = Task.Run(async () =>
+            {
+                while (!cts.IsCancellationRequested)
+                {
+                    try
+                    {
+                        await _cameraController.GrabFrameAsync(cts.Token);
+                        await Task.Delay(33, cts.Token);
+                    }
+                    catch (OperationCanceledException) { break; }
+                    catch (Exception ex)
+                    {
+                        Debug.WriteLine($"Continuous capture error: {ex}");
+                        try { await Task.Delay(100, cts.Token); }
+                        catch (OperationCanceledException) { break; }
+                    }
+                }
+            }, cts.Token);
+        }
+
+        private void StopContinuousCapture()
+        {
+            var cts = _captureCts;
+            var task = _captureTask;
+            _captureCts = null;
+            _captureTask = null;
+            if (cts == null) return;
+            cts.Cancel();
+            try { task?.Wait(1000); }
+            catch (AggregateException) { }
+            cts.Dispose();
+            task?.Dispose();
+        }
+
         private void OnCameraFrameCaptured(Mat frame)
         {
-            if (_isVideoPaused || frame == null || frame.IsEmpty) 
-            {
-                Debug.WriteLine("Frame captured but skipped (paused/empty)");
-                return; }
-
+            if (_isVideoPaused || frame == null || frame.IsEmpty) return;
             try
             {
-                // Сохраняем Mat для будущего использования
-                lock (_matLock)
+                Bitmap display;
+                using (var image = frame.ToImage<Bgr, byte>())
+                    display = image.ToBitmap();
+                lock (_frameLock)
                 {
                     _lastCapturedMat?.Dispose();
                     _lastCapturedMat = frame.Clone();
-                }
-                Debug.WriteLine($"Frame captured: {frame.Width}x{frame.Height}");
-                // Конвертируем Mat в Bitmap для отображения
-                using (Image<Bgr, byte> img = frame.ToImage<Bgr, byte>())
-                {
-                    Bitmap bitmap = img.ToBitmap();
-
-                    // ОБНОВЛЯЕМ ТЕКУЩИЙ КАДР
                     _currentDisplayBitmap?.Dispose();
-                    _currentDisplayBitmap = (Bitmap)bitmap.Clone();
-
-                    // ОБНОВЛЯЕМ ОТОБРАЖЕНИЕ
-                    UpdateDetectionDisplay();
+                    _currentDisplayBitmap = display;
+                    if (_frameQueue.Count < 2) _frameQueue.Enqueue(frame.Clone());
                 }
-
-                // Добавляем в очередь для обработки Python
-                lock (_queueLock)
-                {
-                    if (_frameQueue.Count < 2)
-                    {
-                        _frameQueue.Enqueue(frame.Clone());
-                    }
-                }
+                UpdateDetectionDisplay();
             }
             catch (Exception ex)
             {
@@ -249,208 +171,129 @@ namespace CVI
             }
         }
 
-
         private async void ProcessFrameQueue(object sender, EventArgs e)
         {
-            if (_isFrameProcessing || _pythonProcessor == null || IsDisposed)
-                return;
-
-            Mat frameToProcess = null;
-            lock (_queueLock)
+            if (_isFrameProcessing || _pythonProcessor == null || IsDisposed) return;
+            Mat frame;
+            lock (_frameLock)
+                frame = _frameQueue.Count > 0 ? _frameQueue.Dequeue() : null;
+            if (frame == null || frame.IsEmpty)
             {
-                if (_frameQueue.Count > 0)
-                {
-                    frameToProcess = _frameQueue.Dequeue();
-                    Debug.WriteLine($"Processing frame from queue. Queue size: {_frameQueue.Count}");
-                }
+                frame?.Dispose();
+                return;
             }
 
-            if (frameToProcess == null || frameToProcess.IsEmpty)
-                return;
-
             _isFrameProcessing = true;
-
             try
             {
-                Debug.WriteLine("Sending frame to Python processor...");
-                var result = await _pythonProcessor.ProcessFrameWithWeightAsync(
-                    frameToProcess, zeroWeight, _processingCts.Token);
-
-                Debug.WriteLine($"Python result received. Objects count: {result?.Objects?.Count}");
-                Debug.WriteLine($"Python result error: {result?.Error}");
-
-                if (result?.Objects?.Count > 0)
-                {
-
-                    lock (_detectionLock)
-                    {
-                        _currentDetections = result.Objects;
-                    }
-                    UpdateDetectionDisplay();
-                }
-                else
-                {
-                    lock (_detectionLock)
-                    {
-                        _currentDetections.Clear();
-                    }
-                    UpdateDetectionDisplay();
-                }
+                var result = await _pythonProcessor.ProcessFrameWithWeightAsync(frame, 0f, _processingCts.Token);
+                lock (_detectionLock)
+                    _currentDetections.Clear();
+                if (result?.Objects != null) _currentDetections.AddRange(result.Objects);
+                UpdateDetectionDisplay();
             }
             catch (Exception ex)
             {
                 Debug.WriteLine($"Frame processing error: {ex}");
-                lock (_detectionLock)
-                {
-                    _currentDetections.Clear();
-                }
+                lock (_detectionLock) _currentDetections.Clear();
                 UpdateDetectionDisplay();
             }
             finally
             {
-                frameToProcess?.Dispose();
+                frame.Dispose();
                 _isFrameProcessing = false;
             }
         }
+
         private void UpdateDetectionDisplay()
         {
-            if (IsDisposed || winvid.IsDisposed || _currentDisplayBitmap == null)
+            if (IsDisposed || winvid.IsDisposed) return;
+            if (winvid.InvokeRequired)
+            {
+                try { winvid.BeginInvoke((Action)UpdateDetectionDisplay); }
+                catch (Exception ex) { Debug.WriteLine($"UpdateDetectionDisplay error: {ex.Message}"); }
                 return;
-
-            try
-            {
-                if (winvid.InvokeRequired)
-                {
-                    winvid.BeginInvoke((MethodInvoker)delegate
-                    {
-                        UpdatePictureBoxWithDetections();
-                    });
-                }
-                else
-                {
-                    UpdatePictureBoxWithDetections();
-                }
             }
-            catch (Exception ex)
-            {
-                Debug.WriteLine($"UpdateDetectionDisplay error: {ex}");
-            }
+            RefreshVideo(true);
         }
 
-        private void UpdatePictureBoxWithDetections()
+        private void RefreshVideo(bool drawDetections)
         {
-            if (IsDisposed || winvid.IsDisposed || _currentDisplayBitmap == null)
-                return;
-
+            if (IsDisposed || winvid.IsDisposed) return;
+            Bitmap next = null;
             try
             {
-                // Всегда используем текущий Bitmap для отображения
-                using (Bitmap tempBitmap = (Bitmap)_currentDisplayBitmap.Clone())
+                lock (_frameLock)
                 {
-                    // Рисуем детекции если они есть (даже при паузе!)
-                    lock (_detectionLock)
-                    {
-                        if (_currentDetections.Count > 0)
-                        {
-                            DrawDetectionResults(tempBitmap);
-                        }
-                    }
-
-                    // Обновляем PictureBox
-                    var oldImage = winvid.Image;
-                    winvid.Image = (Bitmap)tempBitmap.Clone();
-                    oldImage?.Dispose();
+                    if (_currentDisplayBitmap == null) return;
+                    next = (Bitmap)_currentDisplayBitmap.Clone();
                 }
+                if (drawDetections) DrawDetectionResults(next);
+                var old = winvid.Image;
+                winvid.Image = next;
+                next = null;
+                old?.Dispose();
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"UpdatePictureBoxWithDetections error: {ex}");
+                Debug.WriteLine($"Video rendering error: {ex}");
+            }
+            finally
+            {
+                next?.Dispose();
             }
         }
+
         private void OnConfigChanged(object sender, EventArgs e)
         {
             if (IsDisposed) return;
-
-            lock (_timerLock)
+            if (InvokeRequired)
             {
-                int newInterval = ConfigData.Instance.ModelCalling_ms;
-
-                if (newInterval != _currentModelCallingInterval)
-                {
-                    _currentModelCallingInterval = newInterval;
-
-                    this.Invoke((MethodInvoker)delegate
-                    {
-                        if (!IsDisposed && _processingTimer != null)
-                        {
-                            _processingTimer.Stop();
-                            _processingTimer.Interval = newInterval;
-                            _processingTimer.Start();
-
-                            Debug.WriteLine($"Model calling interval changed to: {newInterval}ms");
-                        }
-                    });
-                }
+                BeginInvoke((Action)(() => OnConfigChanged(sender, e)));
+                return;
             }
+            int interval = configData.ModelCalling_ms;
+            if (_processingTimer.Interval == interval) return;
+            bool running = _processingTimer.Enabled;
+            _processingTimer.Stop();
+            _processingTimer.Interval = interval;
+            if (running) _processingTimer.Start();
+            Debug.WriteLine($"Model calling interval changed to: {interval}ms");
         }
 
         private void DrawDetectionResults(Bitmap bitmap)
         {
             if (bitmap == null || IsDisposed) return;
-
             try
             {
                 lock (_detectionLock)
                 {
                     if (_currentDetections.Count == 0) return;
-
                     using (Graphics g = Graphics.FromImage(bitmap))
                     using (Font font = new Font("Arial", 12, FontStyle.Bold))
-                    using (Brush textBrush = new SolidBrush(Color.Yellow))
+                    using (Brush textBrush = new SolidBrush(Color.GhostWhite))
                     using (Brush bgBrush = new SolidBrush(Color.FromArgb(128, 0, 0, 0)))
                     {
                         foreach (var obj in _currentDetections)
                         {
                             if (obj?.Bbox == null || obj.Bbox.Count < 4) continue;
-
                             var bbox = obj.Bbox;
-                            int x = (int)bbox[0];
-                            int y = (int)bbox[1];
+                            int x = (int)bbox[0], y = (int)bbox[1];
                             int width = (int)(bbox[2] - bbox[0]);
                             int height = (int)(bbox[3] - bbox[1]);
-
-                            // Проверяем валидность координат
                             if (x < 0 || y < 0 || width <= 0 || height <= 0 ||
-                                x + width > bitmap.Width || y + height > bitmap.Height)
-                            {
-                                continue;
-                            }
+                                x + width > bitmap.Width || y + height > bitmap.Height) continue;
 
-                            Rectangle rect = new Rectangle(x, y, width, height);
-                            Color boxColor = colorDictionary[obj.Class];
-                            Color textColor =  Color.GhostWhite;
-
-                            using (Pen pen = new Pen(boxColor, 3))
+                            var rect = new Rectangle(x, y, width, height);
+                            using (var pen = new Pen(colorDictionary[obj.Class], 3))
                             {
-                                // Рисуем bounding box
                                 g.DrawRectangle(pen, rect);
-
-                                // Рисуем фон для текста
                                 string label = $"{obj.Class} {obj.Confidence * 100:F1}%";
                                 SizeF textSize = g.MeasureString(label, font);
-
-                                // Проверяем, чтобы текст не выходил за границы
                                 float textX = Math.Max(0, Math.Min(rect.X, bitmap.Width - textSize.Width));
                                 float textY = Math.Max(0, Math.Min(rect.Y - textSize.Height, bitmap.Height - textSize.Height));
-
-                                RectangleF textBg = new RectangleF(textX, textY, textSize.Width, textSize.Height);
-                                g.FillRectangle(bgBrush, textBg);
-
-                                // Рисуем текст
-                                using (Brush contrastTextBrush = new SolidBrush(textColor))
-                                {
-                                    g.DrawString(label, font, contrastTextBrush, textX, textY);
-                                }
+                                g.FillRectangle(bgBrush, textX, textY, textSize.Width, textSize.Height);
+                                g.DrawString(label, font, textBrush, textX, textY);
                             }
                         }
                     }
@@ -461,8 +304,6 @@ namespace CVI
                 Debug.WriteLine($"Draw error: {ex}");
             }
         }
-        
-        
 
         private void adminButton_Click(object sender, EventArgs e)
         {
@@ -480,80 +321,44 @@ namespace CVI
 
         private void btn_createCheck_Click(object sender, EventArgs e)
         {
-            lock (_pauseLock)
+            if (_isVideoPaused)
             {
-                if (_isVideoPaused)
-                {
-                    // Возобновляем видео
-                    ResumeVideo();
-                    btn_createCheck.Text = "Создать чек";
-                }
-                else
-                {
-                    // Немедленно приостанавливаем видео и отправляем в Python
-                    PauseVideoAndProcessWithWeight();
-                }
+                ResumeVideo();
+                btn_createCheck.Text = "Создать чек";
+            }
+            else
+            {
+                PauseVideoAndProcessWithWeight();
             }
         }
+
         private async void PauseVideoAndProcessWithWeight()
         {
+            btn_createCheck.Enabled = false;
             try
             {
-                // Приостанавливаем видео
                 PauseVideo();
                 btn_createCheck.Text = "Продолжить видео";
-                btn_createCheck.Enabled = false;
-
-                // Получаем вес из NumericUpDown
                 float weight = (int)nud_weight.Value;
-
-                // Используем сохраненный Mat из камеры (БЕЗ временного файла!)
-                Mat frameToProcess = null;
-                lock (_matLock)
-                {
-                    if (_lastCapturedMat != null && !_lastCapturedMat.IsEmpty)
-                    {
-                        frameToProcess = _lastCapturedMat.Clone();
-                    }
-                }
-
-                if (frameToProcess == null)
+                Mat frame;
+                lock (_frameLock) frame = _lastCapturedMat?.Clone();
+                if (frame == null)
                 {
                     ShowTemporaryMessage("Нет доступных кадров для обработки");
                     return;
                 }
-
-                using (frameToProcess)
+                using (frame)
                 {
-                    // Отправляем в Python процессор С ВЕСОМ (как в realtime)
-                    var result = await _pythonProcessor.ProcessFrameWithWeightAsync(
-                        frameToProcess, weight, _processingCts.Token);
+                    var result = await _pythonProcessor.ProcessFrameWithWeightAsync(frame, weight, _processingCts.Token);
                     lock (_detectionLock)
                     {
-                        _currentDetections = result.Objects;
+                        _currentDetections.Clear();
+                        if (result.Objects != null) _currentDetections.AddRange(result.Objects);
                     }
-
-                    // Принудительно обновляем отображение
-                    UpdateDetectionDisplay(); // ← Теперь будет работать даже при паузе
-
-                    // Сохраняем результат
                     _lastPythonResult = result;
-
-                    // Обновляем детекции
-                    lock (_detectionLock)
-                    {
-                        _currentDetections = result.Objects;
-                    }
-
-                    // Перерисовываем изображение с новыми детекциями
                     UpdateDetectionDisplay();
-
-                    // Показываем информацию о детекциях и весе
                     ShowDetectionInfo();
-
-                    // Логируем результат
                     LogDetectionResults();
-
                 }
             }
             catch (Exception ex)
@@ -569,48 +374,23 @@ namespace CVI
         private void PauseVideo()
         {
             if (_isVideoPaused) return;
-
             _isVideoPaused = true;
             _processingTimer?.Stop();
             StopContinuousCapture();
-
-            // НЕМЕДЛЕННО рисуем разметку при паузе
-            winvid.Invoke((MethodInvoker)delegate
-            {
-                if (_currentDisplayBitmap != null)
-                {
-                    // Создаем копию и рисуем разметку
-                    using (Bitmap pausedBitmap = (Bitmap)_currentDisplayBitmap.Clone())
-                    {
-                        DrawDetectionResults(pausedBitmap);
-                        winvid.Image?.Dispose();
-                        winvid.Image = (Bitmap)pausedBitmap.Clone();
-                    }
-                }
-            });
-
+            UpdateDetectionDisplay();
             ShowDetectionInfo();
         }
+
         private void ResumeVideo()
         {
             if (!_isVideoPaused) return;
-
             _isVideoPaused = false;
             StartContinuousCapture();
             _processingTimer?.Start();
-
-            winvid.Invoke((MethodInvoker)delegate
-            {
-                if (_currentDisplayBitmap != null)
-                {
-                    winvid.Image?.Dispose();
-                    winvid.Image = (Bitmap)_currentDisplayBitmap.Clone();
-                }
-            });
-
-            // Очищаем предыдущий результат
+            RefreshVideo(false);
             _lastPythonResult = null;
         }
+
         private void LogDetectionResults()
         {
             try
@@ -619,8 +399,7 @@ namespace CVI
                 {
                     if (_currentDetections.Count == 0 && !configData.LogSettings.AppendEmpty)
                         return;
-
-                    Dictionary<string, int> detectionCounts = new Dictionary<string, int>();
+                    var detectionCounts = new Dictionary<string, int>();
                     foreach (var obj in _currentDetections)
                     {
                         if (obj?.Class == null) continue;
@@ -643,24 +422,13 @@ namespace CVI
                         timestamp = DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss.fff")
                     };
 
-                    // Формируем запись с временной меткой
-                    string timestamp = DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss.ff");
-                    var logRecord = new JObject
-                    {
-                        [timestamp] = JObject.FromObject(logEntry)
-                    };
-
-
                     JObject existingLog = new JObject();
-                    if (File.Exists(configData.LogSettings.Filename))
+                    if (File.Exists(configData.LogFilePath))
                     {
                         try
                         {
-                            string existingContent = File.ReadAllText(configData.LogSettings.Filename);
-                            if (!string.IsNullOrEmpty(existingContent))
-                            {
-                                existingLog = JObject.Parse(existingContent);
-                            }
+                            string existingContent = File.ReadAllText(configData.LogFilePath);
+                            if (!string.IsNullOrEmpty(existingContent)) existingLog = JObject.Parse(existingContent);
                         }
                         catch (Exception ex)
                         {
@@ -668,15 +436,8 @@ namespace CVI
                             existingLog = new JObject();
                         }
                     }
-                     
-                    // Добавляем новую запись
-                    foreach (var property in logRecord.Properties())
-                    {
-                        existingLog[property.Name] = property.Value;
-                    }
-
-                    // Записываем обратно в файл
-                    File.WriteAllText(configData.LogSettings.Filename, existingLog.ToString(Formatting.Indented));
+                    existingLog[DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss.ff")] = JObject.FromObject(logEntry);
+                    File.WriteAllText(configData.LogFilePath, existingLog.ToString(Formatting.Indented));
                 }
             }
             catch (Exception ex)
@@ -684,137 +445,91 @@ namespace CVI
                 Debug.WriteLine($"Logging error: {ex.Message}");
             }
         }
-        private void ShowTemporaryMessage(string message)
+
+        private async void ShowTemporaryMessage(string message)
         {
             tbox_check.Text = message;
-
-            // Очищаем сообщение через 5 секунд
-            Task.Delay(5000).ContinueWith(t =>
-            {
-                if (!IsDisposed && !tbox_check.IsDisposed)
-                {
-                    this.Invoke((MethodInvoker)delegate
-                    {
-                        if (tbox_check.Text == message) // Проверяем, что сообщение не изменилось
-                        {
-                            tbox_check.Text = string.Empty;
-                        }
-                    });
-                }
-            });
+            await Task.Delay(5000);
+            if (!IsDisposed && !tbox_check.IsDisposed && tbox_check.Text == message)
+                tbox_check.Text = string.Empty;
         }
-      private void ShowDetectionInfo()
-    {
-        try
+
+        private void ShowDetectionInfo()
         {
-            lock (_detectionLock)
+            try
             {
-                Dictionary<string, int> classCounter = new Dictionary<string, int>();
-
-                foreach (var obj in _currentDetections)
+                lock (_detectionLock)
                 {
-                    string className = foodDictionary.ContainsKey(obj.Class) ?
-                        foodDictionary[obj.Class] : obj.Class;
+                    var classCounter = new Dictionary<string, int>();
+                    foreach (var obj in _currentDetections)
+                    {
+                        string className = foodDictionary.ContainsKey(obj.Class)
+                            ? foodDictionary[obj.Class] : obj.Class;
+                        classCounter[className] = classCounter.ContainsKey(className)
+                            ? classCounter[className] + 1 : 1;
+                    }
 
-                    if (classCounter.ContainsKey(className))
+                    var result = new StringBuilder();
+                    result.AppendLine("ОБНАРУЖЕННЫЕ ОБЪЕКТЫ");
+                    result.AppendLine($"Время: {DateTime.Now:HH:mm:ss}");
+                    result.AppendLine("----------------------------");
+                    foreach (var entry in classCounter)
+                        result.AppendLine($"{entry.Key}: {entry.Value} шт.");
+                    result.AppendLine("----------------------------");
+                    result.AppendLine($"Всего: {_currentDetections.Count} объектов");
+
+                    if (_lastPythonResult != null)
                     {
-                        classCounter[className]++;
+                        result.AppendLine("\nИНФОРМАЦИЯ О ВЕСЕ");
+                        result.AppendLine($"Введенный вес: {nud_weight.Value:F2}g");
+                        if (_lastPythonResult.PredictedWeight.HasValue)
+                            result.AppendLine($"Предсказанный вес: {_lastPythonResult.PredictedWeight:F2}g");
+                        if (_lastPythonResult.ErrorRate.HasValue)
+                            result.AppendLine($"Ошибка: {_lastPythonResult.ErrorRate.Value * 100:F1}%");
+                        if (_lastPythonResult.Success.HasValue)
+                            result.AppendLine($"Статус: {(_lastPythonResult.Success.Value ? "Успешно" : "Неудачно")}");
                     }
-                    else
-                    {
-                        classCounter[className] = 1;
-                    }
+                    tbox_check.Text = result.ToString();
                 }
-
-                StringBuilder result = new StringBuilder();
-                result.AppendLine("= ОБНАРУЖЕННЫЕ ОБЪЕКТЫ =");
-                result.AppendLine($"Время: {DateTime.Now:HH:mm:ss}");
-                result.AppendLine("----------------------------");
-
-                foreach (var entry in classCounter)
-                {
-                    result.AppendLine($"{entry.Key}: {entry.Value} шт.");
-                }
-
-                result.AppendLine("----------------------------");
-                result.AppendLine($"Всего: {_currentDetections.Count} объектов");
-
-                // Добавляем информацию о весе если есть
-                if (_lastPythonResult != null)
-                {
-                    result.AppendLine("\n= ИНФОРМАЦИЯ О ВЕСЕ =");
-                    result.AppendLine($"Введенный вес: {nud_weight.Value:F2}g");
-                    
-                    if (_lastPythonResult.PredictedWeight.HasValue)
-                    {
-                        result.AppendLine($"Предсказанный вес: {_lastPythonResult.PredictedWeight:F2}g");
-                    }
-                    
-                    if (_lastPythonResult.ErrorRate.HasValue)
-                    {
-                        result.AppendLine($"Ошибка: {_lastPythonResult.ErrorRate.Value * 100:F1}%");
-                    }
-                    
-                    if (_lastPythonResult.Success.HasValue)
-                    {
-                        result.AppendLine($"Статус: {(_lastPythonResult.Success.Value ? "Успешно" : "Неудачно")}");
-                    }
-                }
-
-                tbox_check.Text = result.ToString();
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"Markup error: {ex}");
+                tbox_check.Text = $"Ошибка: {ex.Message}";
             }
         }
-        catch (Exception ex)
-        {
-            Debug.WriteLine($"Markup error: {ex}");
-            tbox_check.Text = $"Ошибка: {ex.Message}";
-        }
-    }
+
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
             try
             {
+                configData.ConfigChanged -= OnConfigChanged;
                 StopContinuousCapture();
-                _processingTimer?.Stop();
-                _processingTimer?.Dispose();
-                _processingTimer = null;
-                _processingCts?.Cancel();
-
+                _processingTimer.Stop();
+                _processingTimer.Dispose();
+                _processingCts.Cancel();
                 if (_cameraController != null)
                 {
                     _cameraController.FrameCaptured -= OnCameraFrameCaptured;
                     _cameraController.ErrorOccurred -= OnCameraError;
-                    _cameraController.CameraStatusChanged -= OnCameraStatusChanged;
+                    _cameraController.Dispose();
+                    _cameraController = null;
                 }
-                lock (_matLock)
+                lock (_frameLock)
                 {
                     _lastCapturedMat?.Dispose();
                     _lastCapturedMat = null;
-                }
-                lock (_queueLock)
-                {
-                    foreach (var frame in _frameQueue)
-                    {
-                        frame?.Dispose();
-                    }
+                    foreach (var frame in _frameQueue) frame?.Dispose();
                     _frameQueue.Clear();
+                    _currentDisplayBitmap?.Dispose();
+                    _currentDisplayBitmap = null;
                 }
-
-                _cameraController?.Dispose();
-                _currentDisplayBitmap?.Dispose();
-                _currentDisplayBitmap = null;
-
-                lock (_detectionLock)
-                {
-                    _currentDetections.Clear();
-                }
-
+                lock (_detectionLock) _currentDetections.Clear();
                 if (winvid != null && !winvid.IsDisposed)
                 {
                     winvid.Image?.Dispose();
                     winvid.Image = null;
                 }
-
                 _pythonProcessor?.Dispose();
                 _pythonProcessor = null;
             }
@@ -828,30 +543,16 @@ namespace CVI
             }
         }
 
-
         private void tableLayoutPanel1_Paint(object sender, PaintEventArgs e)
         {
-
         }
 
-    }
-
-
-
-
-    public static class TaskExtensions
-    {
-        public static async Task<T> WithCancellation<T>(this Task<T> task, CancellationToken cancellationToken)
+        private void label1_Click(object sender, EventArgs e)
         {
-            var tcs = new TaskCompletionSource<bool>();
-            using (cancellationToken.Register(s => ((TaskCompletionSource<bool>)s).TrySetResult(true), tcs))
-            {
-                if (task != await Task.WhenAny(task, tcs.Task))
-                    throw new OperationCanceledException(cancellationToken);
-            }
-            return await task;
+        }
+
+        private void tbox_check_TextChanged(object sender, EventArgs e)
+        {
         }
     }
-    
-
 }

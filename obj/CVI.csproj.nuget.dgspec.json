@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\user\\Source\\Repos\\CVWF\\CVI.csproj": {}
+    "C:\\Users\\user\\source\\repos\\CVWF\\CVI.csproj": {}
   },
   "projects": {
-    "C:\\Users\\user\\Source\\Repos\\CVWF\\CVI.csproj": {
+    "C:\\Users\\user\\source\\repos\\CVWF\\CVI.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\user\\Source\\Repos\\CVWF\\CVI.csproj",
+        "projectUniqueName": "C:\\Users\\user\\source\\repos\\CVWF\\CVI.csproj",
         "projectName": "CVI",
-        "projectPath": "C:\\Users\\user\\Source\\Repos\\CVWF\\CVI.csproj",
+        "projectPath": "C:\\Users\\user\\source\\repos\\CVWF\\CVI.csproj",
         "packagesPath": "C:\\Users\\user\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\user\\Source\\Repos\\CVWF\\obj\\",
+        "outputPath": "C:\\Users\\user\\source\\repos\\CVWF\\obj\\",
         "projectStyle": "PackageReference",
         "skipContentFileWrite": true,
         "UsingMicrosoftNETSdk": false,
@@ -32,6 +32,7 @@
         },
         "frameworks": {
           "net48": {
+            "framework": "net48",
             "projectReferences": {}
           }
         },
@@ -43,16 +44,13 @@
       },
       "frameworks": {
         "net48": {
+          "framework": "net48",
           "dependencies": {
             "Emgu.CV": {
               "target": "Package",
               "version": "[4.11.0.5746, )"
             },
             "Emgu.CV.Bitmap": {
-              "target": "Package",
-              "version": "[4.11.0.5746, )"
-            },
-            "Emgu.CV.runtime.windows": {
               "target": "Package",
               "version": "[4.11.0.5746, )"
             },
