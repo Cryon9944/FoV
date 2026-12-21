@@ -1,3 +1,31 @@
+# Visual Studio, Python environment and user files
 .vs/
-bin/Debug/*.dll
 .venv/
+__pycache__/
+*.py[cod]
+*.user
+*.suo
+
+# Build output
+obj/
+bin/Release/
+bin/Debug/*.dll
+bin/Debug/*.pdb
+bin/Debug/*.exe
+bin/Debug/*.config
+
+# Copies of root data and the Python script made by the build
+bin/Debug/Cotleta_vision_realtime.py
+bin/Debug/classes_colors.json
+bin/Debug/classes_weights.json
+bin/Debug/log.json
+bin/Debug/main_config.json
+bin/Debug/model_config.json
+bin/Debug/russian_names.json
+bin/Debug/weights.csv
+
+# Runtime output and local backups
+bin/Debug/python_log.txt
+logs/
+MigrationBackup/
+.dsh-logs/
